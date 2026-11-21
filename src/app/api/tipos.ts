@@ -193,3 +193,4 @@ export type OrdemNoDia = Esquemas['OrdemNoDiaResponse'];
 export type IndicadoresDaOperacao = Esquemas['IndicadoresResponse'];
 export type PrazoDoServico = Esquemas['PrazoDoServicoResponse'];
 export type SugestaoReotimizacao = Esquemas['SugestaoReotimizacaoResponse'];
+export type ResumoDasSugestoes = Esquemas['ResumoDasSugestoesResponse'];

@@ -5,6 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AlertasService } from '../nucleo/alertas';
+import { AvisosDaOperacao } from '../nucleo/avisos-da-operacao';
 import { CONFIGURACAO } from '../nucleo/configuracao';
 import { SessaoService } from '../nucleo/sessao';
 import { secoesPermitidas } from '../nucleo/telas';
@@ -25,6 +26,7 @@ export class Shell {
   /** ADR 0027: instalação com vários clientes (tela do código da empresa). */
   protected readonly variosClientes = inject(CONFIGURACAO).escolherCliente === true;
   protected readonly alertas = inject(AlertasService);
+  protected readonly avisosDaOperacao = inject(AvisosDaOperacao);
   private readonly roteador = inject(Router);
   private readonly avisos = inject(MatSnackBar);
 

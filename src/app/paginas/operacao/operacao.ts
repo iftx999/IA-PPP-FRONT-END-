@@ -39,6 +39,7 @@ import type {
   Unidade,
 } from '../../api/tipos';
 import { deIso, paraIso } from '../../nucleo/datas';
+import { AvisosDaOperacao } from '../../nucleo/avisos-da-operacao';
 import { mensagemDeErro } from '../../nucleo/erro-api';
 import { filtrosNaUrl } from '../../nucleo/filtros';
 import { numero } from '../../nucleo/formato';
@@ -104,6 +105,7 @@ export class Operacao {
   private readonly fundo = inject(FUNDO_DO_MAPA);
   private readonly tema = inject(TemaService);
   protected readonly sessao = inject(SessaoService);
+  protected readonly avisosDaOperacao = inject(AvisosDaOperacao);
 
   protected readonly podeProgramar = computed(() => this.sessao.pode('os:programar'));
   protected readonly filtros = filtrosNaUrl(['unidade', 'data', 'aba', 'de', 'ate']);
@@ -282,6 +284,13 @@ export class Operacao {
       this.data();
       this.enquadrado = false;
     });
+    // Sugestão nova vista pelos avisos (menu): a lista da tela acompanha.
+    effect(() => {
+      this.avisosDaOperacao.abertas();
+      if (this.hoje() && this.aba() === 'mapa') {
+        this.sugestoes.reload();
+      }
+    });
     const relogio = setInterval(() => {
       if (this.hoje() && this.aba() === 'mapa' && document.visibilityState === 'visible') {
         this.mapaDoDia.reload();
@@ -339,6 +348,7 @@ export class Operacao {
       this.avisos.open('Reotimização pedida. Confira as rotas e publique para as equipes.', 'Ok', {
         duration: 6000,
       });
+      this.avisosDaOperacao.atualizar();
       await this.router.navigate(['/roteirizacao'], {
         queryParams: { id: aceita.roteirizacaoId, unidade: aceita.unidadeId, data: aceita.data },
       });
@@ -360,6 +370,7 @@ export class Operacao {
       this.decidindo.set(null);
       this.sugestoes.reload();
       this.mapaDoDia.reload();
+      this.avisosDaOperacao.atualizar();
     }
   }
 

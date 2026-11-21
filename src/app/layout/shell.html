@@ -26,6 +26,9 @@
           <li>
             <a [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page">
               {{ item.rotulo }}
+              @if (item.rota === '/operacao' && avisosDaOperacao.abertas()) {
+                <span class="contador" [attr.aria-label]="avisosDaOperacao.abertas() + ' sugestões de reotimização abertas'">{{ avisosDaOperacao.abertas() }}</span>
+              }
               @if (item.rota === '/alertas' && alertas.pendentes()) {
                 <span class="contador" [class.critico]="alertas.criticos()" [attr.aria-label]="alertas.pendentes() + ' alertas pendentes'">{{ alertas.pendentes() }}</span>
               }

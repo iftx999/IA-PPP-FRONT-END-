@@ -1236,6 +1236,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/campo/rota/confirmacao': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['confirmar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/campo/posicoes': {
     parameters: {
       query?: never;
@@ -1804,6 +1820,22 @@ export interface paths {
       cookie?: never;
     };
     get: operations['sugestoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/sugestoes/resumo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2475,7 +2507,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo'];
+    get: operations['resumo_1'];
     put?: never;
     post?: never;
     delete?: never;
@@ -3633,6 +3665,18 @@ export interface components {
       nome: string;
       nacional: boolean;
     };
+    ConfirmacaoRequest: {
+      /** Format: uuid */
+      roteirizacaoId: string;
+      /** Format: date-time */
+      confirmadaEm: string;
+    };
+    ConfirmacaoResponse: {
+      /** Format: uuid */
+      roteirizacaoId: string;
+      /** Format: date-time */
+      confirmadaEm: string;
+    };
     AmostraRequest: {
       /** Format: date-time */
       momento: string;
@@ -4424,6 +4468,11 @@ export interface components {
       /** Format: int32 */
       tamanho: number;
     };
+    ResumoDasSugestoesResponse: {
+      /** Format: int32 */
+      abertas: number;
+      recentes: components['schemas']['SugestaoReotimizacaoResponse'][];
+    };
     IndicadoresResponse: {
       /** Format: date */
       de: string;
@@ -4537,6 +4586,9 @@ export interface components {
       atrasoMin: number | null;
       /** Format: date-time */
       fimPrevisto: string | null;
+      rotaAguardandoConfirmacao: boolean;
+      /** Format: date-time */
+      rotaConfirmadaEm: string | null;
     };
     MapaDoDiaResponse: {
       /** Format: date */
@@ -5043,6 +5095,9 @@ export interface components {
       partidaLongitude: number | null;
       tracado: number[][][];
       paradas: components['schemas']['ParadaResponse'][];
+      exigeConfirmacao: boolean;
+      /** Format: date-time */
+      confirmadaEm: string | null;
     };
     EquipeDoDiaResponse: {
       /** Format: uuid */
@@ -7650,6 +7705,32 @@ export interface operations {
       };
     };
   };
+  confirmar: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ConfirmacaoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ConfirmacaoResponse'];
+        };
+      };
+    };
+  };
   posicoes: {
     parameters: {
       query?: never;
@@ -8530,6 +8611,26 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['SugestaoReotimizacaoResponse'][];
+        };
+      };
+    };
+  };
+  resumo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoDasSugestoesResponse'];
         };
       };
     };
@@ -9476,7 +9577,7 @@ export interface operations {
       };
     };
   };
-  resumo: {
+  resumo_1: {
     parameters: {
       query?: never;
       header?: never;

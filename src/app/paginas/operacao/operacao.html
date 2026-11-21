@@ -70,6 +70,18 @@
   </section>
 
   @if (aba() === 'mapa') {
+    @if (avisosDaOperacao.permissao() === 'default') {
+      <aside class="cartao convite-avisos" aria-label="Avisos no navegador">
+        <span class="material-symbols-rounded" aria-hidden="true">notifications</span>
+        <p>
+          Receba um aviso do navegador quando surgir uma nova sugestão de reotimização, mesmo com a
+          Aurora em outra aba.
+        </p>
+        <button matButton="outlined" type="button" (click)="avisosDaOperacao.permitirNoNavegador()">
+          Ativar avisos
+        </button>
+      </aside>
+    }
     @if (abertas().length) {
       <section class="cartao sugestoes" aria-labelledby="titulo-sugestoes">
         <div class="titulo-com-acoes">
@@ -203,6 +215,17 @@
                       · fim previsto {{ fmt.hora(e.fimPrevisto) }}
                     }
                   </span>
+                  @if (e.emJornada && e.rotaAguardandoConfirmacao) {
+                    <span class="confirmacao">
+                      <aurora-selo tom="atencao"
+                        >Nova rota aguardando o agente confirmar</aurora-selo
+                      >
+                    </span>
+                  } @else if (e.emJornada && e.rotaConfirmadaEm) {
+                    <span class="sub">
+                      Nova rota confirmada pelo agente às {{ fmt.hora(e.rotaConfirmadaEm) }}
+                    </span>
+                  }
                   @if (os.atual; as atual) {
                     <span class="sub atual">
                       {{ rotuloOs(atual.status).texto }}: OS {{ atual.numero }} ·
