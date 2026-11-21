@@ -143,3 +143,14 @@
     vertical-align: top;
   }
 }
+
+.nota.contatos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+  .material-symbols-rounded {
+    font-size: 18px;
+    color: var(--accent);
+  }
+}

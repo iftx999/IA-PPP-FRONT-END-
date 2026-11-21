@@ -1140,6 +1140,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/contatos-dos-imoveis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo'];
+    put?: never;
+    post: operations['importar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/catalogo/veiculos': {
     parameters: {
       query?: never;
@@ -1262,6 +1278,22 @@ export interface paths {
     get?: never;
     put?: never;
     post: operations['posicoes'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/ordens/{os}/aviso-de-chegada': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['avisarChegada'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1835,7 +1867,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo'];
+    get: operations['resumo_1'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2507,7 +2539,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo_1'];
+    get: operations['resumo_2'];
     put?: never;
     post?: never;
     delete?: never;
@@ -3647,6 +3679,22 @@ export interface components {
     RejeicaoRequest: {
       motivo: string;
     };
+    ImportacaoDeContatosResponse: {
+      /** Format: int32 */
+      linhas: number;
+      /** Format: int32 */
+      gravados: number;
+      /** Format: int32 */
+      removidos: number;
+      /** Format: int32 */
+      rejeitados: number;
+      rejeicoes: components['schemas']['RejeicaoDeContatoResponse'][];
+    };
+    RejeicaoDeContatoResponse: {
+      /** Format: int32 */
+      linha: number;
+      motivo: string;
+    };
     FeriadoRequest: {
       /** Format: uuid */
       unidadeId: string;
@@ -3694,6 +3742,25 @@ export interface components {
       /** Format: int32 */
       gravadas: number;
     };
+    AvisoDeChegadaRequest: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int32 */
+      minutos: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    AvisoDeChegadaResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      /** Format: int32 */
+      minutos: number;
+      situacao: string;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
     InicioJornadaRequest: {
       /** Format: uuid */
       id: string;
@@ -3738,6 +3805,9 @@ export interface components {
       servicoVersaoId: string;
       /** Format: int32 */
       ultimaSequencia: number;
+      avisoDeChegada: boolean;
+      /** Format: date-time */
+      avisadoEm: string | null;
     };
     PacoteResponse: {
       /** Format: int64 */
@@ -5042,6 +5112,12 @@ export interface components {
         | 'QUADRIENAL'
         | 'QUINQUENAL'
         | null;
+    };
+    ResumoDeContatosResponse: {
+      /** Format: int64 */
+      total: number;
+      /** Format: date-time */
+      atualizadoEm: string | null;
     };
     CatalogoResponse: {
       grupos: components['schemas']['GrupoResponse'][];
@@ -7539,6 +7615,53 @@ export interface operations {
       };
     };
   };
+  resumo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoDeContatosResponse'];
+        };
+      };
+    };
+  };
+  importar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          arquivo: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImportacaoDeContatosResponse'];
+        };
+      };
+    };
+  };
   cadastrarVeiculo: {
     parameters: {
       query?: never;
@@ -7753,6 +7876,34 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['PosicoesResponse'];
+        };
+      };
+    };
+  };
+  avisarChegada: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path: {
+        os: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AvisoDeChegadaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AvisoDeChegadaResponse'];
         };
       };
     };
@@ -8615,7 +8766,7 @@ export interface operations {
       };
     };
   };
-  resumo: {
+  resumo_1: {
     parameters: {
       query?: never;
       header?: never;
@@ -9577,7 +9728,7 @@ export interface operations {
       };
     };
   };
-  resumo_1: {
+  resumo_2: {
     parameters: {
       query?: never;
       header?: never;

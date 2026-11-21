@@ -194,3 +194,7 @@ export type IndicadoresDaOperacao = Esquemas['IndicadoresResponse'];
 export type PrazoDoServico = Esquemas['PrazoDoServicoResponse'];
 export type SugestaoReotimizacao = Esquemas['SugestaoReotimizacaoResponse'];
 export type ResumoDasSugestoes = Esquemas['ResumoDasSugestoesResponse'];
+
+// Aviso de chegada (ADR 0052).
+export type ResumoDeContatos = Esquemas['ResumoDeContatosResponse'];
+export type ImportacaoDeContatos = Esquemas['ImportacaoDeContatosResponse'];

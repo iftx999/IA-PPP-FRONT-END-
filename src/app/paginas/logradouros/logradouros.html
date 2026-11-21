@@ -10,6 +10,9 @@
   </div>
   @if (podeGerir()) {
     <div class="acoes-topo">
+      <button matButton="outlined" type="button" (click)="importarCelulares()">
+        <span class="material-symbols-rounded" aria-hidden="true">sms</span> Importar celulares
+      </button>
       <button matButton="outlined" type="button" (click)="abrirImportacao('ENDERECOS')">
         <span class="material-symbols-rounded" aria-hidden="true">home_pin</span> Importar endereços
       </button>
@@ -63,7 +66,12 @@
         </div>
       } @empty {
         @if (cobertura.isLoading()) {
-          <div class="esqueleto pequeno" role="status" aria-busy="true" aria-label="Carregando cobertura"></div>
+          <div
+            class="esqueleto pequeno"
+            role="status"
+            aria-busy="true"
+            aria-label="Carregando cobertura"
+          ></div>
         }
       }
     </section>
@@ -143,6 +151,16 @@
     }
   } @else {
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+  }
+
+  @if (contatos.hasValue()) {
+    <p class="nota contatos">
+      <span class="material-symbols-rounded" aria-hidden="true">sms</span>
+      {{ fmt.numero(contatos.value().total) }} imóveis com celular para o aviso "Estou chegando"
+      @if (contatos.value().atualizadoEm; as quando) {
+        · última importação {{ fmt.dataEHora(quando) }}
+      }
+    </p>
   }
 
   @if (historico.hasValue() && historico.value().length) {

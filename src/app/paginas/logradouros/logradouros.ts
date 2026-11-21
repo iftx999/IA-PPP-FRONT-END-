@@ -11,6 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
 import { debounceTime, firstValueFrom } from 'rxjs';
 import type {
+  ResumoDeContatos,
   CoberturaEnderecos,
   ImportacaoLogradouro,
   PaginaLogradouros,
@@ -22,6 +23,7 @@ import { filtrosNaUrl } from '../../nucleo/filtros';
 import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { arvoreDeUnidades } from '../../nucleo/unidades-arvore';
+import { ImportarContatos } from './importar-contatos';
 import {
   MODELO_ENDERECOS,
   MODELO_TRECHOS,
@@ -102,6 +104,9 @@ export class Logradouros {
   protected readonly indicadores = computed(() =>
     this.cobertura.hasValue() ? indicadoresDaCobertura(this.cobertura.value()) : [],
   );
+  protected readonly contatos = httpResource<ResumoDeContatos>(() =>
+    this.podeGerir() ? '/api/v1/contatos-dos-imoveis' : undefined,
+  );
   protected readonly historico = httpResource<ImportacaoLogradouro[]>(() =>
     this.podeGerir() ? '/api/v1/logradouros/importacoes' : undefined,
   );
@@ -118,6 +123,18 @@ export class Logradouros {
 
   protected irParaPagina(pagina: number): void {
     this.filtros.aplicar({ pagina: pagina > 0 ? String(pagina) : null });
+  }
+
+  /** ADR 0052: celulares dos imóveis para o aviso de chegada. */
+  protected importarCelulares(): void {
+    this.dialogos
+      .open(ImportarContatos, { width: '640px', maxWidth: '96vw', autoFocus: 'first-tabbable' })
+      .afterClosed()
+      .subscribe((importou) => {
+        if (importou) {
+          this.contatos.reload();
+        }
+      });
   }
 
   // ----- Importação -----
