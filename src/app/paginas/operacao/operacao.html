@@ -1,0 +1,480 @@
+<header class="cabecalho">
+  <div class="titulo">
+    <span class="rotulo">Serviços de campo</span>
+    <h1>Operação do dia</h1>
+    <p class="orientacao">
+      Onde estão as equipes, como andam as OS e o que pede uma nova rota. Atrasos e tempos são
+      estimativas.
+    </p>
+  </div>
+</header>
+
+@if (!sessao.usuario()) {
+  <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+} @else if (!podeProgramar()) {
+  <section class="cartao aviso" role="alert">
+    <p class="rotulo">Sem acesso</p>
+    <p>Seu perfil não permite acompanhar a operação de campo.</p>
+  </section>
+} @else {
+  <section class="barra-filtros" aria-label="Unidade, visão e período">
+    @if (unidades.hasValue()) {
+      <aurora-filtro-unidade
+        [unidades]="unidades.value()"
+        [valor]="unidade()"
+        rotulo="Unidade"
+        (escolha)="escolherUnidade($event)"
+      />
+    }
+    <mat-button-toggle-group
+      class="abas"
+      aria-label="Visão"
+      [value]="aba()"
+      (change)="escolherAba($event.value)"
+    >
+      <mat-button-toggle value="mapa">
+        <span class="material-symbols-rounded" aria-hidden="true">map</span> Mapa do dia
+      </mat-button-toggle>
+      <mat-button-toggle value="indicadores">
+        <span class="material-symbols-rounded" aria-hidden="true">monitoring</span> Indicadores
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+    @if (aba() === 'mapa') {
+      <mat-form-field class="filtro">
+        <mat-label>Dia</mat-label>
+        <input
+          matInput
+          [formControl]="campoData"
+          [matDatepicker]="calDia"
+          (dateChange)="escolherData($event.value)"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="calDia" />
+        <mat-datepicker #calDia />
+      </mat-form-field>
+    } @else {
+      <mat-form-field class="filtro periodo">
+        <mat-label>Período (até 92 dias)</mat-label>
+        <mat-date-range-input [formGroup]="periodo" [rangePicker]="calPeriodo">
+          <input matStartDate formControlName="de" placeholder="Início" />
+          <input
+            matEndDate
+            formControlName="ate"
+            placeholder="Fim"
+            (dateChange)="escolherPeriodo()"
+          />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matIconSuffix [for]="calPeriodo" />
+        <mat-date-range-picker #calPeriodo />
+      </mat-form-field>
+    }
+  </section>
+
+  @if (aba() === 'mapa') {
+    @if (abertas().length) {
+      <section class="cartao sugestoes" aria-labelledby="titulo-sugestoes">
+        <div class="titulo-com-acoes">
+          <h2 id="titulo-sugestoes">
+            <span class="material-symbols-rounded" aria-hidden="true">alt_route</span>
+            Pedem uma nova rota
+            <span class="contagem">{{ abertas().length }}</span>
+          </h2>
+          <p class="nota">
+            Reotimizar junta todas as sugestões da unidade num cálculo só. Você confere e publica na
+            roteirização.
+          </p>
+        </div>
+        <ul class="lista-sugestoes">
+          @for (s of abertas(); track s.id) {
+            @let g = rotuloGatilho(s.gatilho);
+            <li>
+              <span class="material-symbols-rounded icone {{ g.tom }}" aria-hidden="true">{{
+                g.icone
+              }}</span>
+              <div class="texto">
+                <aurora-selo [tom]="g.tom">{{ g.texto }}</aurora-selo>
+                <p>{{ s.descricao }}</p>
+                <span class="sub">Detectada {{ fmt.desde(s.criadaEm) }}</span>
+              </div>
+              <div class="acoes">
+                <button
+                  matButton="filled"
+                  type="button"
+                  [disabled]="decidindo() !== null"
+                  (click)="aceitar(s)"
+                >
+                  @if (decidindo() === s.id) {
+                    <mat-spinner diameter="18" />
+                  }
+                  Reotimizar
+                </button>
+                <button
+                  matButton
+                  type="button"
+                  [disabled]="decidindo() !== null"
+                  (click)="ignorar(s)"
+                >
+                  Ignorar
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (mapaDoDia.error()) {
+      <p class="erro" role="alert">
+        <span class="material-symbols-rounded" aria-hidden="true">error</span>Não deu para carregar
+        o mapa do dia. Tente de novo.
+      </p>
+    }
+
+    <div class="dia">
+      <section class="cartao painel-mapa" aria-label="Mapa do dia">
+        <div #mapa class="mapa" role="region" aria-label="Mapa com as equipes e as OS do dia"></div>
+        <ul class="legenda" aria-label="Situação das OS no mapa">
+          @for (s of legenda(); track s.situacao) {
+            <li>
+              <span
+                class="ponto"
+                [style.background]="'var(' + s.cor + ')'"
+                aria-hidden="true"
+              ></span>
+              {{ s.texto }} <b>{{ fmt.numero(s.quantidade) }}</b>
+            </li>
+          }
+          <li><span class="anel" aria-hidden="true"></span> Emergencial</li>
+          @if (semLocal()) {
+            <li class="sub">{{ fmt.numero(semLocal()) }} sem local no mapa</li>
+          }
+        </ul>
+      </section>
+
+      <section class="cartao equipes" aria-labelledby="titulo-equipes">
+        <h2 id="titulo-equipes">Equipes</h2>
+        <p class="metricas">
+          <span
+            ><b>{{ fmt.numero(emJornada()) }}</b> em jornada</span
+          >
+          <span [class.alerta]="atrasadas() > 0"
+            ><b>{{ fmt.numero(atrasadas()) }}</b> com atraso de 30 min ou mais</span
+          >
+          <span [class.alerta]="vencidas() > 0"
+            ><b>{{ fmt.numero(vencidas()) }}</b> OS com prazo vencido</span
+          >
+        </p>
+        @if (mapaDoDia.isLoading() && !mapaDoDia.hasValue()) {
+          <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+        } @else if (!equipes().length) {
+          <div class="vazio">
+            <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+            <p>Nenhuma equipe ativa nesta unidade.</p>
+          </div>
+        } @else {
+          <ul class="lista-equipes">
+            @for (e of equipes(); track e.id) {
+              @let os = ordensDaEquipe(e.id);
+              @let a = fmt.atraso(e.atrasoMin);
+              <li>
+                <button
+                  type="button"
+                  class="equipe"
+                  [disabled]="!e.posicao"
+                  (click)="focarEquipe(e)"
+                >
+                  <span class="visualmente-oculto">Mostrar no mapa: </span>
+                  <span class="linha1">
+                    <span class="nome">{{ e.nome }}</span>
+                    @if (e.emJornada) {
+                      <aurora-selo [tom]="a.tom">{{ a.texto }}</aurora-selo>
+                    } @else if (e.jornadaFim) {
+                      <aurora-selo tom="neutro">Jornada encerrada</aurora-selo>
+                    } @else {
+                      <aurora-selo tom="neutro">Sem jornada</aurora-selo>
+                    }
+                  </span>
+                  <span class="sub">
+                    {{ fmt.numero(os.abertas) }} abertas ·
+                    {{ fmt.numero(os.encerradas) }} encerradas
+                    @if (e.emJornada) {
+                      · posição {{ fmt.desde(e.posicaoEm) }}
+                    }
+                    @if (e.fimPrevisto && e.emJornada) {
+                      · fim previsto {{ fmt.hora(e.fimPrevisto) }}
+                    }
+                  </span>
+                  @if (os.atual; as atual) {
+                    <span class="sub atual">
+                      {{ rotuloOs(atual.status).texto }}: OS {{ atual.numero }} ·
+                      {{ atual.servicoNome }}
+                    </span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    @if (decididas().length) {
+      <section class="cartao decididas" aria-labelledby="titulo-decididas">
+        <h2 id="titulo-decididas">Sugestões do dia já resolvidas</h2>
+        <ul class="opcoes">
+          @for (s of decididas(); track s.id) {
+            @let sit = rotuloSituacaoSugestao(s.situacao);
+            <li>
+              <span>
+                <span class="nome">{{ rotuloGatilho(s.gatilho).texto }}</span>
+                <span class="sub">{{ s.descricao }}</span>
+              </span>
+              <aurora-selo [tom]="sit.tom">{{ sit.texto }}</aurora-selo>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  } @else {
+    @if (indicadores.error()) {
+      <p class="erro" role="alert">
+        <span class="material-symbols-rounded" aria-hidden="true">error</span>Não deu para calcular
+        os indicadores deste período.
+      </p>
+    } @else if (!indicadores.hasValue()) {
+      <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+    } @else {
+      @let ind = indicadores.value();
+      @let r = ind.resumo;
+      <section class="numeros-da-operacao" aria-label="Resumo do período">
+        <div class="cartao numero">
+          <span class="rotulo">OS programadas</span>
+          <span class="valor">{{ fmt.numero(r.ordens) }}</span>
+          <span class="sub"
+            >{{ fmt.numero(r.executadas) }} executadas · {{ fmt.numero(r.naoExecutadas) }} não
+            executadas · {{ fmt.numero(r.devolvidas) }} devolvidas</span
+          >
+        </div>
+        <div class="cartao numero">
+          <span class="rotulo">Executadas no prazo</span>
+          <span class="valor">{{ fmt.porcentagem(r.noPrazo, r.noPrazo + r.foraDoPrazo) }}</span>
+          <span class="sub"
+            >{{ fmt.numero(r.noPrazo) }} no prazo · {{ fmt.numero(r.foraDoPrazo) }} fora</span
+          >
+        </div>
+        <div class="cartao numero" [class.alerta]="r.vencidasAbertas > 0">
+          <span class="rotulo">Abertas com prazo vencido</span>
+          <span class="valor">{{ fmt.numero(r.vencidasAbertas) }}</span>
+          <span class="sub">RN-21, agora</span>
+        </div>
+        <div class="cartao numero">
+          <span class="rotulo">Execução média</span>
+          <span class="valor">{{ fmt.minutos(r.execucaoMediaMin) }}</span>
+          <span class="sub">sem as paralisações</span>
+        </div>
+        <div class="cartao numero">
+          <span class="rotulo">Deslocamento médio</span>
+          <span class="valor">{{ fmt.minutos(r.deslocamentoMedioMin) }}</span>
+          <span class="sub">entre uma OS e a seguinte</span>
+        </div>
+        <div class="cartao numero">
+          <span class="rotulo">Percorrido</span>
+          <span class="valor"
+            >{{ r.km.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }} km</span
+          >
+          <span class="sub">pelas posições das jornadas</span>
+        </div>
+      </section>
+
+      @if (!r.ordens) {
+        <section class="cartao vazio">
+          <span class="material-symbols-rounded" aria-hidden="true">event_busy</span>
+          <p>Nenhuma OS programada neste período.</p>
+        </section>
+      } @else {
+        <section class="cartao" aria-labelledby="titulo-prazos">
+          <h2 id="titulo-prazos">Prazo por serviço</h2>
+          <aurora-grafico-prazos [prazos]="ind.prazos" />
+          <details class="tabela-dados">
+            <summary>Ver como tabela</summary>
+            <table mat-table [dataSource]="ind.prazos">
+              <ng-container matColumnDef="servico">
+                <th mat-header-cell *matHeaderCellDef>Serviço</th>
+                <td mat-cell *matCellDef="let p">{{ p.servico }}</td>
+              </ng-container>
+              <ng-container matColumnDef="noPrazo">
+                <th mat-header-cell *matHeaderCellDef class="num">No prazo</th>
+                <td mat-cell *matCellDef="let p" class="num">{{ fmt.numero(p.noPrazo) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="foraDoPrazo">
+                <th mat-header-cell *matHeaderCellDef class="num">Fora do prazo</th>
+                <td mat-cell *matCellDef="let p" class="num">{{ fmt.numero(p.foraDoPrazo) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="vencidas">
+                <th mat-header-cell *matHeaderCellDef class="num">Abertas vencidas</th>
+                <td mat-cell *matCellDef="let p" class="num">
+                  {{ fmt.numero(p.vencidasAbertas) }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="abertas">
+                <th mat-header-cell *matHeaderCellDef class="num">Abertas no prazo</th>
+                <td mat-cell *matCellDef="let p" class="num">{{ fmt.numero(p.abertasNoPrazo) }}</td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="colunasPrazos"></tr>
+              <tr mat-row *matRowDef="let row; columns: colunasPrazos"></tr>
+            </table>
+          </details>
+        </section>
+
+        <div class="duas-colunas">
+          <section class="cartao" aria-labelledby="titulo-tempos">
+            <h2 id="titulo-tempos">Tempo real × tempo padrão</h2>
+            <p class="nota">
+              Medido pelo app, do início ao encerramento, sem as paralisações. Com 10 OS ou mais e
+              diferença acima de 15%, sugerimos um novo tempo padrão para o catálogo.
+            </p>
+            @if (!ind.tempos.length) {
+              <p class="sub">Nenhuma OS executada pelo app neste período.</p>
+            } @else {
+              <div class="rolagem">
+                <table mat-table [dataSource]="ind.tempos">
+                  <ng-container matColumnDef="servico">
+                    <th mat-header-cell *matHeaderCellDef>Serviço</th>
+                    <td mat-cell *matCellDef="let t">{{ t.servico }}</td>
+                  </ng-container>
+                  <ng-container matColumnDef="amostras">
+                    <th mat-header-cell *matHeaderCellDef class="num">OS</th>
+                    <td mat-cell *matCellDef="let t" class="num">{{ fmt.numero(t.amostras) }}</td>
+                  </ng-container>
+                  <ng-container matColumnDef="real">
+                    <th mat-header-cell *matHeaderCellDef class="num">Real médio</th>
+                    <td mat-cell *matCellDef="let t" class="num">
+                      {{ fmt.minutos(t.execucaoMediaMin) }}
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="padrao">
+                    <th mat-header-cell *matHeaderCellDef class="num">Padrão médio</th>
+                    <td mat-cell *matCellDef="let t" class="num">
+                      {{ fmt.minutos(t.padraoMedioMin) }}
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="diferenca">
+                    <th mat-header-cell *matHeaderCellDef>Mediana</th>
+                    <td mat-cell *matCellDef="let t">
+                      @let d = fmt.diferenca(t.razaoMediana);
+                      <aurora-selo [tom]="d.tom">{{ d.texto }}</aurora-selo>
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="sugerido">
+                    <th mat-header-cell *matHeaderCellDef>Tempo padrão</th>
+                    <td mat-cell *matCellDef="let t">
+                      @if (t.tempoSugerido != null) {
+                        <span class="sugerido">
+                          <s>{{
+                            fmt.tempoPadrao(t.tempoPadraoAtual, t.tempoPorUnidade, t.unidadeMedida)
+                          }}</s>
+                          <span class="material-symbols-rounded" aria-hidden="true"
+                            >arrow_forward</span
+                          >
+                          <b>{{
+                            fmt.tempoPadrao(t.tempoSugerido, t.tempoPorUnidade, t.unidadeMedida)
+                          }}</b>
+                          <span class="visualmente-oculto">sugerido</span>
+                        </span>
+                      } @else {
+                        {{
+                          fmt.tempoPadrao(t.tempoPadraoAtual, t.tempoPorUnidade, t.unidadeMedida)
+                        }}
+                      }
+                    </td>
+                  </ng-container>
+                  <tr mat-header-row *matHeaderRowDef="colunasTempos"></tr>
+                  <tr mat-row *matRowDef="let row; columns: colunasTempos"></tr>
+                </table>
+              </div>
+            }
+          </section>
+
+          <section class="cartao" aria-labelledby="titulo-motivos">
+            <h2 id="titulo-motivos">Motivos</h2>
+            @if (!motivosPorTipo().length) {
+              <p class="sub">Nenhuma paralisação, devolução ou não execução neste período.</p>
+            }
+            @for (g of motivosPorTipo(); track g.tipo) {
+              <h3>{{ tipoDoMotivo[g.tipo] ?? g.tipo }}</h3>
+              <ul class="motivos">
+                @for (m of g.itens; track m.nome) {
+                  <li>
+                    <span class="nome">{{ m.nome }}</span>
+                    <span class="barra" aria-hidden="true"
+                      ><span [style.width.%]="(m.quantidade / g.maior) * 100"></span
+                    ></span>
+                    <b>{{ fmt.numero(m.quantidade) }}</b>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        </div>
+
+        <section class="cartao" aria-labelledby="titulo-produtividade">
+          <h2 id="titulo-produtividade">Produtividade por equipe</h2>
+          <div class="rolagem">
+            <table mat-table [dataSource]="ind.equipes">
+              <ng-container matColumnDef="equipe">
+                <th mat-header-cell *matHeaderCellDef>Equipe</th>
+                <td mat-cell *matCellDef="let e">{{ e.equipe }}</td>
+              </ng-container>
+              <ng-container matColumnDef="executadas">
+                <th mat-header-cell *matHeaderCellDef class="num">Executadas</th>
+                <td mat-cell *matCellDef="let e" class="num">{{ fmt.numero(e.executadas) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="naoExecutadas">
+                <th mat-header-cell *matHeaderCellDef class="num">Não executadas</th>
+                <td mat-cell *matCellDef="let e" class="num">{{ fmt.numero(e.naoExecutadas) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="devolvidas">
+                <th mat-header-cell *matHeaderCellDef class="num">Devolvidas</th>
+                <td mat-cell *matCellDef="let e" class="num">{{ fmt.numero(e.devolvidas) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="horas">
+                <th mat-header-cell *matHeaderCellDef class="num">Jornada</th>
+                <td mat-cell *matCellDef="let e" class="num">
+                  {{ fmt.duracao(e.horasDeJornada * 60) }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="osPorHora">
+                <th mat-header-cell *matHeaderCellDef class="num">OS por hora</th>
+                <td mat-cell *matCellDef="let e" class="num">
+                  {{
+                    e.osPorHora == null
+                      ? '—'
+                      : e.osPorHora.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+                  }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="km">
+                <th mat-header-cell *matHeaderCellDef class="num">km (por OS)</th>
+                <td mat-cell *matCellDef="let e" class="num">
+                  {{ e.km.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }}
+                  @if (e.kmPorOs != null) {
+                    <span class="sub">
+                      ({{ e.kmPorOs.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }})</span
+                    >
+                  }
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="deslocamento">
+                <th mat-header-cell *matHeaderCellDef class="num">Deslocamento médio</th>
+                <td mat-cell *matCellDef="let e" class="num">
+                  {{ fmt.minutos(e.deslocamentoMedioMin) }}
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="colunasEquipes"></tr>
+              <tr mat-row *matRowDef="let row; columns: colunasEquipes"></tr>
+            </table>
+          </div>
+        </section>
+      }
+    }
+  }
+}

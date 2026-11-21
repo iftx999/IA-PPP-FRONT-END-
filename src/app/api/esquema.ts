@@ -788,6 +788,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/operacao/sugestoes/{id}/ignorar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['ignorar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/sugestoes/{id}/aceitar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['aceitar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/minhas-ordens/{id}/devolver': {
     parameters: {
       query?: never;
@@ -1764,6 +1796,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/operacao/sugestoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['sugestoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/indicadores': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['indicadores'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/dia': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['mapa'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/minhas-ordens': {
     parameters: {
       query?: never;
@@ -2132,6 +2212,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/campo/rota': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['rota'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/campo/jornada': {
     parameters: {
       query?: never;
@@ -2140,6 +2236,22 @@ export interface paths {
       cookie?: never;
     };
     get: operations['pacote'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/equipes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['equipes_1'];
     put?: never;
     post?: never;
     delete?: never;
@@ -3170,6 +3282,7 @@ export interface components {
       /** Format: uuid */
       unidadeId: string;
       equipes: string[];
+      ordens: string[] | null;
     };
     NovoClienteRequest: {
       codigo: string;
@@ -3301,6 +3414,32 @@ export interface components {
       decididoPor: string | null;
       /** Format: date-time */
       decididoEm: string | null;
+    };
+    SugestaoReotimizacaoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      unidadeId: string;
+      /** Format: date */
+      data: string;
+      gatilho: string;
+      /** Format: uuid */
+      equipeId: string | null;
+      equipeNome: string | null;
+      /** Format: uuid */
+      osId: string | null;
+      /** Format: int64 */
+      osNumero: number | null;
+      descricao: string;
+      /** Format: int32 */
+      atrasoMin: number | null;
+      situacao: string;
+      /** Format: date-time */
+      criadaEm: string;
+      /** Format: date-time */
+      decididaEm: string | null;
+      /** Format: uuid */
+      roteirizacaoId: string | null;
     };
     NovaMetaRequest: {
       /** Format: uuid */
@@ -3553,6 +3692,8 @@ export interface components {
       ordem: components['schemas']['OrdemServicoResponse'];
       /** Format: uuid */
       servicoVersaoId: string;
+      /** Format: int32 */
+      ultimaSequencia: number;
     };
     PacoteResponse: {
       /** Format: int64 */
@@ -4283,6 +4424,153 @@ export interface components {
       /** Format: int32 */
       tamanho: number;
     };
+    IndicadoresResponse: {
+      /** Format: date */
+      de: string;
+      /** Format: date */
+      ate: string;
+      resumo: components['schemas']['ResumoDaOperacaoResponse'];
+      prazos: components['schemas']['PrazoDoServicoResponse'][];
+      tempos: components['schemas']['TempoDoServicoResponse'][];
+      motivos: components['schemas']['MotivoDaOperacaoResponse'][];
+      equipes: components['schemas']['ProdutividadeDaEquipeResponse'][];
+    };
+    MotivoDaOperacaoResponse: {
+      tipo: string;
+      codigo: string;
+      nome: string;
+      /** Format: int32 */
+      quantidade: number;
+    };
+    PrazoDoServicoResponse: {
+      /** Format: uuid */
+      servicoId: string;
+      servico: string;
+      /** Format: int32 */
+      noPrazo: number;
+      /** Format: int32 */
+      foraDoPrazo: number;
+      /** Format: int32 */
+      vencidasAbertas: number;
+      /** Format: int32 */
+      abertasNoPrazo: number;
+    };
+    ProdutividadeDaEquipeResponse: {
+      /** Format: uuid */
+      equipeId: string;
+      equipe: string;
+      /** Format: int32 */
+      executadas: number;
+      /** Format: int32 */
+      naoExecutadas: number;
+      /** Format: int32 */
+      devolvidas: number;
+      /** Format: double */
+      horasDeJornada: number;
+      /** Format: double */
+      osPorHora: number | null;
+      /** Format: double */
+      km: number;
+      /** Format: double */
+      kmPorOs: number | null;
+      /** Format: double */
+      deslocamentoMedioMin: number | null;
+    };
+    ResumoDaOperacaoResponse: {
+      /** Format: int32 */
+      ordens: number;
+      /** Format: int32 */
+      executadas: number;
+      /** Format: int32 */
+      naoExecutadas: number;
+      /** Format: int32 */
+      devolvidas: number;
+      /** Format: int32 */
+      noPrazo: number;
+      /** Format: int32 */
+      foraDoPrazo: number;
+      /** Format: int32 */
+      vencidasAbertas: number;
+      /** Format: double */
+      deslocamentoMedioMin: number | null;
+      /** Format: double */
+      execucaoMediaMin: number | null;
+      /** Format: double */
+      km: number;
+    };
+    TempoDoServicoResponse: {
+      /** Format: uuid */
+      servicoId: string;
+      servico: string;
+      unidadeMedida: string;
+      tempoPorUnidade: boolean;
+      /** Format: int32 */
+      amostras: number;
+      /** Format: double */
+      execucaoMediaMin: number;
+      /** Format: double */
+      padraoMedioMin: number;
+      /** Format: double */
+      razaoMediana: number | null;
+      /** Format: double */
+      tempoPadraoAtual: number;
+      /** Format: double */
+      tempoSugerido: number | null;
+    };
+    EquipeNoDiaResponse: {
+      /** Format: uuid */
+      id: string;
+      nome: string;
+      /** Format: uuid */
+      unidadeId: string;
+      emJornada: boolean;
+      /** Format: date-time */
+      jornadaInicio: string | null;
+      /** Format: date-time */
+      jornadaFim: string | null;
+      posicao: components['schemas']['PontoDaOperacaoDto'] | null;
+      /** Format: date-time */
+      posicaoEm: string | null;
+      /** Format: double */
+      precisaoM: number | null;
+      /** Format: int32 */
+      atrasoMin: number | null;
+      /** Format: date-time */
+      fimPrevisto: string | null;
+    };
+    MapaDoDiaResponse: {
+      /** Format: date */
+      data: string;
+      /** Format: date-time */
+      geradoEm: string;
+      equipes: components['schemas']['EquipeNoDiaResponse'][];
+      ordens: components['schemas']['OrdemNoDiaResponse'][];
+      /** Format: int32 */
+      sugestoesAbertas: number;
+    };
+    OrdemNoDiaResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int64 */
+      numero: number;
+      servicoNome: string;
+      status: string;
+      prioridade: string;
+      /** Format: uuid */
+      equipeId: string | null;
+      /** Format: int32 */
+      sequenciaRota: number | null;
+      ponto: components['schemas']['PontoDaOperacaoDto'] | null;
+      /** Format: date-time */
+      prazoEm: string | null;
+      vencida: boolean;
+    };
+    PontoDaOperacaoDto: {
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+    };
     LinhaMetaDto: {
       /** Format: uuid */
       unidadeId: string;
@@ -4717,6 +5005,55 @@ export interface components {
       criadaEm: string;
       criadaPor: string | null;
       definicao: components['schemas']['DefinicaoDto'];
+    };
+    ParadaResponse: {
+      /** Format: uuid */
+      ordemServicoId: string;
+      /** Format: int32 */
+      ordem: number;
+      /** Format: date-time */
+      chegadaPrevista: string;
+      /** Format: date-time */
+      saidaPrevista: string;
+      /** Format: double */
+      latitude: number | null;
+      /** Format: double */
+      longitude: number | null;
+    };
+    RotaResponse: {
+      /** Format: uuid */
+      roteirizacaoId: string;
+      origem: string;
+      calculo: string;
+      /** Format: date-time */
+      publicadaEm: string | null;
+      /** Format: date-time */
+      inicio: string;
+      /** Format: date-time */
+      fimPrevisto: string;
+      /** Format: double */
+      km: number;
+      /** Format: int32 */
+      minutosDeslocamento: number;
+      /** Format: int32 */
+      minutosServico: number;
+      /** Format: double */
+      partidaLatitude: number | null;
+      /** Format: double */
+      partidaLongitude: number | null;
+      tracado: number[][][];
+      paradas: components['schemas']['ParadaResponse'][];
+    };
+    EquipeDoDiaResponse: {
+      /** Format: uuid */
+      id: string;
+      nome: string;
+      /** Format: int64 */
+      ordensHoje: number;
+      /** Format: int64 */
+      emergenciais: number;
+      veiculoNome: string | null;
+      jornadaAberta: boolean;
     };
     MotivoResponse: {
       tipo: string;
@@ -6438,6 +6775,50 @@ export interface operations {
       };
     };
   };
+  ignorar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SugestaoReotimizacaoResponse'];
+        };
+      };
+    };
+  };
+  aceitar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SugestaoReotimizacaoResponse'];
+        };
+      };
+    };
+  };
   devolver: {
     parameters: {
       query?: never;
@@ -8130,6 +8511,76 @@ export interface operations {
       };
     };
   };
+  sugestoes: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        data?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SugestaoReotimizacaoResponse'][];
+        };
+      };
+    };
+  };
+  indicadores: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        de?: string;
+        ate?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['IndicadoresResponse'];
+        };
+      };
+    };
+  };
+  mapa: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        data?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MapaDoDiaResponse'];
+        };
+      };
+    };
+  };
   listar_11: {
     parameters: {
       query?: never;
@@ -8645,6 +9096,29 @@ export interface operations {
       };
     };
   };
+  rota: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+        'If-None-Match'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RotaResponse'];
+        };
+      };
+    };
+  };
   pacote: {
     parameters: {
       query?: {
@@ -8666,6 +9140,28 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['PacoteResponse'];
+        };
+      };
+    };
+  };
+  equipes_1: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['EquipeDoDiaResponse'][];
         };
       };
     };

@@ -18,6 +18,8 @@ const TELAS = [
   '/equipes',
   '/ordens',
   '/roteirizacao',
+  '/operacao',
+  '/operacao?aba=indicadores',
   '/celulares',
   '/minhas-ordens',
   '/servicos',

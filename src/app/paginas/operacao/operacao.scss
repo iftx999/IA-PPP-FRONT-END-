@@ -1,0 +1,338 @@
+// Operação do dia (ADR 0049). Classes comuns (cabecalho, nota, erro, esqueleto, metricas, vazio) vêm de campanhas.scss.
+:host {
+  display: block;
+}
+
+h2 {
+  margin: 0 0 var(--space-2);
+  font: 600 var(--fs-h2) var(--font-display);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font: 600 var(--fs-label) var(--font-ui);
+  color: var(--text-2);
+}
+
+.sub {
+  color: var(--text-3);
+  font-size: var(--fs-small);
+}
+
+.abas .material-symbols-rounded {
+  font-size: 18px;
+  vertical-align: -4px;
+  margin-right: 4px;
+}
+
+.periodo {
+  width: 260px;
+}
+
+.titulo-com-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  .nota {
+    margin: 0;
+  }
+}
+
+.contagem {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--warn);
+  color: var(--bg-0);
+  font: 600 var(--fs-small) var(--font-ui);
+}
+
+.sugestoes {
+  margin-bottom: var(--space-4);
+  border-left: 3px solid var(--warn);
+}
+
+.lista-sugestoes {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-top: var(--border);
+    @media (max-width: 700px) {
+      grid-template-columns: auto 1fr;
+      .acoes {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+  .icone {
+    font-size: 28px;
+    color: var(--neutral);
+    &.perigo {
+      color: var(--danger);
+    }
+    &.atencao {
+      color: var(--warn);
+    }
+  }
+  .texto p {
+    margin: var(--space-1) 0 2px;
+  }
+  .acoes {
+    display: flex;
+    gap: var(--space-1);
+    mat-spinner {
+      display: inline-block;
+      margin-right: 6px;
+    }
+  }
+}
+
+.dia {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.painel-mapa {
+  padding: 0;
+  overflow: hidden;
+  .mapa {
+    height: min(64vh, 620px);
+    min-height: 360px;
+  }
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  border-top: var(--border);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  b {
+    color: var(--text-1);
+  }
+  .ponto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .anel {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--danger);
+  }
+}
+
+.equipes {
+  max-height: calc(min(64vh, 620px) + 48px);
+  overflow: auto;
+}
+
+.lista-equipes {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  li + li {
+    border-top: var(--border);
+  }
+  .equipe {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-1);
+    border: 0;
+    border-radius: var(--radius-sm, 6px);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      background: var(--bg-3);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      cursor: default;
+    }
+  }
+  .linha1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .nome {
+    font-weight: 600;
+  }
+  .atual {
+    color: var(--text-2);
+  }
+}
+
+.decididas {
+  margin-top: var(--space-4);
+}
+
+.opcoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-bottom: var(--border);
+  }
+  .nome {
+    display: block;
+    font-weight: 600;
+  }
+  .sub {
+    display: block;
+  }
+}
+
+.numeros-da-operacao {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  .numero {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .rotulo {
+    color: var(--text-3);
+    font-size: var(--fs-label);
+  }
+  .valor {
+    font: 600 28px/1.1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .alerta .valor {
+    color: var(--danger);
+  }
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  align-items: start;
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sugerido {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  s {
+    color: var(--text-3);
+  }
+  .material-symbols-rounded {
+    font-size: 16px;
+    color: var(--text-3);
+  }
+}
+
+.tabela-dados {
+  margin-top: var(--space-2);
+  summary {
+    cursor: pointer;
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.motivos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  li {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(60px, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-small);
+  }
+  .nome {
+    font: inherit;
+    color: var(--text-2);
+  }
+  .barra {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--bg-3);
+    overflow: hidden;
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      background: var(--accent-2);
+    }
+  }
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+}

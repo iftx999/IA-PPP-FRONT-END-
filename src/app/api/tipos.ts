@@ -185,3 +185,11 @@ export type MotivoSemRota = OsSemRota['motivo'];
 export type CandidatasDaRota = Esquemas['CandidatasResponse'];
 export type OrdemCandidata = Esquemas['OrdemCandidataResponse'];
 export type EquipeCandidata = Esquemas['EquipeCandidataResponse'];
+
+// Operação do dia (J12, J7; ADR 0049).
+export type MapaDoDia = Esquemas['MapaDoDiaResponse'];
+export type EquipeNoDia = Esquemas['EquipeNoDiaResponse'];
+export type OrdemNoDia = Esquemas['OrdemNoDiaResponse'];
+export type IndicadoresDaOperacao = Esquemas['IndicadoresResponse'];
+export type PrazoDoServico = Esquemas['PrazoDoServicoResponse'];
+export type SugestaoReotimizacao = Esquemas['SugestaoReotimizacaoResponse'];
