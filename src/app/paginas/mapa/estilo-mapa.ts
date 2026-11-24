@@ -146,10 +146,13 @@ export function estiloBase(fundo: FundoDoMapa, escuro: boolean): StyleSpecificat
   };
 }
 
-/** OpenStreetMap escurecido e dessaturado no tema escuro ("vias discretas"); suave no claro. */
+/**
+ * OpenStreetMap invertido no tema escuro (brilho mínimo acima do máximo): nomes claros sobre fundo escuro, legíveis;
+ * suave no claro.
+ */
 export function pinturaDoFundo(escuro: boolean): Record<string, number> {
   return escuro
-    ? { 'raster-saturation': -0.85, 'raster-brightness-max': 0.36, 'raster-contrast': 0.12 }
+    ? { 'raster-saturation': -0.9, 'raster-brightness-min': 0.92, 'raster-brightness-max': 0.1, 'raster-contrast': 0.1 }
     : { 'raster-saturation': -0.45, 'raster-brightness-max': 1, 'raster-contrast': 0 };
 }
 

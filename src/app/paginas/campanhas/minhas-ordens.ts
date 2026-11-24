@@ -8,6 +8,7 @@ import type { MotivoDaOrdem, OrdemServico } from '../../api/tipos';
 import { data, dataEHora } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 import { AlvoDaOrdem } from './alvo-da-ordem';
 import { JustificativaOrdemDialogo, type DadosJustificativa } from './justificativa-ordem';
 import { ResultadoOrdemDialogo, type DadosResultado } from './resultado-ordem';
@@ -31,7 +32,7 @@ const PRIMEIRAS = 10;
  */
 @Component({
   selector: 'aurora-minhas-ordens',
-  imports: [AlvoDaOrdem, MatButtonModule, Selo],
+  imports: [Falha, AlvoDaOrdem, MatButtonModule, Selo],
   templateUrl: './minhas-ordens.html',
   styleUrl: './minhas-ordens.scss',
 })

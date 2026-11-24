@@ -1,6 +1,6 @@
 <header class="cabecalho">
   <div class="titulo">
-    <span class="rotulo">Da meta à ação</span>
+    <span class="rotulo">Operação de campo</span>
     <h1>Campanhas de ligação</h1>
     <p class="orientacao">
       Transforme os imóveis sem ligação em ordens de serviço para as equipes de campo. A carga
@@ -41,7 +41,7 @@
     </mat-button-toggle-group>
     <mat-form-field class="busca" subscriptSizing="dynamic">
       <span matPrefix class="material-symbols-rounded prefixo" aria-hidden="true">search</span>
-      <input matInput type="search" [formControl]="busca" placeholder="Buscar por nome ou unidade" aria-label="Buscar campanha" />
+      <input matInput type="search" [formControl]="busca" placeholder="Nome ou unidade" aria-label="Buscar campanha" />
     </mat-form-field>
     <mat-form-field class="filtro" subscriptSizing="dynamic">
       <mat-label>Ação</mat-label>
@@ -142,9 +142,7 @@
       }
     }
   } @else if (dados.error()) {
-    <section class="cartao aviso" role="alert">
-      <p>Não foi possível carregar as campanhas.</p>
-    </section>
+    <aurora-falha texto="Não foi possível carregar as campanhas." (tentar)="dados.reload()" />
   } @else {
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
   }
@@ -154,7 +152,7 @@
   <h2 mat-dialog-title>Nova campanha</h2>
   <mat-dialog-content>
     <form id="form-campanha" [formGroup]="form" (ngSubmit)="criar()" class="formulario">
-      <span class="rotulo">De onde vêm os imóveis</span>
+      <h3 class="secao-form">1. De onde vêm os imóveis</h3>
       <mat-button-toggle-group
         formControlName="origem"
         aria-label="Origem dos imóveis"
@@ -277,6 +275,14 @@
         }
       </section>
 
+      <h3 class="secao-form">2. O que fazer em cada imóvel</h3>
+      <mat-button-toggle-group formControlName="acao" aria-label="Ação" class="acoes-campanha">
+        @for (a of acoes; track a) {
+          <mat-button-toggle [value]="a">{{ rotuloAcao[a].titulo }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+      <p class="nota">{{ rotuloAcao[form.controls.acao.value].descricao }}</p>
+      <h3 class="secao-form">3. Nome e prazo</h3>
       <mat-form-field>
         <mat-label>Nome da campanha</mat-label>
         <input
@@ -287,13 +293,6 @@
         />
         <mat-error>Dê um nome com ao menos 3 letras.</mat-error>
       </mat-form-field>
-      <span class="rotulo">O que fazer em cada imóvel</span>
-      <mat-button-toggle-group formControlName="acao" aria-label="Ação" class="acoes-campanha">
-        @for (a of acoes; track a) {
-          <mat-button-toggle [value]="a">{{ rotuloAcao[a].titulo }}</mat-button-toggle>
-        }
-      </mat-button-toggle-group>
-      <p class="nota">{{ rotuloAcao[form.controls.acao.value].descricao }}</p>
       <mat-form-field class="prazo">
         <mat-label>Prazo</mat-label>
         <input
@@ -328,7 +327,7 @@
       @if (salvando()) {
         <mat-spinner diameter="18" />
       }
-      Criar {{ previa() ? fmt.numero(previa()!.imoveis) : '' }} OS
+      {{ previa() ? 'Criar ' + fmt.numero(previa()!.imoveis) + ' OS' : 'Criar campanha' }}
     </button>
   </mat-dialog-actions>
 </ng-template>

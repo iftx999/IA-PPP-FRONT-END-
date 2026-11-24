@@ -180,6 +180,8 @@
         </section>
       }
     }
+  } @else if (lista.error()) {
+    <aurora-falha texto="Não foi possível carregar os logradouros." (tentar)="lista.reload()" />
   } @else {
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
   }

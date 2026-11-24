@@ -12,6 +12,8 @@
     <p class="rotulo">Serviço não encontrado</p>
     <a matButton routerLink="/servicos">Voltar ao catálogo</a>
   </section>
+} @else if (catalogo.error()) {
+  <aurora-falha texto="Não foi possível carregar o serviço." (tentar)="catalogo.reload()" />
 } @else if (!catalogo.hasValue()) {
   <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
 } @else {

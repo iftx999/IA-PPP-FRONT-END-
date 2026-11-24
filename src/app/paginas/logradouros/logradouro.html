@@ -7,6 +7,8 @@
     <p class="rotulo">Sem acesso</p>
     <p>Seu perfil não permite gerenciar logradouros.</p>
   </section>
+} @else if (detalhe.error() && !naoEncontrado()) {
+  <aurora-falha texto="Não foi possível carregar o logradouro." (tentar)="detalhe.reload()" />
 } @else if (detalhe.error()) {
   <section class="cartao aviso" role="alert">
     <p class="rotulo">Logradouro não encontrado</p>

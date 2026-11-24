@@ -7,7 +7,7 @@ import { entrar } from './login';
  */
 test.describe('Retenção da auditoria', () => {
   test('administrador altera o prazo e o auditor vê o novo prazo', async ({ page, browser }) => {
-    await entrar(page, 'admin@exemplo.dev', '/admin/usuarios');
+    await entrar(page, 'admin@exemplo.dev', '/admin/usuarios?aba=seguranca');
     const politica = page.getByRole('region', { name: 'Retenção da auditoria' });
     await expect(politica).toContainText('60 meses (5 anos)');
 

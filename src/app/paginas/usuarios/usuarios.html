@@ -26,6 +26,12 @@
     <p>Seu perfil não permite gerenciar usuários.</p>
   </section>
 } @else if (usuarios()) {
+  <mat-button-toggle-group class="abas" [value]="aba()" (change)="escolherAba($event.value)"
+                           aria-label="Parte da tela" hideSingleSelectionIndicator>
+    <mat-button-toggle value="pessoas">Pessoas</mat-button-toggle>
+    <mat-button-toggle value="seguranca">Segurança de acesso</mat-button-toggle>
+  </mat-button-toggle-group>
+  @if (aba() === 'seguranca') {
   @if (politica.hasValue()) {
     <section class="cartao politica" aria-labelledby="titulo-politica">
       <span class="material-symbols-rounded icone" aria-hidden="true">phonelink_lock</span>
@@ -46,11 +52,12 @@
   }
   <aurora-retencao-auditoria />
   <aurora-sso-corporativo />
+  } @else {
 
   <div class="barra-filtros" role="search" aria-label="Filtros dos usuários">
     <mat-form-field class="busca" subscriptSizing="dynamic">
       <span matPrefix class="material-symbols-rounded prefixo" aria-hidden="true">search</span>
-      <input matInput type="search" [formControl]="busca" placeholder="Buscar por nome ou e-mail" aria-label="Buscar por nome ou e-mail" />
+      <input matInput type="search" [formControl]="busca" placeholder="Nome ou e-mail" aria-label="Buscar por nome ou e-mail" />
     </mat-form-field>
     <mat-button-toggle-group [value]="filtroSituacao()" (change)="escolherSituacao($event.value)"
                              aria-label="Situação" hideSingleSelectionIndicator>
@@ -190,6 +197,7 @@
     <mat-paginator [length]="filtrados().length" [pageSize]="pagina().tamanho" [pageSizeOptions]="[25, 50, 100]"
                    (page)="mudarPagina($event)" aria-label="Paginação dos usuários" />
   </section>
+  }
 } @else if (dados.error()) {
   <section class="cartao" role="alert">
     <p>Não foi possível carregar os usuários.</p>

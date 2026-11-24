@@ -37,6 +37,7 @@ import { SessaoService } from '../../nucleo/sessao';
 import { arvoreDeUnidades, filtrarUnidades, type OpcaoUnidade } from '../../nucleo/unidades-arvore';
 import { EscolherPonto, type Ponto } from '../../ui/escolher-ponto';
 import { Selo } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 
 /** "07:30:00" → Date de hoje nesse horário (o timepicker trabalha com Date). */
 function horario(texto: string): Date {
@@ -61,6 +62,7 @@ const daLista: ValidatorFn = (c) =>
 @Component({
   selector: 'aurora-equipes',
   imports: [
+    Falha,
     ReactiveFormsModule,
     MatAutocompleteModule,
     MatButtonModule,

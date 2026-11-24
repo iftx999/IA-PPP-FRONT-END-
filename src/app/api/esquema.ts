@@ -8592,6 +8592,7 @@ export interface operations {
         conferencia?: 'NAO_SE_APLICA' | 'PENDENTE' | 'CONFIRMADA' | 'DIVERGENTE';
         data?: string;
         atrasadas?: boolean;
+        abertas?: boolean;
         busca?: string;
         pagina?: number;
         tamanho?: number;

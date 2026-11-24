@@ -39,6 +39,7 @@ import { confirmarDescarte, type ComAlteracoes } from '../../nucleo/alteracoes';
 import { mensagemDeErro } from '../../nucleo/erro-api';
 import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
+import { Falha } from '../../ui/falha';
 import {
   ROTULO_ALVO,
   ROTULO_TIPO_PARAMETRO,
@@ -114,6 +115,7 @@ function parametroDoFormulario(v: FormParametro['value']): ParametroServico {
 @Component({
   selector: 'aurora-servico',
   imports: [
+    Falha,
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,

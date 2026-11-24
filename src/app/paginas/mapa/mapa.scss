@@ -7,7 +7,7 @@ h1 { font: 700 var(--fs-h1) var(--font-display); margin: 0; }
 .competencia { width: 210px; }
 .aviso { display: grid; gap: var(--space-2); max-width: 520px; p { margin: 0; } }
 
-.area-mapa { position: relative; flex: 1; min-height: 0; border: var(--border); border-radius: var(--radius-m); overflow: hidden; background: #1c2a22; }
+.area-mapa { position: relative; flex: 1; min-height: 0; border: var(--border); border-radius: var(--radius-m); overflow: hidden; background: var(--bg-3); }
 .mapa { position: absolute; inset: 0; }
 .falha { position: absolute; inset: 40% 20% auto; display: flex; gap: var(--space-3); }
 
@@ -26,7 +26,9 @@ h1 { font: 700 var(--fs-h1) var(--font-display); margin: 0; }
 .erro-flutuante { position: absolute; top: 72px; left: var(--space-3); display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 4px 4px 4px 12px; color: var(--danger); max-width: 420px; }
 
 .painel {
-  position: absolute; top: var(--space-3); right: var(--space-3); width: 248px; max-height: calc(100% - 150px); overflow: auto; contain: paint; --mat-checkbox-state-layer-size: 30px;
+  // Translúcido: com fundo opaco e rolagem, o Chromium deixa de desenhar o mapa abaixo do painel.
+  background: color-mix(in srgb, var(--bg-2) 96%, transparent);
+  position: absolute; top: var(--space-3); right: var(--space-3); width: 248px; max-height: calc(100% - 150px); overflow: auto; --mat-checkbox-state-layer-size: 30px;
   padding: var(--space-3); display: grid; gap: var(--space-2); align-content: start;
 }
 .painel.recolhido { width: auto; }

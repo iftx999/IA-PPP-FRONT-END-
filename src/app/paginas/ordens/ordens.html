@@ -3,8 +3,7 @@
     <span class="rotulo">Operação de campo</span>
     <h1>Programação de OS</h1>
     <p class="orientacao">
-      Crie OS para imóveis, trechos de rede ou uma rua inteira; escolha as planejadas e programe
-      para uma equipe numa data. Só seguem as OS dentro da área da equipe.
+      Crie as OS, marque na lista as que vão a campo e programe para uma equipe e uma data.
     </p>
   </div>
   @if (podeProgramar()) {
@@ -28,17 +27,6 @@
         (click)="verDevolvidas()"
       >
         <span class="material-symbols-rounded" aria-hidden="true">undo</span> Devolvidas
-      </button>
-      <button
-        matButton="outlined"
-        type="button"
-        [disabled]="!selecionadas()"
-        disabledInteractive
-        [matTooltip]="selecionadas() ? '' : 'Marque na lista as OS que quer programar'"
-        (click)="abrirProgramacao()"
-      >
-        <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
-        {{ selecionadas() ? 'Programar ' + fmt.numero(selecionadas()) : 'Programar selecionadas' }}
       </button>
       <button
         matButton="filled"
@@ -67,17 +55,15 @@
         matInput
         type="search"
         [formControl]="busca"
-        placeholder="Número da OS ou matrícula"
+        placeholder="Nº da OS ou matrícula"
         aria-label="Buscar OS"
       />
     </mat-form-field>
     <mat-form-field class="filtro" subscriptSizing="dynamic">
       <mat-label>Situação</mat-label>
-      <mat-select
-        [value]="filtros.valor('status') ?? ''"
-        (selectionChange)="filtrar({ status: $event.value })"
-      >
-        <mat-option value="">Todas</mat-option>
+      <mat-select [value]="situacao()" (selectionChange)="escolherSituacao($event.value)">
+        <mat-option value="ABERTAS">Em aberto</mat-option>
+        <mat-option value="TODAS">Todas</mat-option>
         @for (s of statusFiltro; track s) {
           <mat-option [value]="s">{{ rotulos.status[s].texto }}</mat-option>
         }
@@ -107,6 +93,30 @@
         }
       </mat-select>
     </mat-form-field>
+    <button
+      matButton="outlined"
+      type="button"
+      aria-controls="mais-filtros"
+      [attr.aria-expanded]="maisFiltros()"
+      (click)="maisFiltros.set(!maisFiltros())"
+    >
+      <span class="material-symbols-rounded" aria-hidden="true">tune</span>
+      {{ maisFiltros() ? 'Menos filtros' : 'Mais filtros' }}
+      @if (filtrosExtras(); as n) {
+        <span class="contador-filtros">{{ n }}</span>
+      }
+    </button>
+    @if (filtros.ativos()) {
+      <button matButton type="button" (click)="limparFiltros()">Limpar filtros</button>
+    }
+  </div>
+  <div
+    class="barra-filtros"
+    id="mais-filtros"
+    role="group"
+    aria-label="Mais filtros"
+    [hidden]="!maisFiltros()"
+  >
     <mat-form-field class="filtro curto" subscriptSizing="dynamic">
       <mat-label>Prioridade</mat-label>
       <mat-select
@@ -148,9 +158,6 @@
       (change)="filtrar({ atrasadas: $event.checked ? 'true' : null })"
       >Só atrasadas</mat-slide-toggle
     >
-    @if (filtros.ativos()) {
-      <button matButton type="button" (click)="limparFiltros()">Limpar filtros</button>
-    }
   </div>
   @if (filtros.valor('lote')) {
     <p class="nota filtro-lote">
@@ -302,17 +309,32 @@
           @if (filtros.ativos()) {
             <p>Nenhuma OS com estes filtros.</p>
           } @else {
-            <p>Nenhuma OS ainda.</p>
+            <p>Nenhuma OS em aberto.</p>
             <p class="nota">Use “Nova OS” para criar OS de imóveis, de trechos ou de uma rua.</p>
           }
         </section>
       }
     }
   } @else if (lista.error()) {
-    <section class="cartao aviso" role="alert"><p>Não foi possível carregar as OS.</p></section>
+    <aurora-falha texto="Não foi possível carregar as OS." (tentar)="lista.reload()" />
   } @else {
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
   }
+}
+
+<!-- Só aparece com OS marcadas, perto da lista: a ação e o que ela afeta ficam juntos. -->
+@if (selecionadas()) {
+  <div class="barra-selecao" role="region" aria-label="OS selecionadas">
+    <span class="quantas"
+      >{{ fmt.numero(selecionadas()) }}
+      {{ selecionadas() === 1 ? 'OS selecionada' : 'OS selecionadas' }}</span
+    >
+    <button matButton type="button" (click)="selecao.clear()">Limpar seleção</button>
+    <button matButton="filled" type="button" (click)="abrirProgramacao()">
+      <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
+      Programar {{ fmt.numero(selecionadas()) }}
+    </button>
+  </div>
 }
 
 <mat-menu #menuDaOrdem="matMenu" xPosition="before">

@@ -4,16 +4,24 @@
     <h1>Alertas</h1>
     <p class="legenda">Verificados a cada 15 minutos. Um alerta se resolve sozinho quando a condição deixa de valer.</p>
   </div>
+  <div class="acoes-topo">
+  @if (preferencias.hasValue()) {
+    <button matButton="outlined" type="button" aria-controls="preferencia-email" [attr.aria-expanded]="vendoPreferencia()"
+            (click)="vendoPreferencia.set(!vendoPreferencia())">
+      <span class="material-symbols-rounded" aria-hidden="true">mail</span> Avisos por e-mail
+    </button>
+  }
   @if (sessao.pode('indicador:gerenciar')) {
     <button matButton="outlined" type="button" (click)="avaliarAgora()" [disabled]="avaliando()">
       @if (avaliando()) { <mat-spinner diameter="16" /> } @else { <span class="material-symbols-rounded" aria-hidden="true">refresh</span> }
       Verificar agora
     </button>
   }
+  </div>
 </header>
 
-@if (preferencias.hasValue()) {
-  <section class="preferencia" aria-label="Alertas por e-mail">
+@if (vendoPreferencia() && preferencias.hasValue()) {
+  <section class="preferencia" id="preferencia-email" aria-label="Alertas por e-mail">
     <span class="material-symbols-rounded" aria-hidden="true">mail</span>
     <span class="rotulo-preferencia">Receber por e-mail</span>
     <mat-button-toggle-group [value]="preferencias.value().email" (change)="definirPreferencia($event.value)"
@@ -51,7 +59,7 @@
       <mat-button-toggle value="RECONHECIDOS">Reconhecidos</mat-button-toggle>
       <mat-button-toggle value="RESOLVIDOS">Resolvidos</mat-button-toggle>
     </mat-button-toggle-group>
-    <mat-form-field class="filtro" subscriptSizing="dynamic">
+    <mat-form-field class="filtro" subscriptSizing="dynamic" floatLabel="always">
       <mat-label>Tipo</mat-label>
       <mat-select multiple placeholder="Todos" [value]="tipos()"
                   (selectionChange)="filtros.aplicar({ tipo: $event.value.join(',') })">

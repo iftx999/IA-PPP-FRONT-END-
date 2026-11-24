@@ -3,7 +3,7 @@
   --bg-0: #051313; --bg-1: #081018; --bg-2: #0c181c; --bg-3: #12212a; --line: #1c2e36;
   --text-1: #e8f0ee; --text-2: #b4c1c3;
   // WCAG AA (4,5:1) também sobre --bg-3 e nos selos (axe nos E2E).
-  --text-3: #7a8d93;
+  --text-3: #93a5ab;
   --accent: #4ad7bc; --accent-2: #1acbd8; --accent-3: #2c9aeb;
   --accent-glow: rgba(74, 215, 188, .35);
   --on-accent: #04201b;
@@ -24,17 +24,19 @@
   --font-data: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --fs-kpi: 4.5rem; --fs-h1: 1.75rem; --fs-h2: 1.125rem;
-  --fs-body: .9375rem; --fs-small: .8125rem; --fs-label: .6875rem;
+  --fs-body: .9375rem; --fs-small: .875rem; --fs-label: .8125rem;
+  // Só para rótulos em caixa-alta espaçada; nenhum texto fica abaixo de 12 px.
+  --fs-caixa-alta: .75rem;
 
   --logo-gradiente: conic-gradient(from 210deg, #1acbd8, #2c9aeb, #4ad7bc, #1acbd8);
-  --sidebar-largura: 220px;
+  --sidebar-largura: 248px;
 
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
   --bg-0: #e9f1ef; --bg-1: #f4f8f7; --bg-2: #ffffff; --bg-3: #e9f1ef; --line: #d3e0dd;
-  --text-1: #0b1a1f; --text-2: #3d5359; --text-3: #5b6f74;
+  --text-1: #0b1a1f; --text-2: #3d5359; --text-3: #4b5e63;
   // Tons escurecidos para servir também de texto sobre fundo claro e nos selos (WCAG AA 4,5:1).
   --accent: #0a6b5b;
   --accent-glow: rgba(10, 107, 91, .25);

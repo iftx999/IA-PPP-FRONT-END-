@@ -51,6 +51,7 @@ import {
 } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 import { AlvoDaOrdem } from './alvo-da-ordem';
 import { ResultadoOrdemDialogo, type DadosResultado } from './resultado-ordem';
 import {
@@ -91,6 +92,7 @@ function paginadorEmPortugues(): MatPaginatorIntl {
 @Component({
   selector: 'aurora-campanha',
   imports: [
+    Falha,
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,

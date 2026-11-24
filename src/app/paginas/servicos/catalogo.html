@@ -146,12 +146,12 @@
                 <span class="sub">{{ t.descricao }}</span>
               </div>
               <button
-                matIconButton
+                matButton
                 type="button"
                 [attr.aria-label]="'Novo motivo de ' + t.rotulo.toLowerCase()"
                 (click)="abrir({ tipo: 'motivo', item: null, tipoMotivo: t.valor })"
               >
-                <span class="material-symbols-rounded" aria-hidden="true">add</span>
+                <span class="material-symbols-rounded" aria-hidden="true">add</span> Adicionar
               </button>
             </div>
             <ul class="itens">
@@ -193,12 +193,12 @@
               <span class="sub">Organizam o catálogo e os indicadores.</span>
             </div>
             <button
-              matIconButton
+              matButton
               type="button"
               aria-label="Novo grupo"
               (click)="abrir({ tipo: 'grupo', item: null })"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span class="material-symbols-rounded" aria-hidden="true">add</span> Adicionar
             </button>
           </div>
           <ul class="itens">
@@ -233,12 +233,12 @@
               <span class="sub">O perfil define as ruas por onde a rota pode passar.</span>
             </div>
             <button
-              matIconButton
+              matButton
               type="button"
               aria-label="Novo tipo de veículo"
               (click)="abrir({ tipo: 'veiculo', item: null })"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span class="material-symbols-rounded" aria-hidden="true">add</span> Adicionar
             </button>
           </div>
           <ul class="itens">
@@ -270,12 +270,12 @@
               <span class="sub">A OS só vai para equipe que tem a habilidade exigida.</span>
             </div>
             <button
-              matIconButton
+              matButton
               type="button"
               aria-label="Nova habilidade"
               (click)="abrir({ tipo: 'habilidade', item: null })"
             >
-              <span class="material-symbols-rounded" aria-hidden="true">add</span>
+              <span class="material-symbols-rounded" aria-hidden="true">add</span> Adicionar
             </button>
           </div>
           <ul class="itens">

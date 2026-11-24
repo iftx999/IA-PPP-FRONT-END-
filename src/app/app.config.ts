@@ -12,6 +12,7 @@ import { authInterceptor } from 'angular-auth-oidc-client';
 import { ptBR } from 'date-fns/locale';
 import { routes } from './app.routes';
 import { provideAutenticacao } from './nucleo/autenticacao';
+import { provideProtecaoDosDialogos } from './nucleo/protecao-dialogos';
 import { interceptarSegundoFator } from './nucleo/segundo-fator';
 import { CONFIGURACAO, type ConfiguracaoAurora } from './nucleo/configuracao';
 
@@ -25,6 +26,7 @@ export function configuracaoDoApp(configuracao: ConfiguracaoAurora, retornoDoLog
     provideHttpClient(withInterceptors([authInterceptor(), interceptarSegundoFator])),
     provideAutenticacao(configuracao, retornoDoLogin),
     provideRouter(routes, withComponentInputBinding()),
+    provideProtecaoDosDialogos(),
     { provide: LOCALE_ID, useValue: 'pt-BR' },
     // Campos do Material: contorno e sem espaço reservado para mensagens quando não há mensagem.
     { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline', subscriptSizing: 'dynamic' } },

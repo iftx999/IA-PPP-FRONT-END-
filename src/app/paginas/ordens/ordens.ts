@@ -34,6 +34,7 @@ import { mensagemDeErro } from '../../nucleo/erro-api';
 import { filtrosNaUrl } from '../../nucleo/filtros';
 import { data, dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
+import { Falha } from '../../ui/falha';
 import { Selo } from '../../ui/selo';
 import { AlvoDaOrdem } from '../campanhas/alvo-da-ordem';
 import {
@@ -80,6 +81,7 @@ const TAMANHO = 50;
     MatSlideToggleModule,
     MatTooltipModule,
     AlvoDaOrdem,
+    Falha,
     Selo,
   ],
   templateUrl: './ordens.html',
@@ -120,6 +122,21 @@ export class Ordens {
   ]);
   protected readonly busca = new FormControl(this.filtros.inicial('busca'), { nonNullable: true });
   protected readonly pagina = computed(() => Number(this.filtros.valor('pagina') ?? 0) || 0);
+  /**
+   * Situação da lista: em aberto, salvo escolha. Quem procura um número ou abre um lote quer achar a OS em qualquer
+   * situação, então aí o padrão é todas.
+   */
+  protected readonly situacao = computed(
+    () => this.filtros.valor('status') ?? this.situacaoPadrao(),
+  );
+  private readonly situacaoPadrao = computed(() =>
+    this.filtros.valor('lote') || this.filtros.valor('busca') ? 'TODAS' : 'ABERTAS',
+  );
+  protected readonly filtrosExtras = computed(
+    () =>
+      (['prioridade', 'origem', 'data', 'atrasadas'] as const).filter((c) => this.filtros.valor(c))
+        .length,
+  );
   protected readonly dataFiltro = computed(() => deIso(this.filtros.valor('data')));
 
   protected readonly opcoes = httpResource<OpcoesDasOrdens>(() =>
@@ -133,15 +150,13 @@ export class Ordens {
       return undefined;
     }
     const params: Record<string, string | number> = { pagina: this.pagina(), tamanho: TAMANHO };
-    for (const chave of [
-      'status',
-      'servico',
-      'equipe',
-      'prioridade',
-      'origem',
-      'data',
-      'lote',
-    ] as const) {
+    const situacao = this.situacao();
+    if (situacao === 'ABERTAS') {
+      params['abertas'] = 'true';
+    } else if (situacao !== 'TODAS') {
+      params['status'] = situacao;
+    }
+    for (const chave of ['servico', 'equipe', 'prioridade', 'origem', 'data', 'lote'] as const) {
       const valor = this.filtros.valor(chave);
       if (valor) {
         params[chave] = valor;
@@ -186,6 +201,9 @@ export class Ordens {
     data: new FormControl<Date | null>(null, Validators.required),
   });
 
+  /** Aberto a pedido, ou quando a lista já vem com um dos filtros de dentro. */
+  protected readonly maisFiltros = signal(this.filtrosExtras() > 0);
+
   constructor() {
     this.busca.valueChanges
       .pipe(debounceTime(300), takeUntilDestroyed())
@@ -208,6 +226,10 @@ export class Ordens {
   protected filtrar(valores: Partial<Record<string, string | null>>): void {
     this.selecao.clear();
     this.filtros.aplicar({ ...valores, pagina: null });
+  }
+
+  protected escolherSituacao(situacao: string): void {
+    this.filtrar({ status: situacao === this.situacaoPadrao() ? null : situacao });
   }
 
   protected filtrarData(valor: Date | null): void {

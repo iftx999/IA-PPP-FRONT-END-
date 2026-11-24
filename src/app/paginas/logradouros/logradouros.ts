@@ -24,6 +24,7 @@ import { filtrosNaUrl } from '../../nucleo/filtros';
 import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { arvoreDeUnidades } from '../../nucleo/unidades-arvore';
+import { Falha } from '../../ui/falha';
 import { ImportarContatos } from './importar-contatos';
 import {
   MODELO_ENDERECOS,
@@ -42,6 +43,7 @@ type TipoImportacao = 'TRECHOS' | 'ENDERECOS';
 @Component({
   selector: 'aurora-logradouros',
   imports: [
+    Falha,
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,

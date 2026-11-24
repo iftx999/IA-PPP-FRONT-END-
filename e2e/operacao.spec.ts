@@ -34,6 +34,7 @@ test.describe('Operação', () => {
   test('alertas: preferência de e-mail da própria pessoa', async ({ page }) => {
     await entrar(page, 'diretoria@exemplo.dev', '/alertas');
     const preferencia = page.getByRole('region', { name: 'Alertas por e-mail' });
+    await page.getByRole('button', { name: 'Avisos por e-mail' }).click();
     await expect(preferencia.getByRole('radio', { name: 'Só críticos' })).toBeChecked();
     await expect(preferencia).toContainText('Um resumo por verificação');
     await preferencia.getByRole('radio', { name: 'Todos' }).click();
@@ -41,6 +42,7 @@ test.describe('Operação', () => {
     await page.screenshot({ path: 'e2e/capturas/alertas-preferencia.png' });
 
     await page.reload();
+    await page.getByRole('button', { name: 'Avisos por e-mail' }).click();
     await expect(preferencia.getByRole('radio', { name: 'Todos' })).toBeChecked();
     // Volta ao padrão para a próxima execução.
     await preferencia.getByRole('radio', { name: 'Só críticos' }).click();

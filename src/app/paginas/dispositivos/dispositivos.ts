@@ -11,6 +11,7 @@ import { mensagemDeErro } from '../../nucleo/erro-api';
 import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 import { situacaoDoDispositivo, type FiltroDispositivos, filtrarDispositivos } from './textos';
 
 /**
@@ -21,6 +22,7 @@ import { situacaoDoDispositivo, type FiltroDispositivos, filtrarDispositivos } f
 @Component({
   selector: 'aurora-dispositivos',
   imports: [
+    Falha,
     MatButtonModule,
     MatButtonToggleModule,
     MatDialogModule,

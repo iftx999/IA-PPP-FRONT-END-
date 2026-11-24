@@ -102,6 +102,7 @@ export class Alertas {
   );
   protected readonly alertas = computed(() => (this.dados.hasValue() ? this.dados.value() : undefined));
   /** ADR 0024: cada pessoa escolhe quais alertas novos recebe por e-mail. */
+  protected readonly vendoPreferencia = signal(false);
   protected readonly preferencias = httpResource<PreferenciasAlertas>(() =>
     this.sessao.usuario() ? '/api/v1/alertas/preferencias' : undefined,
   );

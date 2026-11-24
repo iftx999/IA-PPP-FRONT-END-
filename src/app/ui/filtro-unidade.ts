@@ -32,7 +32,7 @@ import { arvoreDeUnidades, filtrarUnidades, type NoUnidade, type OpcaoUnidade } 
     </mat-form-field>
   `,
   styles: `
-    :host { display: block; width: 320px; max-width: 100%; }
+    :host { display: block; flex: 1 1 220px; min-width: 200px; max-width: 320px; }
     .campo { width: 100%; }
   `,
 })

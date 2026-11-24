@@ -33,6 +33,7 @@ import { numero } from '../../nucleo/formato';
 import { prepararMaplibre } from '../../nucleo/maplibre';
 import { SessaoService } from '../../nucleo/sessao';
 import { TemaService } from '../../nucleo/tema';
+import { Falha } from '../../ui/falha';
 import { estiloBase, lerCores } from '../mapa/estilo-mapa';
 import {
   ROTULO_LADO,
@@ -52,6 +53,7 @@ import {
 @Component({
   selector: 'aurora-logradouro',
   imports: [
+    Falha,
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,
@@ -76,6 +78,9 @@ export class LogradouroPagina {
   protected readonly podeGerir = computed(() => this.sessao.pode('logradouro:gerenciar'));
   protected readonly detalhe = httpResource<DetalheLogradouro>(() =>
     this.podeGerir() ? `/api/v1/logradouros/${this.id()}` : undefined,
+  );
+  protected readonly naoEncontrado = computed(
+    () => (this.detalhe.error() as { status?: number } | undefined)?.status === 404,
   );
   protected readonly imoveis = httpResource<ImovelDoLogradouro[]>(() =>
     this.podeGerir() ? `/api/v1/logradouros/${this.id()}/imoveis` : undefined,

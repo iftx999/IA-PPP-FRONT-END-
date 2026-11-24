@@ -79,8 +79,7 @@
           @for (perm of g.permissoes; track perm.codigo) {
             <tr>
               <th scope="row" class="permissao">
-                <span class="descricao">{{ perm.descricao }}</span>
-                <code class="codigo">{{ perm.codigo }}</code>
+                <span class="descricao" [title]="perm.codigo">{{ perm.descricao }}</span>
               </th>
               @for (p of perfis(); track p.id) {
                 <td class="celula">
@@ -148,8 +147,7 @@
                 <mat-checkbox [checked]="marcada(perm.codigo)" [disabled]="modo() === 'ver'"
                               (change)="alternarPermissao(perm.codigo, $event.checked)">
                   <span class="item">
-                    <span>{{ perm.descricao }}</span>
-                    <code class="codigo">{{ perm.codigo }}</code>
+                    <span [title]="perm.codigo">{{ perm.descricao }}</span>
                   </span>
                 </mat-checkbox>
               }

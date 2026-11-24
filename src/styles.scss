@@ -54,7 +54,8 @@ html {
     outlined-focus-outline-color: var(--accent),
     outlined-focus-outline-width: 1px,
     outlined-input-text-placeholder-color: var(--text-3),
-    container-text-size: var(--fs-body),
+    container-text-size: 1rem,
+    subscript-text-size: var(--fs-label),
   ));
   @include mat.select-overrides((
     panel-background-color: var(--bg-3),
@@ -71,13 +72,31 @@ html {
     filled-container-color: var(--accent),
     filled-label-text-color: var(--on-accent),
     filled-label-text-weight: 600,
+    filled-label-text-size: var(--fs-body),
+    outlined-label-text-size: var(--fs-body),
+    text-label-text-size: var(--fs-body),
+    tonal-label-text-size: var(--fs-body),
     outlined-container-shape: 10px,
     outlined-outline-color: var(--line),
     outlined-label-text-color: var(--text-1),
     text-container-shape: 10px,
     text-label-text-color: var(--accent),
   ));
+  // Chave desligada: contorno e bolinha visíveis (parecia desabilitada).
+  @include mat.slide-toggle-overrides((
+    unselected-track-color: var(--bg-3),
+    unselected-hover-track-color: var(--bg-3),
+    unselected-focus-track-color: var(--bg-3),
+    unselected-pressed-track-color: var(--bg-3),
+    track-outline-color: var(--text-3),
+    unselected-handle-color: var(--text-2),
+    unselected-hover-handle-color: var(--text-1),
+    unselected-focus-handle-color: var(--text-1),
+    unselected-pressed-handle-color: var(--text-1),
+    label-text-size: var(--fs-body),
+  ));
   @include mat.button-toggle-overrides((
+    label-text-size: var(--fs-body),
     shape: 10px,
     divider-color: var(--line),
     selected-state-background-color: color-mix(in srgb, var(--accent) 14%, transparent),
@@ -111,6 +130,8 @@ html {
   @include mat.progress-spinner-overrides((active-indicator-color: var(--on-accent)));
 }
 
+[hidden] { display: none !important; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { height: 100%; margin: 0; }
@@ -133,14 +154,31 @@ a { color: var(--accent); }
   box-shadow: none;
 }
 
+// Rótulo do campo preenchido: 13 px (o padrão do Material encolhe para 75%).
+.mat-mdc-form-field { --mat-mdc-form-field-floating-label-scale: .8125; }
+.mat-mdc-form-field-hint { color: var(--text-2); }
+.mat-mdc-slide-toggle .mdc-label { padding-left: 10px; }
+
+// Cabeçalho das telas: o texto encolhe antes de as ações caírem para outra linha, para os dados começarem mais acima.
+.cabecalho > .titulo { flex: 1 1 360px; min-width: 0; }
+.cabecalho .acoes-topo { flex: none; max-width: 100%; }
+
+// Primeiro item focável da página (teclado): vai direto ao conteúdo, sem percorrer o menu.
+.pular-para-conteudo {
+  position: fixed; top: 8px; left: 8px; z-index: 1100; padding: 10px 16px; border: 0; border-radius: var(--radius-s);
+  background: var(--accent); color: var(--on-accent); font: 600 var(--fs-body) var(--font-ui); cursor: pointer;
+  transform: translateY(-200%);
+  &:focus-visible { transform: none; }
+}
+
 // Números: monoespaçados e tabulares (o número é o herói).
 .material-symbols-rounded { font-size: 20px; line-height: 1; vertical-align: middle; }
 
 .dado { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
 
 .rotulo {
-  font: 600 var(--fs-label)/1 var(--font-data);
-  letter-spacing: .12em;
+  font: 600 var(--fs-caixa-alta)/1.2 var(--font-data);
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -164,8 +202,8 @@ a { color: var(--accent); }
 .barra-filtros {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
   margin-bottom: var(--space-4);
-  .busca { flex: 1 1 280px; max-width: 380px; }
-  .filtro { width: 200px; }
+  .busca { flex: 1 1 240px; max-width: 380px; }
+  .filtro { width: 180px; }
   .prefixo { margin: 0 4px 0 10px; color: var(--text-3); }
   .contagem-filtro { color: var(--text-2); font-size: var(--fs-small); margin-left: auto; }
 }
@@ -198,7 +236,7 @@ a { color: var(--accent); }
 }
 
 kbd {
-  font: 500 .6875rem var(--font-data);
+  font: 500 var(--fs-caixa-alta) var(--font-data);
   padding: 1px 6px;
   border: var(--border);
   border-radius: 6px;
@@ -210,12 +248,14 @@ kbd {
 }
 
 // Com a barra de salvar no rodapé, o aviso sobe para não cobrir os botões dela.
-body:has(.barra-salvar) .mat-mdc-snack-bar-container { margin-bottom: 88px; }
+body:has(.barra-salvar, .barra-selecao) .mat-mdc-snack-bar-container { margin-bottom: 88px; }
 
 // ---------- Diálogos e formulários (conteúdo é renderizado fora dos componentes) ----------
 .formulario { display: grid; gap: var(--space-4); padding-top: var(--space-1); }
 .formulario .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); align-items: start; }
 .formulario mat-form-field { width: 100%; }
+// Escolhas lado a lado ocupam só o que precisam (esticadas, sobrava uma faixa vazia que parecia campo).
+.formulario > .mat-button-toggle-group { justify-self: start; max-width: 100%; }
 .formulario .ajuda, .vencimentos .ajuda {
   display: flex; align-items: center; gap: 6px; margin: 0;
   font-size: var(--fs-small); color: var(--text-3);
@@ -232,7 +272,8 @@ body:has(.barra-salvar) .mat-mdc-snack-bar-container { margin-bottom: 88px; }
 
 button.perigo { --mat-button-filled-container-color: var(--danger); --mat-button-filled-label-text-color: #fff; }
 .mat-mdc-button .material-symbols-rounded, .mat-mdc-unelevated-button .material-symbols-rounded,
-.mat-mdc-outlined-button .material-symbols-rounded { font-size: 18px; margin-right: 2px; }
+.mat-mdc-outlined-button .material-symbols-rounded { font-size: 20px; margin-right: 8px; }
+:is(.mat-mdc-button, .mat-mdc-unelevated-button, .mat-mdc-outlined-button) .material-symbols-rounded[iconPositionEnd] { margin: 0 -6px 0 4px; }
 .mat-mdc-row:hover .mat-mdc-cell { background: color-mix(in srgb, var(--bg-3) 70%, transparent); }
 .mat-mdc-header-cell { background: var(--bg-2); }
 

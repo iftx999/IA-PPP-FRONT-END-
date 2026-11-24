@@ -9,6 +9,8 @@ import { SessaoService } from './sessao';
 export interface Tela {
   rota: string;
   rotulo: string;
+  /** Material Symbols. */
+  icone: string;
   permissao: string;
 }
 
@@ -16,57 +18,136 @@ export const SECOES: { titulo: string; telas: Tela[] }[] = [
   {
     titulo: 'Adesão',
     telas: [
-      { rota: '/painel', rotulo: 'Painel', permissao: 'indicador:ler' },
-      { rota: '/metas', rotulo: 'Metas', permissao: 'indicador:ler' },
-      { rota: '/sem-ligacao', rotulo: 'Sem ligação', permissao: 'indicador:ler' },
-      { rota: '/mapa', rotulo: 'Mapa', permissao: 'indicador:ler' },
-      { rota: '/alertas', rotulo: 'Alertas', permissao: 'indicador:ler' },
+      { rota: '/painel', rotulo: 'Painel', icone: 'monitoring', permissao: 'indicador:ler' },
+      { rota: '/metas', rotulo: 'Metas', icone: 'flag', permissao: 'indicador:ler' },
+      {
+        rota: '/sem-ligacao',
+        rotulo: 'Sem ligação',
+        icone: 'link_off',
+        permissao: 'indicador:ler',
+      },
+      { rota: '/mapa', rotulo: 'Mapa', icone: 'map', permissao: 'indicador:ler' },
+      { rota: '/alertas', rotulo: 'Alertas', icone: 'notifications', permissao: 'indicador:ler' },
     ],
   },
   {
     titulo: 'Contrato',
     telas: [
-      { rota: '/contratos', rotulo: 'Contratos', permissao: 'contrato:ler' },
-      { rota: '/simulador', rotulo: 'Simulador', permissao: 'indicador:ler' },
-      { rota: '/assistente', rotulo: 'Assistente', permissao: 'assistente:usar' },
+      { rota: '/contratos', rotulo: 'Contratos', icone: 'description', permissao: 'contrato:ler' },
+      { rota: '/simulador', rotulo: 'Simulador', icone: 'calculate', permissao: 'indicador:ler' },
+      {
+        rota: '/assistente',
+        rotulo: 'Assistente',
+        icone: 'auto_awesome',
+        permissao: 'assistente:usar',
+      },
     ],
   },
   {
     // Ordem do dia a dia de quem programa: montar as OS, calcular as rotas, acompanhar.
     titulo: 'Operação de campo',
     telas: [
-      { rota: '/ordens', rotulo: 'Programação de OS', permissao: 'os:programar' },
-      { rota: '/roteirizacao', rotulo: 'Roteirização', permissao: 'os:programar' },
-      { rota: '/operacao', rotulo: 'Operação do dia', permissao: 'os:programar' },
-      { rota: '/campanhas', rotulo: 'Campanhas', permissao: 'campanha:gerenciar' },
+      {
+        rota: '/ordens',
+        rotulo: 'Programação de OS',
+        icone: 'assignment',
+        permissao: 'os:programar',
+      },
+      { rota: '/roteirizacao', rotulo: 'Roteirização', icone: 'route', permissao: 'os:programar' },
+      {
+        rota: '/operacao',
+        rotulo: 'Operação do dia',
+        icone: 'local_shipping',
+        permissao: 'os:programar',
+      },
+      {
+        rota: '/campanhas',
+        rotulo: 'Campanhas',
+        icone: 'campaign',
+        permissao: 'campanha:gerenciar',
+      },
     ],
   },
   {
     // O que se configura uma vez e muda pouco.
     titulo: 'Cadastros de campo',
     telas: [
-      { rota: '/servicos', rotulo: 'Catálogo de serviços', permissao: 'servico:gerenciar' },
-      { rota: '/logradouros', rotulo: 'Logradouros', permissao: 'logradouro:gerenciar' },
-      { rota: '/equipes', rotulo: 'Equipes', permissao: 'campanha:gerenciar' },
-      { rota: '/celulares', rotulo: 'Celulares do app', permissao: 'dispositivo:gerenciar' },
+      {
+        rota: '/servicos',
+        rotulo: 'Catálogo de serviços',
+        icone: 'home_repair_service',
+        permissao: 'servico:gerenciar',
+      },
+      {
+        rota: '/logradouros',
+        rotulo: 'Logradouros',
+        icone: 'signpost',
+        permissao: 'logradouro:gerenciar',
+      },
+      { rota: '/equipes', rotulo: 'Equipes', icone: 'groups', permissao: 'campanha:gerenciar' },
+      {
+        rota: '/celulares',
+        rotulo: 'Celulares do app',
+        icone: 'smartphone',
+        permissao: 'dispositivo:gerenciar',
+      },
     ],
   },
   {
     // Tela de quem executa; separada das telas de gestão.
     titulo: 'Equipe de campo',
-    telas: [{ rota: '/minhas-ordens', rotulo: 'Minhas OS', permissao: 'os:executar' }],
+    telas: [
+      {
+        rota: '/minhas-ordens',
+        rotulo: 'Minhas OS',
+        icone: 'assignment_ind',
+        permissao: 'os:executar',
+      },
+    ],
   },
   {
     titulo: 'Administração',
     telas: [
-      { rota: '/admin/unidades', rotulo: 'Unidades', permissao: 'unidade:ler' },
-      { rota: '/admin/usuarios', rotulo: 'Usuários', permissao: 'usuario:gerenciar' },
-      { rota: '/admin/perfis', rotulo: 'Perfis', permissao: 'usuario:gerenciar' },
-      { rota: '/admin/auditoria', rotulo: 'Auditoria', permissao: 'auditoria:ler' },
-      { rota: '/admin/integracoes', rotulo: 'Integrações', permissao: 'integracao:gerenciar' },
+      {
+        rota: '/admin/unidades',
+        rotulo: 'Unidades',
+        icone: 'account_tree',
+        permissao: 'unidade:ler',
+      },
+      {
+        rota: '/admin/usuarios',
+        rotulo: 'Usuários',
+        icone: 'person',
+        permissao: 'usuario:gerenciar',
+      },
+      { rota: '/admin/perfis', rotulo: 'Perfis', icone: 'badge', permissao: 'usuario:gerenciar' },
+      {
+        rota: '/admin/auditoria',
+        rotulo: 'Auditoria',
+        icone: 'history',
+        permissao: 'auditoria:ler',
+      },
+      {
+        rota: '/admin/integracoes',
+        rotulo: 'Integrações',
+        icone: 'sync_alt',
+        permissao: 'integracao:gerenciar',
+      },
     ],
   },
 ];
+
+/**
+ * Grupos que começam recolhidos para quem tem muitas telas: são cadastros de uso raro, e o menu inteiro não cabe num
+ * notebook. Quem abre um grupo o encontra aberto da próxima vez.
+ */
+export const RECOLHIDAS_DE_INICIO = ['Cadastros de campo', 'Administração'];
+const CABEM_NO_MENU = 14;
+
+export function recolhidasDeInicio(secoes: readonly { titulo: string; telas: Tela[] }[]): string[] {
+  const telas = secoes.reduce((n, s) => n + s.telas.length, 0);
+  return telas > CABEM_NO_MENU ? RECOLHIDAS_DE_INICIO : [];
+}
 
 /** Seções com só as telas permitidas; seção vazia some. */
 export function secoesPermitidas(

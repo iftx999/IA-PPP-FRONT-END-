@@ -1,3 +1,5 @@
+<button type="button" class="pular-para-conteudo" (click)="irParaConteudo()">Pular para o conteúdo</button>
+
 <aside class="lateral" id="menu-lateral" [class.aberta]="menuAberto()">
   <a class="marca" routerLink="/" aria-label="Aurora, ir para o início">
     <span class="logo" aria-hidden="true"></span>
@@ -9,8 +11,7 @@
       <img class="logo-cliente" [src]="'/api/v1/publico/clientes/' + sessao.usuario()!.tenantCodigo + '/logo'"
            [alt]="'Logo de ' + sessao.usuario()!.tenant" />
     }
-    <span class="rotulo">Seu escopo</span>
-    <span class="escopo-nome">{{ sessao.usuario()?.tenant ?? (sessao.semAcesso() || sessao.segundoFatorNecessario() ? '—' : 'Carregando…') }}</span>
+    <span class="escopo-nome"><span class="visualmente-oculto">Seu escopo: </span>{{ sessao.usuario()?.tenant ?? (sessao.semAcesso() || sessao.segundoFatorNecessario() ? '—' : 'Carregando…') }}</span>
     @if (variosClientes) {
       <button type="button" class="trocar" (click)="sessao.trocarDeEmpresa()">
         <span class="material-symbols-rounded" aria-hidden="true">swap_horiz</span> Trocar de empresa
@@ -20,11 +21,16 @@
 
   <nav aria-label="Menu principal">
     @for (secao of secoes(); track secao.titulo) {
-      <p class="rotulo secao">{{ secao.titulo }}</p>
-      <ul>
+      <button type="button" class="secao" [attr.aria-expanded]="aberta(secao)" [attr.aria-controls]="'menu-' + $index"
+              (click)="alternarSecao(secao)">
+        {{ secao.titulo }}
+        <span class="material-symbols-rounded" aria-hidden="true">{{ aberta(secao) ? 'expand_less' : 'expand_more' }}</span>
+      </button>
+      <ul [id]="'menu-' + $index" [hidden]="!aberta(secao)">
         @for (item of secao.telas; track item.rota) {
           <li>
             <a [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+              <span class="material-symbols-rounded icone" aria-hidden="true">{{ item.icone }}</span>
               {{ item.rotulo }}
               @if (item.rota === '/operacao' && avisosDaOperacao.abertas()) {
                 <span class="contador" [attr.aria-label]="avisosDaOperacao.abertas() + ' sugestões de reotimização abertas'">{{ avisosDaOperacao.abertas() }}</span>
@@ -74,9 +80,9 @@
           (click)="menuAberto.set(!menuAberto())">
     <span class="material-symbols-rounded" aria-hidden="true">{{ menuAberto() ? 'close' : 'menu' }}</span>
   </button>
-  <button class="busca" type="button" aria-keyshortcuts="Control+K">
+  <button class="busca" type="button" aria-keyshortcuts="Control+K" (click)="abrirBusca()">
     <span class="material-symbols-rounded" aria-hidden="true">search</span>
-    <span class="texto">Buscar unidade, matrícula ou contrato</span>
+    <span class="texto">Buscar tela, unidade, OS…</span>
     <kbd>Ctrl K</kbd>
   </button>
   <div class="acoes">
@@ -128,7 +134,7 @@
   </div>
 </header>
 
-<main class="conteudo">
+<main class="conteudo" #conteudo tabindex="-1">
   @if (sessao.segundoFatorNecessario()) {
     <section class="cartao aviso segundo-fator" role="alert" aria-labelledby="titulo-segundo-fator">
       <span class="material-symbols-rounded icone" aria-hidden="true">phonelink_lock</span>

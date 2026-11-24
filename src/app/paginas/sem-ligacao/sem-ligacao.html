@@ -8,6 +8,7 @@
         não guarda nome do cliente nem endereço.
       </p>
     </div>
+    <div class="acoes-topo">
     @if (sessao.pode('campanha:gerenciar')) {
       <a matButton="outlined" routerLink="/campanhas"
          [queryParams]="{ origem: 'SEM_LIGACAO', unidade: p.unidadeId, situacao: situacao() ?? null }">
@@ -28,6 +29,7 @@
         @if (erroExportacao()) { <span class="erro" role="alert">Não foi possível exportar. Tente de novo.</span> }
       </div>
     }
+    </div>
   </header>
 
   <div class="barra">

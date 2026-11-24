@@ -153,6 +153,9 @@ export class Usuarios {
 
   // ----- Filtros (na URL) e paginação (no cliente: a lista vem inteira, ver ADR 0011) -----
   protected readonly filtros = filtrosNaUrl(['busca', 'situacao', 'perfil', 'unidade']);
+  /** "Pessoas" é a lista; as políticas de acesso ficam em outra aba para não empurrar a lista para baixo. */
+  private readonly partes = filtrosNaUrl(['aba']);
+  protected readonly aba = computed(() => (this.partes.valor('aba') === 'seguranca' ? 'seguranca' : 'pessoas'));
   protected readonly busca = new FormControl(this.filtros.inicial('busca'), { nonNullable: true });
   private readonly termo = computed(() => this.filtros.valor('busca') ?? '');
   protected readonly filtroSituacao = computed(() => (this.filtros.valor('situacao') as Filtro | null) ?? 'TODOS');
@@ -195,6 +198,10 @@ export class Usuarios {
       this.pagina.update((p) => ({ ...p, indice: 0 }));
       this.paginador()?.firstPage();
     });
+  }
+
+  protected escolherAba(aba: string): void {
+    this.partes.aplicar({ aba: aba === 'seguranca' ? aba : null });
   }
 
   protected escolherSituacao(situacao: Filtro): void {

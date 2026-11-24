@@ -117,8 +117,8 @@ h3 {
   padding: 0;
   overflow: hidden;
   .mapa {
-    height: min(64vh, 620px);
-    min-height: 360px;
+    height: min(56vh, 620px);
+    min-height: 340px;
   }
 }
 
@@ -233,7 +233,7 @@ h3 {
 
 .numeros-da-operacao {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-3);
   margin-bottom: var(--space-4);
   .numero {

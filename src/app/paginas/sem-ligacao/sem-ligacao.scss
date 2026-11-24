@@ -55,3 +55,5 @@ table { width: 100%; }
 .motivo { display: block; margin-top: 2px; color: var(--text-3); font-size: var(--fs-small); }
 
 @media (max-width: 640px) { .rolagem table { min-width: 620px; } .busca { width: 100%; } }
+
+.acoes-topo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2); }

@@ -70,6 +70,8 @@
       </section>
     }
   }
+} @else if (dados.error()) {
+  <aurora-falha texto="Não foi possível carregar as equipes." (tentar)="dados.reload()" />
 } @else {
   <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
 }

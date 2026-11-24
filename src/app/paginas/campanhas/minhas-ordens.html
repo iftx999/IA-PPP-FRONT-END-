@@ -109,7 +109,7 @@
     }
   }
 } @else if (dados.error()) {
-  <section class="cartao aviso" role="alert"><p>Não foi possível carregar as OS.</p></section>
+  <aurora-falha texto="Não foi possível carregar as OS." (tentar)="dados.reload()" />
 } @else {
   <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
 }

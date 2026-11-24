@@ -22,16 +22,18 @@
     <span matPrefix class="material-symbols-rounded prefixo" aria-hidden="true">search</span>
     <input matInput type="search" placeholder="Buscar unidade" aria-label="Buscar unidade" [formControl]="busca" />
   </mat-form-field>
-  <mat-form-field class="filtro">
-    <mat-select [formControl]="filtroSituacao" placeholder="Situação" aria-label="Situação">
+  <mat-form-field class="filtro" floatLabel="always">
+    <mat-label>Situação</mat-label>
+    <mat-select [formControl]="filtroSituacao" placeholder="Todas">
       <mat-option [value]="null">Todas as situações</mat-option>
       @for (s of situacoes; track s.valor) {
         <mat-option [value]="s.valor"><aurora-selo-situacao [situacao]="s.valor" /></mat-option>
       }
     </mat-select>
   </mat-form-field>
-  <mat-form-field class="filtro">
-    <mat-select [formControl]="filtroOrigem" placeholder="Origem" aria-label="Origem">
+  <mat-form-field class="filtro" floatLabel="always">
+    <mat-label>Origem</mat-label>
+    <mat-select [formControl]="filtroOrigem" placeholder="Todas">
       <mat-option [value]="null">Todas as origens</mat-option>
       @for (o of origens; track o.valor) {
         <mat-option [value]="o.valor">
@@ -53,7 +55,7 @@
       <ng-container matColumnDef="unidade">
         <th mat-header-cell *matHeaderCellDef>Unidade</th>
         <td mat-cell *matCellDef="let r">
-          <div class="unidade" [style.padding-left.px]="r.profundidade * 22">
+          <div class="unidade" [style.padding-left.px]="r.profundidade * 14">
             @if (r.temFilhas) {
               <button matIconButton type="button" class="alternar" (click)="alternar(r.linha.unidadeId)"
                       [attr.aria-expanded]="!recolhidas().has(r.linha.unidadeId)"
