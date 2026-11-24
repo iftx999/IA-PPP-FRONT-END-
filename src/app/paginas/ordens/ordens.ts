@@ -14,6 +14,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSortModule, type Sort } from '@angular/material/sort';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { debounceTime, firstValueFrom } from 'rxjs';
 import type {
@@ -25,11 +26,13 @@ import type {
   PaginaOrdensGeral,
   PedidoProgramacao,
   Prioridade,
+  ResultadoCancelamento,
   ResultadoCriacaoOrdens,
   ResultadoProgramacao,
   StatusOrdem,
 } from '../../api/tipos';
 import { deIso, paraIso } from '../../nucleo/datas';
+import { DownloadService } from '../../nucleo/download';
 import { mensagemDeErro } from '../../nucleo/erro-api';
 import { filtrosNaUrl } from '../../nucleo/filtros';
 import { data, dataEHora, numero } from '../../nucleo/formato';
@@ -52,6 +55,7 @@ import {
   podeProgramar,
   quantidadeComUnidade,
 } from '../campanhas/textos';
+import { CancelarVariasDialogo, type DadosCancelamento } from './cancelar-varias';
 import { ConflitosDialogo } from './conflitos';
 import { ExecucaoOrdemDialogo, type DadosExecucao } from './execucao-ordem';
 import { NovaOrdemDialogo, type DadosNovaOrdem } from './nova-ordem';
@@ -79,6 +83,7 @@ const TAMANHO = 50;
     MatProgressSpinnerModule,
     MatSelectModule,
     MatSlideToggleModule,
+    MatSortModule,
     MatTooltipModule,
     AlvoDaOrdem,
     Falha,
@@ -119,7 +124,10 @@ export class Ordens {
     'pagina',
     'nova',
     'logradouro',
+    'conflitos',
   ]);
+  /** À parte dos filtros: limpar os filtros não muda a ordem, e ordenar não conta como filtro. */
+  private readonly ordem = filtrosNaUrl(['ordenar', 'sentido', 'pagina']);
   protected readonly busca = new FormControl(this.filtros.inicial('busca'), { nonNullable: true });
   protected readonly pagina = computed(() => Number(this.filtros.valor('pagina') ?? 0) || 0);
   /**
@@ -132,6 +140,14 @@ export class Ordens {
   private readonly situacaoPadrao = computed(() =>
     this.filtros.valor('lote') || this.filtros.valor('busca') ? 'TODAS' : 'ABERTAS',
   );
+  /** Coluna escolhida; sem escolha, a ordem de trabalho (prioridade, prazo e número). */
+  protected readonly ordenacao = computed<{ campo: string; sentido: 'asc' | 'desc' | '' }>(() => {
+    const sentido = this.ordem.valor('sentido');
+    const campo = this.ordem.valor('ordenar');
+    return campo && (sentido === 'asc' || sentido === 'desc')
+      ? { campo, sentido }
+      : { campo: '', sentido: '' };
+  });
   protected readonly filtrosExtras = computed(
     () =>
       (['prioridade', 'origem', 'data', 'atrasadas'] as const).filter((c) => this.filtros.valor(c))
@@ -149,7 +165,15 @@ export class Ordens {
     if (!this.podeProgramar()) {
       return undefined;
     }
-    const params: Record<string, string | number> = { pagina: this.pagina(), tamanho: TAMANHO };
+    return {
+      url: '/api/v1/ordens',
+      params: { ...this.filtroDaApi(), pagina: this.pagina(), tamanho: TAMANHO },
+    };
+  });
+
+  /** Filtros e ordem no formato da API (a lista e a exportação usam os mesmos). */
+  private filtroDaApi(): Record<string, string> {
+    const params: Record<string, string> = {};
     const situacao = this.situacao();
     if (situacao === 'ABERTAS') {
       params['abertas'] = 'true';
@@ -168,8 +192,13 @@ export class Ordens {
     if (this.filtros.valor('busca')) {
       params['busca'] = this.filtros.valor('busca')!;
     }
-    return { url: '/api/v1/ordens', params };
-  });
+    const { campo, sentido } = this.ordenacao();
+    if (sentido) {
+      params['ordenar'] = campo;
+      params['decrescente'] = String(sentido === 'desc');
+    }
+    return params;
+  }
   /** J11: conflitos de campo à espera de decisão. */
   protected readonly conflitos = httpResource<PaginaConflitos>(() =>
     this.podeProgramar()
@@ -211,7 +240,14 @@ export class Ordens {
     this.selecao.changed
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.selecionadas.set(this.selecao.selected.length));
-    // Atalho vindo do logradouro: /ordens?nova=lote&logradouro=<id>.
+    // Atalho da página inicial: /ordens?conflitos=abertos.
+    effect(() => {
+      if (this.filtros.valor('conflitos') && this.podeProgramar()) {
+        this.filtros.aplicar({ conflitos: null });
+        queueMicrotask(() => this.abrirConflitos());
+      }
+    });
+    // Atalho vindo do logradouro ou da página inicial: /ordens?nova=lote&logradouro=<id>.
     effect(() => {
       const nova = this.filtros.valor('nova');
       if (nova && this.opcoes.hasValue()) {
@@ -226,6 +262,42 @@ export class Ordens {
   protected filtrar(valores: Partial<Record<string, string | null>>): void {
     this.selecao.clear();
     this.filtros.aplicar({ ...valores, pagina: null });
+  }
+
+  protected ordenar(s: Sort): void {
+    this.selecao.clear();
+    this.ordem.aplicar({
+      ordenar: s.direction ? s.active : null,
+      sentido: s.direction || null,
+      pagina: null,
+    });
+  }
+
+  // ----- Exportar (RN-12: também exige poder exportar) -----
+  private readonly downloads = inject(DownloadService);
+  protected readonly podeExportar = computed(() => this.sessao.pode('relatorio:exportar'));
+  protected readonly exportando = signal(false);
+
+  protected async exportar(): Promise<void> {
+    this.exportando.set(true);
+    try {
+      await this.downloads.baixar(
+        '/api/v1/ordens/exportacao.csv',
+        this.filtroDaApi(),
+        'ordens-de-servico.csv',
+      );
+      this.avisos.open('Lista exportada. A emissão ficou registrada na auditoria.', 'Ok', {
+        duration: 5000,
+      });
+    } catch {
+      this.avisos.open(
+        'Não foi possível exportar. Reduza a lista com os filtros e tente de novo.',
+        'Ok',
+        { duration: 8000 },
+      );
+    } finally {
+      this.exportando.set(false);
+    }
   }
 
   protected escolherSituacao(situacao: string): void {
@@ -335,6 +407,34 @@ export class Ordens {
       .subscribe((r?: ResultadoCriacaoOrdens) => {
         if (r?.criadas) {
           this.filtrar(r.loteId ? { lote: r.loteId, status: null } : { status: 'PLANEJADA' });
+          this.lista.reload();
+        }
+      });
+  }
+
+  protected cancelarSelecionadas(): void {
+    const ordens = this.itens().filter((o) => this.selecao.isSelected(o.id));
+    this.dialogos
+      .open<CancelarVariasDialogo, DadosCancelamento, ResultadoCancelamento>(
+        CancelarVariasDialogo,
+        {
+          data: { ordens, motivos: this.opcoes.value()?.motivos ?? [] },
+          width: '520px',
+          maxWidth: '96vw',
+        },
+      )
+      .afterClosed()
+      .subscribe((r) => {
+        if (r) {
+          this.avisos.open(
+            `${numero(r.canceladas)} OS canceladas.` +
+              (r.ignoradas
+                ? ` ${numero(r.ignoradas)} ficaram como estavam (já com a equipe ou encerradas).`
+                : ''),
+            'Ok',
+            { duration: 6000 },
+          );
+          this.selecao.clear();
           this.lista.reload();
         }
       });

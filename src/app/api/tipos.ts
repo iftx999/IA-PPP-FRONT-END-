@@ -198,3 +198,6 @@ export type ResumoDasSugestoes = Esquemas['ResumoDasSugestoesResponse'];
 // Aviso de chegada (ADR 0052).
 export type ResumoDeContatos = Esquemas['ResumoDeContatosResponse'];
 export type ImportacaoDeContatos = Esquemas['ImportacaoDeContatosResponse'];
+export type ResumoOrdens = Esquemas['ResumoOrdensResponse'];
+export type PedidoCancelamento = Esquemas['CancelamentoRequest'];
+export type ResultadoCancelamento = Esquemas['CancelamentoResponse'];

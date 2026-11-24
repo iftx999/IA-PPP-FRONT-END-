@@ -83,7 +83,7 @@ export class Shell {
   protected aberta(secao: { titulo: string; telas: Tela[] }): boolean {
     const recolhidas = this.recolhidas() ?? recolhidasDeInicio(this.secoes());
     // O grupo da tela atual fica sempre aberto: a pessoa vê onde está.
-    return !recolhidas.includes(secao.titulo) || secao.telas.some((t) => this.caminho().startsWith(t.rota));
+    return !secao.titulo || !recolhidas.includes(secao.titulo) || secao.telas.some((t) => this.caminho().startsWith(t.rota));
   }
 
   protected alternarSecao(secao: { titulo: string; telas: Tela[] }): void {

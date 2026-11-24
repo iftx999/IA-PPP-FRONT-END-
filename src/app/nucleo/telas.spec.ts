@@ -26,6 +26,11 @@ describe('Telas por permissão', () => {
     expect(recolhidasDeInicio(secoesPermitidas(['indicador:ler', 'unidade:ler']))).toEqual([]);
   });
 
+  it('quem programa OS entra no Início', () => {
+    expect(telaInicial(['os:programar', 'unidade:ler'])).toBe('/inicio');
+    expect(telaInicial(['indicador:ler', 'os:programar'])).toBe('/inicio');
+  });
+
   it('sem permissão de tela, entra no painel (que explica a falta de acesso)', () => {
     expect(secoesPermitidas([])).toEqual([]);
     expect(telaInicial(['relatorio:exportar'])).toBe('/painel');

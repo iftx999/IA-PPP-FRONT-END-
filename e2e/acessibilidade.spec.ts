@@ -7,6 +7,7 @@ import { entrar } from './login';
  * crítica reprova; as demais aparecem no relatório do teste.
  */
 const TELAS = [
+  '/inicio',
   '/painel',
   '/metas',
   '/sem-ligacao',

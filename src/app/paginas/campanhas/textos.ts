@@ -118,6 +118,17 @@ export function motivosPara(
   );
 }
 
+/** Motivos que valem para todos os serviços informados (cancelar várias OS com um motivo só). */
+export function motivosDeTodas(
+  motivos: readonly MotivoDaOrdem[],
+  tipo: MotivoDaOrdem['tipo'],
+  servicos: readonly string[],
+): MotivoDaOrdem[] {
+  return motivos.filter(
+    (m) => m.tipo === tipo && (m.servicoId == null || servicos.every((s) => s === m.servicoId)),
+  );
+}
+
 /** O que é preciso saber da OS para dizer onde ela acontece. */
 export type OndeDaOrdem = Pick<
   OrdemServico,

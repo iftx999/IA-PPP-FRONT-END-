@@ -16,6 +16,18 @@ export interface Tela {
 
 export const SECOES: { titulo: string; telas: Tela[] }[] = [
   {
+    // Sem título: a página inicial de quem programa fica solta no topo do menu.
+    titulo: '',
+    telas: [
+      {
+        rota: '/inicio',
+        rotulo: 'Início',
+        icone: 'home',
+        permissao: 'os:programar',
+      },
+    ],
+  },
+  {
     titulo: 'Adesão',
     telas: [
       { rota: '/painel', rotulo: 'Painel', icone: 'monitoring', permissao: 'indicador:ler' },
@@ -160,7 +172,7 @@ export function secoesPermitidas(
 }
 
 /**
- * Tela de entrada: o Painel para quem acompanha a adesão; senão, a primeira permitida. Sem nenhuma, o Painel (que
+ * Tela de entrada: o Início para quem programa OS, o Painel para quem acompanha a adesão; senão, a primeira permitida. Sem nenhuma, o Painel (que
  * explica a falta de acesso).
  */
 export function telaInicial(permissoes: readonly string[]): string {

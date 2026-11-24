@@ -21,11 +21,13 @@
 
   <nav aria-label="Menu principal">
     @for (secao of secoes(); track secao.titulo) {
+      @if (secao.titulo) {
       <button type="button" class="secao" [attr.aria-expanded]="aberta(secao)" [attr.aria-controls]="'menu-' + $index"
               (click)="alternarSecao(secao)">
         {{ secao.titulo }}
         <span class="material-symbols-rounded" aria-hidden="true">{{ aberta(secao) ? 'expand_less' : 'expand_more' }}</span>
       </button>
+      }
       <ul [id]="'menu-' + $index" [hidden]="!aberta(secao)">
         @for (item of secao.telas; track item.rota) {
           <li>

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { entrar } from './login';
 
 const ROTAS = [
+  '/inicio',
   '/painel',
   '/metas',
   '/sem-ligacao',

@@ -98,6 +98,7 @@ test.describe('Busca geral e diálogos', () => {
     test.setTimeout(90_000);
     await entrar(page, 'admin@exemplo.dev', '/painel');
     for (const rota of [
+      '/inicio',
       '/painel',
       '/metas',
       '/ordens?status=TODAS',

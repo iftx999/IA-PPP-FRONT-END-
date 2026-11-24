@@ -29,7 +29,7 @@ export function buscarDestinos(
       .filter((tela) => combina(tela.rotulo) || combina(s.titulo))
       .map((tela) => ({
         titulo: tela.rotulo,
-        detalhe: s.titulo,
+        detalhe: s.titulo || undefined,
         icone: tela.icone,
         rota: tela.rota,
       })),

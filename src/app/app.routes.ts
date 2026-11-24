@@ -8,6 +8,7 @@ import { irParaTelaInicial } from './nucleo/telas';
 /** Telas na ordem da barra lateral (docs/01, seção 1.4). */
 const telas: Routes = [
   { path: '', pathMatch: 'full', canActivate: [irParaTelaInicial], children: [] },
+  { path: 'inicio', title: 'Início · Aurora', loadComponent: () => import('./paginas/inicio/inicio').then((m) => m.Inicio) },
   { path: 'painel', title: 'Painel · Aurora', loadComponent: () => import('./paginas/painel/painel').then((m) => m.Painel) },
   { path: 'metas', title: 'Metas · Aurora', loadComponent: () => import('./paginas/metas/metas').then((m) => m.Metas) },
   { path: 'sem-ligacao', title: 'Sem ligação · Aurora', loadComponent: () => import('./paginas/sem-ligacao/sem-ligacao').then((m) => m.SemLigacao) },

@@ -28,6 +28,16 @@
       >
         <span class="material-symbols-rounded" aria-hidden="true">undo</span> Devolvidas
       </button>
+      @if (podeExportar()) {
+        <button matButton="outlined" type="button" [disabled]="exportando()" (click)="exportar()">
+          @if (exportando()) {
+            <mat-spinner diameter="18" />
+          } @else {
+            <span class="material-symbols-rounded" aria-hidden="true">download</span>
+          }
+          Exportar
+        </button>
+      }
       <button
         matButton="filled"
         type="button"
@@ -171,7 +181,12 @@
     @if (lista.value(); as p) {
       @if (p.itens.length) {
         <section class="cartao tabela" aria-label="Ordens de serviço">
-          <table>
+          <table
+            matSort
+            [matSortActive]="ordenacao().campo"
+            [matSortDirection]="ordenacao().sentido"
+            (matSortChange)="ordenar($event)"
+          >
             <thead>
               <tr>
                 <th scope="col" class="selecao">
@@ -183,12 +198,12 @@
                     aria-label="Selecionar as que podem ser programadas"
                   />
                 </th>
-                <th scope="col">OS</th>
-                <th scope="col">Serviço</th>
-                <th scope="col">Onde</th>
-                <th scope="col">Prioridade e prazo</th>
-                <th scope="col">Equipe</th>
-                <th scope="col">Situação</th>
+                <th scope="col" mat-sort-header="NUMERO">OS</th>
+                <th scope="col" mat-sort-header="SERVICO">Serviço</th>
+                <th scope="col" mat-sort-header="UNIDADE">Onde</th>
+                <th scope="col" mat-sort-header="PRAZO">Prioridade e prazo</th>
+                <th scope="col" mat-sort-header="EQUIPE">Equipe</th>
+                <th scope="col" mat-sort-header="SITUACAO">Situação</th>
                 <th scope="col"><span class="cdk-visually-hidden">Ações</span></th>
               </tr>
             </thead>
@@ -330,6 +345,9 @@
       {{ selecionadas() === 1 ? 'OS selecionada' : 'OS selecionadas' }}</span
     >
     <button matButton type="button" (click)="selecao.clear()">Limpar seleção</button>
+    <button matButton="outlined" type="button" (click)="cancelarSelecionadas()">
+      Cancelar {{ selecionadas() === 1 ? 'OS' : fmt.numero(selecionadas()) + ' OS' }}
+    </button>
     <button matButton="filled" type="button" (click)="abrirProgramacao()">
       <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
       Programar {{ fmt.numero(selecionadas()) }}

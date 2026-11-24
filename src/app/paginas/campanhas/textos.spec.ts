@@ -7,6 +7,7 @@ import {
   etapasDoFunil,
   frasesDoImpacto,
   linkDoPonto,
+  motivosDeTodas,
   motivosPara,
   partesDoAlvo,
   podeCancelar,
@@ -49,6 +50,18 @@ describe('textos das campanhas', () => {
     ];
     expect(motivosPara(lista, 'DEVOLUCAO', 's1').map((m) => m.id)).toEqual(['geral', 'do-servico']);
     expect(motivosPara(lista, 'CANCELAMENTO', 's1').map((m) => m.id)).toEqual(['cancelamento']);
+  });
+
+  it('motivos para várias OS valem para todos os serviços', () => {
+    const lista = [
+      motivo({ id: 'geral', tipo: 'CANCELAMENTO' }),
+      motivo({ id: 'so-s1', tipo: 'CANCELAMENTO', servicoId: 's1' }),
+      motivo({ id: 'devolucao' }),
+    ];
+    const ids = (servicos: string[]) =>
+      motivosDeTodas(lista, 'CANCELAMENTO', servicos).map((m) => m.id);
+    expect(ids(['s1', 's1'])).toEqual(['geral', 'so-s1']);
+    expect(ids(['s1', 's2'])).toEqual(['geral']);
   });
 
   it('ações permitidas em cada situação (doc 10, 10.6)', () => {

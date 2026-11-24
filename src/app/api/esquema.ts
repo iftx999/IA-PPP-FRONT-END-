@@ -788,6 +788,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/ordens/cancelar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cancelarVarias'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/operacao/sugestoes/{id}/ignorar': {
     parameters: {
       query?: never;
@@ -1796,6 +1812,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/ordens/resumo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo_1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/ordens/opcoes': {
     parameters: {
       query?: never;
@@ -1804,6 +1836,22 @@ export interface paths {
       cookie?: never;
     };
     get: operations['opcoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/exportacao.csv': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['exportar_2'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1867,7 +1915,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo_1'];
+    get: operations['resumo_2'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2107,7 +2155,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['exportar_2'];
+    get: operations['exportar_3'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2443,7 +2491,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['exportar_3'];
+    get: operations['exportar_4'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2539,7 +2587,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo_2'];
+    get: operations['resumo_3'];
     put?: never;
     post?: never;
     delete?: never;
@@ -3478,6 +3526,18 @@ export interface components {
       decididoPor: string | null;
       /** Format: date-time */
       decididoEm: string | null;
+    };
+    CancelamentoRequest: {
+      ordens: string[];
+      /** Format: uuid */
+      motivoId: string;
+      observacao: string | null;
+    };
+    CancelamentoResponse: {
+      /** Format: int32 */
+      canceladas: number;
+      /** Format: int32 */
+      ignoradas: number;
     };
     SugestaoReotimizacaoResponse: {
       /** Format: uuid */
@@ -4490,6 +4550,22 @@ export interface components {
       rotulo: string;
       tipo: string;
       unidade: string | null;
+    };
+    ResumoOrdensResponse: {
+      /** Format: int64 */
+      abertas: number;
+      /** Format: int64 */
+      emergenciais: number;
+      /** Format: int64 */
+      atrasadas: number;
+      /** Format: int64 */
+      devolvidas: number;
+      /** Format: int64 */
+      planejadas: number;
+      /** Format: int64 */
+      programadasHoje: number;
+      /** Format: int64 */
+      conflitos: number;
     };
     OpcoesResponse: {
       servicos: components['schemas']['ServicoParaOrdemResponse'][];
@@ -6906,6 +6982,30 @@ export interface operations {
       };
     };
   };
+  cancelarVarias: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CancelamentoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CancelamentoResponse'];
+        };
+      };
+    };
+  };
   ignorar: {
     parameters: {
       query?: never;
@@ -8594,6 +8694,8 @@ export interface operations {
         atrasadas?: boolean;
         abertas?: boolean;
         busca?: string;
+        ordenar?: 'PRIORIDADE' | 'NUMERO' | 'SERVICO' | 'UNIDADE' | 'PRAZO' | 'EQUIPE' | 'SITUACAO';
+        decrescente?: boolean;
         pagina?: number;
         tamanho?: number;
       };
@@ -8681,6 +8783,26 @@ export interface operations {
       };
     };
   };
+  resumo_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoOrdensResponse'];
+        };
+      };
+    };
+  };
   opcoes: {
     parameters: {
       query?: never;
@@ -8697,6 +8819,47 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['OpcoesResponse'];
+        };
+      };
+    };
+  };
+  exportar_2: {
+    parameters: {
+      query?: {
+        status?:
+          | 'PLANEJADA'
+          | 'PROGRAMADA'
+          | 'EM_EXECUCAO'
+          | 'PARALISADA'
+          | 'DEVOLVIDA'
+          | 'ENCERRADA'
+          | 'CANCELADA';
+        servico?: string;
+        equipe?: string;
+        unidade?: string;
+        lote?: string;
+        origem?: 'CAMPANHA' | 'AVULSA' | 'LOTE';
+        prioridade?: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+        data?: string;
+        atrasadas?: boolean;
+        abertas?: boolean;
+        busca?: string;
+        ordenar?: 'PRIORIDADE' | 'NUMERO' | 'SERVICO' | 'UNIDADE' | 'PRAZO' | 'EQUIPE' | 'SITUACAO';
+        decrescente?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': string;
         };
       };
     };
@@ -8767,7 +8930,7 @@ export interface operations {
       };
     };
   };
-  resumo_1: {
+  resumo_2: {
     parameters: {
       query?: never;
       header?: never;
@@ -9113,7 +9276,7 @@ export interface operations {
       };
     };
   };
-  exportar_2: {
+  exportar_3: {
     parameters: {
       query: {
         unidade: string;
@@ -9586,7 +9749,7 @@ export interface operations {
       };
     };
   };
-  exportar_3: {
+  exportar_4: {
     parameters: {
       query?: {
         usuario?: string;
@@ -9729,7 +9892,7 @@ export interface operations {
       };
     };
   };
-  resumo_2: {
+  resumo_3: {
     parameters: {
       query?: never;
       header?: never;
