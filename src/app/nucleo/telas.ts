@@ -32,18 +32,29 @@ export const SECOES: { titulo: string; telas: Tela[] }[] = [
     ],
   },
   {
-    titulo: 'Campo',
+    // Ordem do dia a dia de quem programa: montar as OS, calcular as rotas, acompanhar.
+    titulo: 'Operação de campo',
     telas: [
-      { rota: '/campanhas', rotulo: 'Campanhas', permissao: 'campanha:gerenciar' },
-      { rota: '/equipes', rotulo: 'Equipes', permissao: 'campanha:gerenciar' },
       { rota: '/ordens', rotulo: 'Programação de OS', permissao: 'os:programar' },
       { rota: '/roteirizacao', rotulo: 'Roteirização', permissao: 'os:programar' },
       { rota: '/operacao', rotulo: 'Operação do dia', permissao: 'os:programar' },
-      { rota: '/minhas-ordens', rotulo: 'Minhas OS', permissao: 'os:executar' },
+      { rota: '/campanhas', rotulo: 'Campanhas', permissao: 'campanha:gerenciar' },
+    ],
+  },
+  {
+    // O que se configura uma vez e muda pouco.
+    titulo: 'Cadastros de campo',
+    telas: [
       { rota: '/servicos', rotulo: 'Catálogo de serviços', permissao: 'servico:gerenciar' },
       { rota: '/logradouros', rotulo: 'Logradouros', permissao: 'logradouro:gerenciar' },
+      { rota: '/equipes', rotulo: 'Equipes', permissao: 'campanha:gerenciar' },
       { rota: '/celulares', rotulo: 'Celulares do app', permissao: 'dispositivo:gerenciar' },
     ],
+  },
+  {
+    // Tela de quem executa; separada das telas de gestão.
+    titulo: 'Equipe de campo',
+    telas: [{ rota: '/minhas-ordens', rotulo: 'Minhas OS', permissao: 'os:executar' }],
   },
   {
     titulo: 'Administração',

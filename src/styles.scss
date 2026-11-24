@@ -127,6 +127,11 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 a { color: var(--accent); }
 
 :focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-s); }
+// Dentro do campo do Material, o foco já aparece no contorno do campo (mais grosso e na cor de destaque);
+// o anel global no input/select interno desenhava um segundo retângulo dentro do campo.
+.mat-mdc-form-field :is(input, textarea, .mat-mdc-select, .mat-mdc-chip-input):focus-visible {
+  box-shadow: none;
+}
 
 // Números: monoespaçados e tabulares (o número é o herói).
 .material-symbols-rounded { font-size: 20px; line-height: 1; vertical-align: middle; }

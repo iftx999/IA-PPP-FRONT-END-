@@ -1,4 +1,4 @@
-<aside class="lateral">
+<aside class="lateral" id="menu-lateral" [class.aberta]="menuAberto()">
   <a class="marca" routerLink="/" aria-label="Aurora, ir para o início">
     <span class="logo" aria-hidden="true"></span>
     <span class="nome">Aurora</span>
@@ -63,7 +63,17 @@
   </div>
 </aside>
 
+@if (menuAberto()) {
+  <div class="fundo-menu" aria-hidden="true" (click)="menuAberto.set(false)"></div>
+}
+
 <header class="topo">
+  <!-- Telas estreitas (≤ 860px): a lateral vira gaveta aberta por este botão. -->
+  <button matIconButton type="button" class="abrir-menu" aria-controls="menu-lateral"
+          [attr.aria-expanded]="menuAberto()" [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
+          (click)="menuAberto.set(!menuAberto())">
+    <span class="material-symbols-rounded" aria-hidden="true">{{ menuAberto() ? 'close' : 'menu' }}</span>
+  </button>
   <button class="busca" type="button" aria-keyshortcuts="Control+K">
     <span class="material-symbols-rounded" aria-hidden="true">search</span>
     <span class="texto">Buscar unidade, matrícula ou contrato</span>
@@ -71,7 +81,7 @@
   </button>
   <div class="acoes">
     <button matButton="outlined" type="button" aria-keyshortcuts="Control+J" (click)="abrirAssistente()">
-      <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span> Assistente <kbd>Ctrl J</kbd>
+      <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span> <span class="assistente-texto">Assistente</span> <kbd>Ctrl J</kbd>
     </button>
     @if (sessao.pode('indicador:ler')) {
       <a matIconButton routerLink="/alertas" class="sino" [class.com-alertas]="alertas.pendentes()"

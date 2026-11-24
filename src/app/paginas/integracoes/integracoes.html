@@ -225,7 +225,7 @@
     <div class="formulario">
       <p class="ajuda">
         <span class="material-symbols-rounded" aria-hidden="true">info</span>
-        O Agente Aurora roda na rede da concessionária e usa esta chave para enviar só matrícula e ponto (RN-09).
+        O Agente Aurora roda na rede da concessionária e usa esta chave para enviar só matrícula e ponto; o endereço não sai da concessionária.
       </p>
       @if (chaveGerada(); as gerada) {
         <div class="chave" role="status">
@@ -331,7 +331,7 @@
             }
           }
           @if (r.avisos.length) {
-            <p class="nota">Gravados, mas confira na origem: factível nunca teve conexão física (RN-02).</p>
+            <p class="nota">Gravados, mas confira na origem: imóvel "factível" é aquele que nunca teve ligação física.</p>
             <table class="tabela-cargas" aria-label="Linhas gravadas com aviso">
               <thead><tr><th scope="col">Matrícula</th><th scope="col">Aviso</th></tr></thead>
               <tbody>

@@ -1,9 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AlertasService } from '../nucleo/alertas';
 import { AvisosDaOperacao } from '../nucleo/avisos-da-operacao';
 import { CONFIGURACAO } from '../nucleo/configuracao';
@@ -18,9 +19,14 @@ import { TemaService } from '../nucleo/tema';
   imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatMenuModule, MatTooltipModule],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
-  host: { '(document:keydown.control.j)': 'abrirAssistente($event)' },
+  host: {
+    '(document:keydown.control.j)': 'abrirAssistente($event)',
+    '(document:keydown.escape)': 'menuAberto.set(false)',
+  },
 })
 export class Shell {
+  /** Gaveta do menu em telas estreitas (≤ 860px); fecha ao navegar e com Esc. */
+  protected readonly menuAberto = signal(false);
   protected readonly tema = inject(TemaService);
   protected readonly sessao = inject(SessaoService);
   /** ADR 0027: instalação com vários clientes (tela do código da empresa). */
@@ -29,6 +35,12 @@ export class Shell {
   protected readonly avisosDaOperacao = inject(AvisosDaOperacao);
   private readonly roteador = inject(Router);
   private readonly avisos = inject(MatSnackBar);
+
+  constructor() {
+    this.roteador.events.pipe(takeUntilDestroyed()).subscribe((e) => {
+      if (e instanceof NavigationEnd) this.menuAberto.set(false);
+    });
+  }
 
   protected async sairDeTodosOsDispositivos(): Promise<void> {
     if (!(await this.sessao.sairDeTodosOsDispositivos())) {

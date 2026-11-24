@@ -17,7 +17,7 @@ describe('Telas por permissão', () => {
 
   it('equipe de campo entra em Minhas OS', () => {
     const campo = ['os:executar', 'dados_pessoais:ler', 'unidade:ler'];
-    expect(secoesPermitidas(campo).map((s) => s.titulo)).toEqual(['Campo', 'Administração']);
+    expect(secoesPermitidas(campo).map((s) => s.titulo)).toEqual(['Equipe de campo', 'Administração']);
     expect(telaInicial(campo)).toBe('/minhas-ordens');
   });
 

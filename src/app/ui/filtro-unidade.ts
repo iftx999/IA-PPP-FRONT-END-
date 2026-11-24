@@ -17,7 +17,8 @@ import { arvoreDeUnidades, filtrarUnidades, type NoUnidade, type OpcaoUnidade } 
   template: `
     <mat-form-field subscriptSizing="dynamic" class="campo">
       <mat-label>{{ rotulo() }}</mat-label>
-      <input matInput [formControl]="campo" [matAutocomplete]="lista" placeholder="Todas" (blur)="aoSair()" />
+      <input matInput [formControl]="campo" [matAutocomplete]="lista" placeholder="Todas" (blur)="aoSair()"
+             [attr.title]="textoCompleto() || null" />
       @if (valor()) {
         <button matIconButton matSuffix type="button" (click)="escolher(null)" [attr.aria-label]="'Limpar ' + rotulo()">
           <span class="material-symbols-rounded" aria-hidden="true">close</span>
@@ -31,7 +32,7 @@ import { arvoreDeUnidades, filtrarUnidades, type NoUnidade, type OpcaoUnidade } 
     </mat-form-field>
   `,
   styles: `
-    :host { display: block; width: 240px; }
+    :host { display: block; width: 320px; max-width: 100%; }
     .campo { width: 100%; }
   `,
 })
@@ -50,6 +51,8 @@ export class FiltroUnidade {
     return typeof t === 'string' ? filtrarUnidades(this.arvore(), t) : this.arvore();
   });
   protected readonly exibir = (o: OpcaoUnidade | string | null) => (o && typeof o === 'object' ? o.caminho : (o ?? ''));
+  /** Caminho inteiro no tooltip: o campo corta nomes longos ("Grupo Saneamento Exem…"). */
+  protected readonly textoCompleto = computed(() => this.exibir(this.texto()));
 
   constructor() {
     // A URL manda: escolha vinda de fora (link, voltar, limpar) aparece no campo.

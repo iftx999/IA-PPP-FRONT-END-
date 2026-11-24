@@ -52,7 +52,7 @@ test.describe('Campanhas de ligação', () => {
     );
 
     // Campanha por setor, só cortados: a prévia mostra quantas OS e o impacto na meta.
-    await page.getByRole('link', { name: '← Campanhas' }).click();
+    await page.getByRole('link', { name: 'Campanhas', exact: true }).click();
     await page.getByRole('button', { name: 'Nova campanha' }).click();
     const nova = page.getByRole('dialog', { name: 'Nova campanha' });
     await nova.getByRole('radio', { name: 'Setor comercial' }).click();

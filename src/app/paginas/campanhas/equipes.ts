@@ -22,7 +22,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTimepickerModule } from '@angular/material/timepicker';
-import { RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, filter, firstValueFrom, switchMap } from 'rxjs';
 import type {
   Equipe,
@@ -63,7 +62,6 @@ const daLista: ValidatorFn = (c) =>
   selector: 'aurora-equipes',
   imports: [
     ReactiveFormsModule,
-    RouterLink,
     MatAutocompleteModule,
     MatButtonModule,
     MatButtonToggleModule,
