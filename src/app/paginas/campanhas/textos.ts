@@ -13,7 +13,7 @@ import type {
   StatusOrdem,
 } from '../../api/tipos';
 import type { Tom } from '../../ui/selo';
-import { numero, percentual } from '../../nucleo/formato';
+import { data, numero, percentual } from '../../nucleo/formato';
 
 /** Rótulos das campanhas e ordens de serviço (ADR 0036, 0044). */
 
@@ -118,20 +118,59 @@ export function motivosPara(
   );
 }
 
-/** Onde a OS acontece, numa linha: matrícula (e endereço) ou trecho do logradouro. */
-export function alvoDaOrdem(
-  o: Pick<
-    OrdemServico,
-    'alvo' | 'matricula' | 'trechoCodigo' | 'logradouroNome' | 'numeroImovel' | 'complemento'
-  >,
-): string {
+/** O que é preciso saber da OS para dizer onde ela acontece. */
+export type OndeDaOrdem = Pick<
+  OrdemServico,
+  'alvo' | 'matricula' | 'trechoCodigo' | 'logradouroNome' | 'numeroImovel' | 'complemento'
+>;
+
+/** Partes do alvo, para a tela destacar só o código (a fonte de dados cansa em endereço inteiro). */
+export function partesDoAlvo(o: OndeDaOrdem): {
+  tipo: string;
+  codigo: string;
+  endereco: string | null;
+} {
   if (o.alvo === 'TRECHO') {
-    return [`Trecho ${o.trechoCodigo ?? ''}`.trim(), o.logradouroNome].filter(Boolean).join(' · ');
+    return { tipo: 'Trecho', codigo: o.trechoCodigo ?? '', endereco: o.logradouroNome || null };
   }
   const endereco = o.logradouroNome
     ? [o.logradouroNome, o.numeroImovel, o.complemento].filter(Boolean).join(', ')
     : null;
-  return [`Matrícula ${o.matricula ?? ''}`.trim(), endereco].filter(Boolean).join(' · ');
+  return { tipo: 'Matrícula', codigo: o.matricula ?? '', endereco };
+}
+
+/** Onde a OS acontece, numa linha: matrícula (e endereço) ou trecho do logradouro. */
+export function alvoDaOrdem(o: OndeDaOrdem): string {
+  const { tipo, codigo, endereco } = partesDoAlvo(o);
+  return [`${tipo} ${codigo}`.trim(), endereco].filter(Boolean).join(' · ');
+}
+
+/** Itens por dia do calendário local, na ordem em que vieram: Hoje, Ontem ou a data. */
+export function agruparPorDia<T>(
+  itens: readonly T[],
+  quando: (item: T) => string | null | undefined,
+  agora: Date = new Date(),
+): { dia: string; itens: T[] }[] {
+  const ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1);
+  const grupos: { dia: string; itens: T[] }[] = [];
+  for (const item of itens) {
+    const texto = data(quando(item));
+    const dia =
+      texto === data(agora.toISOString())
+        ? 'Hoje'
+        : texto === data(ontem.toISOString())
+          ? 'Ontem'
+          : texto === '—'
+            ? 'Sem data'
+            : texto;
+    const grupo = grupos.find((g) => g.dia === dia);
+    if (grupo) {
+      grupo.itens.push(item);
+    } else {
+      grupos.push({ dia, itens: [item] });
+    }
+  }
+  return grupos;
 }
 
 /** Quantidade com a unidade do serviço (UN, M, M2, M3). */

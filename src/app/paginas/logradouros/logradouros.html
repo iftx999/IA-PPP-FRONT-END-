@@ -1,6 +1,6 @@
 <header class="cabecalho">
   <div class="titulo">
-    <span class="rotulo">Serviços de campo</span>
+    <span class="rotulo">Cadastros de campo</span>
     <h1>Logradouros e trechos</h1>
     <p class="orientacao">
       Ruas e trechos do cadastro da concessionária e o endereço de cada imóvel: a base para
@@ -10,15 +10,30 @@
   </div>
   @if (podeGerir()) {
     <div class="acoes-topo">
-      <button matButton="outlined" type="button" (click)="importarCelulares()">
-        <span class="material-symbols-rounded" aria-hidden="true">sms</span> Importar celulares
+      <button matButton="filled" type="button" [matMenuTriggerFor]="menuImportar">
+        <span class="material-symbols-rounded" aria-hidden="true">upload_file</span> Importar
+        <span class="material-symbols-rounded" aria-hidden="true" iconPositionEnd
+          >arrow_drop_down</span
+        >
       </button>
-      <button matButton="outlined" type="button" (click)="abrirImportacao('ENDERECOS')">
-        <span class="material-symbols-rounded" aria-hidden="true">home_pin</span> Importar endereços
-      </button>
-      <button matButton="filled" type="button" (click)="abrirImportacao('TRECHOS')">
-        <span class="material-symbols-rounded" aria-hidden="true">route</span> Importar trechos
-      </button>
+      <!-- Na ordem da dependência: o endereço precisa do trecho, e o celular precisa do endereço. -->
+      <mat-menu #menuImportar="matMenu" xPosition="before" class="menu-importar">
+        <button mat-menu-item type="button" (click)="abrirImportacao('TRECHOS')">
+          <span class="opcao">1. Trechos<small>Ruas e trechos do município (GeoJSON)</small></span>
+        </button>
+        <button mat-menu-item type="button" (click)="abrirImportacao('ENDERECOS')">
+          <span class="opcao"
+            >2. Endereços<small>Endereço de cada matrícula (CSV), depois dos trechos</small></span
+          >
+        </button>
+        <button mat-menu-item type="button" (click)="importarCelulares()">
+          <span class="opcao"
+            >3. Celulares<small
+              >Para o aviso "Estou chegando" (CSV), depois dos endereços</small
+            ></span
+          >
+        </button>
+      </mat-menu>
     </div>
   }
 </header>
@@ -53,10 +68,14 @@
     </mat-form-field>
   </div>
 
-  @if (unidade()) {
+  @if (unidade() || contatos.hasValue()) {
     <section
       class="indicadores"
-      [attr.aria-label]="'Cobertura do cadastro em ' + (nomeDoMunicipio() ?? 'município')"
+      [attr.aria-label]="
+        unidade()
+          ? 'Cobertura do cadastro em ' + (nomeDoMunicipio() ?? 'município')
+          : 'Cobertura do cadastro'
+      "
     >
       @for (i of indicadores(); track i.rotulo) {
         <div class="cartao indicador">
@@ -73,6 +92,18 @@
             aria-label="Carregando cobertura"
           ></div>
         }
+      }
+      @if (contatos.hasValue()) {
+        <div class="cartao indicador">
+          <span class="rotulo">Imóveis com celular</span>
+          <span class="valor">{{ fmt.numero(contatos.value().total) }}</span>
+          <span class="sub"
+            >para o aviso "Estou chegando", em todos os seus municípios
+            @if (contatos.value().atualizadoEm; as quando) {
+              · última importação {{ fmt.dataEHora(quando) }}
+            }
+          </span>
+        </div>
       }
     </section>
   }
@@ -112,8 +143,8 @@
           </table>
           <nav class="paginacao" aria-label="Páginas">
             <span class="sub"
-              >{{ fmt.numero(p.total) }} logradouros · página {{ p.pagina + 1 }} de
-              {{ paginas() }}</span
+              >{{ fmt.numero(p.total) }} {{ p.total === 1 ? 'logradouro' : 'logradouros' }} · página
+              {{ p.pagina + 1 }} de {{ paginas() }}</span
             >
             <button
               matIconButton
@@ -153,16 +184,6 @@
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
   }
 
-  @if (contatos.hasValue()) {
-    <p class="nota contatos">
-      <span class="material-symbols-rounded" aria-hidden="true">sms</span>
-      {{ fmt.numero(contatos.value().total) }} imóveis com celular para o aviso "Estou chegando"
-      @if (contatos.value().atualizadoEm; as quando) {
-        · última importação {{ fmt.dataEHora(quando) }}
-      }
-    </p>
-  }
-
   @if (historico.hasValue() && historico.value().length) {
     <section class="cartao tabela historico" aria-labelledby="titulo-historico">
       <h2 id="titulo-historico">Importações recentes</h2>
@@ -179,7 +200,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (i of historico.value(); track i.id) {
+          @for (i of historicoVisivel(); track i.id) {
             <tr>
               <td>{{ fmt.dataEHora(i.feitaEm) }}</td>
               <td>{{ i.tipo === 'TRECHOS' ? 'Trechos · ' + i.unidadeNome : 'Endereços' }}</td>
@@ -192,6 +213,22 @@
           }
         </tbody>
       </table>
+      @if (historico.value().length > recentes) {
+        <div class="rodape-tabela">
+          <button
+            matButton
+            type="button"
+            [attr.aria-expanded]="historicoCompleto()"
+            (click)="historicoCompleto.set(!historicoCompleto())"
+          >
+            {{
+              historicoCompleto()
+                ? 'Mostrar só as últimas ' + recentes
+                : 'Ver todas (' + fmt.numero(historico.value().length) + ')'
+            }}
+          </button>
+        </div>
+      }
     </section>
   }
 }

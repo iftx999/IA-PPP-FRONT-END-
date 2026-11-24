@@ -93,7 +93,7 @@
         }
       </a>
     }
-    <button matIconButton type="button" (click)="tema.alternar()"
+    <button matIconButton type="button" class="so-largo" (click)="tema.alternar()"
             [matTooltip]="tema.tema() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
             [attr.aria-label]="tema.tema() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'">
       <span class="material-symbols-rounded" aria-hidden="true">{{ tema.tema() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
@@ -110,12 +110,19 @@
         <span class="material-symbols-rounded seta" aria-hidden="true">expand_more</span>
       </button>
       <mat-menu #menuUsuario="matMenu" xPosition="before">
+        <button mat-menu-item type="button" class="so-estreito" (click)="tema.alternar()">
+          <span class="material-symbols-rounded" aria-hidden="true">{{ tema.tema() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
+          {{ tema.tema() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro' }}
+        </button>
+        <button mat-menu-item type="button" class="so-estreito" (click)="sessao.sair()">
+          <span class="material-symbols-rounded" aria-hidden="true">logout</span> Sair
+        </button>
         <button mat-menu-item type="button" (click)="sairDeTodosOsDispositivos()">
           <span class="material-symbols-rounded" aria-hidden="true">devices_off</span> Sair de todos os dispositivos
         </button>
       </mat-menu>
     }
-    <button matIconButton type="button" (click)="sessao.sair()" matTooltip="Sair" aria-label="Sair">
+    <button matIconButton type="button" class="so-largo" (click)="sessao.sair()" matTooltip="Sair" aria-label="Sair">
       <span class="material-symbols-rounded" aria-hidden="true">logout</span>
     </button>
   </div>

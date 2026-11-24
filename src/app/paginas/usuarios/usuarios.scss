@@ -20,7 +20,7 @@ h1 { font: 700 var(--fs-h1) var(--font-display); }
   p { margin: 2px 0 0; color: var(--text-2); font-size: var(--fs-small); }
 }
 @media (max-width: 720px) {
-  .politica { grid-template-columns: auto 1fr; mat-slide-toggle { grid-column: 1 / -1; } }
+  .politica { grid-template-columns: auto minmax(0, 1fr); > mat-slide-toggle, > button { grid-column: 1 / -1; justify-self: start; } }
 }
 .situacao-fator {
   display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0;

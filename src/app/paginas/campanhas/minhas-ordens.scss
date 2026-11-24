@@ -15,6 +15,15 @@ h2 {
   font: 600 var(--fs-body) var(--font-ui);
   color: var(--text-2);
 }
+h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font: 500 var(--fs-small) var(--font-ui);
+  color: var(--text-3);
+}
+.ver-mais {
+  width: 100%;
+  margin-top: var(--space-3);
+}
 .resumo {
   margin: 0;
   color: var(--text-2);

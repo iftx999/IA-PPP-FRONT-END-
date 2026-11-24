@@ -9,6 +9,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -34,6 +35,7 @@ import { filtrosNaUrl } from '../../nucleo/filtros';
 import { data, dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
+import { AlvoDaOrdem } from '../campanhas/alvo-da-ordem';
 import {
   JustificativaOrdemDialogo,
   type DadosJustificativa,
@@ -44,7 +46,6 @@ import {
   ROTULO_PRIORIDADE,
   ROTULO_STATUS,
   STATUS_DA_OS,
-  alvoDaOrdem,
   podeCancelar,
   podeEncerrar,
   podeProgramar,
@@ -73,10 +74,12 @@ const TAMANHO = 50;
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
+    MatMenuModule,
     MatProgressSpinnerModule,
     MatSelectModule,
     MatSlideToggleModule,
     MatTooltipModule,
+    AlvoDaOrdem,
     Selo,
   ],
   templateUrl: './ordens.html',
@@ -95,7 +98,6 @@ export class Ordens {
     prioridade: ROTULO_PRIORIDADE,
     origem: ROTULO_ORIGEM_OS,
   };
-  protected readonly alvo = alvoDaOrdem;
   protected readonly regras = { podeProgramar, podeCancelar, podeEncerrar };
   protected readonly statusFiltro = STATUS_DA_OS;
   protected readonly prioridades: Prioridade[] = ['EMERGENCIAL', 'ALTA', 'MEDIA', 'BAIXA'];
@@ -241,6 +243,9 @@ export class Ordens {
   }
 
   protected abrirProgramacao(): void {
+    if (!this.selecionadas()) {
+      return;
+    }
     this.erroProgramacao.set(null);
     this.formProgramacao.reset({ equipe: null, data: new Date() });
     this.dialogoProgramacao = this.dialogos.open(this.modeloProgramacao(), {

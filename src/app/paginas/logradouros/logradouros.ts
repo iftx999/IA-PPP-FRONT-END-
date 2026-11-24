@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
@@ -47,6 +48,7 @@ type TipoImportacao = 'TRECHOS' | 'ENDERECOS';
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
+    MatMenuModule,
     MatProgressSpinnerModule,
     MatSelectModule,
   ],
@@ -110,6 +112,12 @@ export class Logradouros {
   protected readonly historico = httpResource<ImportacaoLogradouro[]>(() =>
     this.podeGerir() ? '/api/v1/logradouros/importacoes' : undefined,
   );
+  protected readonly recentes = 5;
+  protected readonly historicoCompleto = signal(false);
+  protected readonly historicoVisivel = computed(() => {
+    const lista = this.historico.hasValue() ? this.historico.value() : [];
+    return this.historicoCompleto() ? lista : lista.slice(0, this.recentes);
+  });
 
   constructor() {
     this.busca.valueChanges

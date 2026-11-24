@@ -30,6 +30,7 @@ test.describe('Catálogo de serviços', () => {
     await page.getByRole('button', { name: 'Parâmetro' }).click();
     await page.getByLabel('Rótulo').last().fill('Tampa trocada');
     await page.getByLabel('Rótulo').last().blur();
+    await page.getByRole('button', { name: 'Avançado' }).last().click();
     await expect(page.getByLabel('Chave').last()).toHaveValue('tampa_trocada');
 
     await page.getByRole('button', { name: 'Parâmetro' }).click();
@@ -48,12 +49,32 @@ test.describe('Catálogo de serviços', () => {
     await app.getByRole('radio', { name: 'Não' }).click();
     await expect(app.getByText(/^Por que não/)).toBeVisible();
 
+    // Sair com alterações pede confirmação; "Continuar editando" mantém o que foi preenchido.
+    const barra = page.getByRole('region', { name: 'Salvar serviço' });
+    await expect(barra).toContainText('Alterações não salvas');
+    await page.getByRole('link', { name: 'Equipes', exact: true }).click();
+    const sair = page.getByRole('dialog', { name: 'Sair sem salvar?' });
+    await sair.getByRole('button', { name: 'Continuar editando' }).click();
+    await expect(page.getByLabel('Nome', { exact: true })).toHaveValue(nome);
+
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByText('Serviço salvo · versão 1')).toBeVisible();
+    await expect(barra).toContainText('Nenhuma alteração');
+    await expect(barra.getByRole('button', { name: 'Salvar' })).toBeDisabled();
     await expect(page).toHaveURL(/\/servicos\/[0-9a-f-]{36}/);
     await page.screenshot({ path: 'e2e/capturas/servico.png', fullPage: true });
 
-    // Mesma definição: continua na versão 1. Tempo diferente: versão 2.
+    // Descartar volta ao que estava salvo.
+    await page.getByLabel('Tempo padrão').fill('99');
+    await barra.getByRole('button', { name: 'Descartar' }).click();
+    await page
+      .getByRole('dialog', { name: 'Descartar as alterações?' })
+      .getByRole('button', { name: 'Descartar' })
+      .click();
+    await expect(page.getByLabel('Tempo padrão')).toHaveValue('30');
+
+    // Mesma definição (só mudou "ativo"): continua na versão 1. Tempo diferente: versão 2.
+    await page.getByRole('switch', { name: /Serviço ativo/ }).click();
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByText('Serviço salvo (definição igual: mesma versão)')).toBeVisible();
     await page.getByLabel('Tempo padrão').fill('45');

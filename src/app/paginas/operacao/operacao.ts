@@ -66,6 +66,7 @@ import {
   minutos,
   porcentagem,
   tempoPadrao,
+  umaCasa,
 } from './textos';
 
 /** Atualização do mapa e das sugestões de hoje. */
@@ -119,6 +120,7 @@ export class Operacao {
     minutos,
     porcentagem,
     tempoPadrao,
+    umaCasa,
   };
   protected readonly gatilho = GATILHO;
   protected readonly situacaoDaSugestao = SITUACAO_DA_SUGESTAO;
@@ -251,6 +253,7 @@ export class Operacao {
   private readonly elementoMapa = viewChild<ElementRef<HTMLElement>>('mapa');
   private mapa?: MapaLibre;
   private enquadrado = false;
+  private mapaPronto = false;
 
   constructor() {
     effect(() => this.campoData.setValue(deIso(this.data()), { emitEvent: false }));
@@ -428,6 +431,7 @@ export class Operacao {
       mapa.on('mouseleave', camada, () => (mapa.getCanvas().style.cursor = ''));
     }
     this.mapa = mapa;
+    this.mapaPronto = false;
     this.escuro = escuro;
   }
 
@@ -549,10 +553,15 @@ export class Operacao {
         }
       }
     };
-    if (mapa.isStyleLoaded()) {
+    // Depois do primeiro "load", isStyleLoaded() volta a ser falso enquanto uma fonte carrega e o evento não se repete:
+    // esperar por ele de novo perderia a atualização (e o enquadramento).
+    if (this.mapaPronto) {
       aplicar();
     } else {
-      mapa.once('load', aplicar);
+      mapa.once('load', () => {
+        this.mapaPronto = true;
+        aplicar();
+      });
     }
   }
 }

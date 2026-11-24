@@ -84,7 +84,7 @@
             type="button"
             (click)="filtrar({ status: 'PLANEJADA', conferencia: null, atrasadas: null })"
           >
-            {{ fmt.numero(c.funil.semEquipe) }} sem equipe
+            Ver {{ fmt.numero(c.funil.semEquipe) }} sem equipe
           </button>
         }
         @if (c.funil.atrasadas) {
@@ -95,7 +95,7 @@
             (click)="filtrar({ atrasadas: 'true', status: null })"
           >
             <span class="material-symbols-rounded" aria-hidden="true">schedule</span>
-            {{ fmt.numero(c.funil.atrasadas) }} atrasadas
+            Ver {{ fmt.numero(c.funil.atrasadas) }} atrasadas
           </button>
         }
         @if (c.funil.divergentes) {
@@ -107,7 +107,7 @@
             [matTooltip]="rotulos.conferencia.DIVERGENTE.dica"
           >
             <span class="material-symbols-rounded" aria-hidden="true">sync_problem</span>
-            {{ fmt.numero(c.funil.divergentes) }} divergentes
+            Ver {{ fmt.numero(c.funil.divergentes) }} divergentes
           </button>
         }
         @if (c.funil.pendentesDeConferencia) {
@@ -175,42 +175,48 @@
     @if (p.equipes.length) {
       <section class="cartao equipes" aria-labelledby="titulo-equipes">
         <h2 id="titulo-equipes">Produtividade por equipe</h2>
-        <table class="simples">
-          <thead>
-            <tr>
-              <th>Equipe</th>
-              <th>Em campo</th>
-              <th>Executadas</th>
-              <th>Confirmadas</th>
-              <th>Não executadas</th>
-              <th>Devolvidas</th>
-              <th>Atrasadas</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (e of p.equipes; track e.equipeId) {
+        <div class="rolagem-x" tabindex="0" role="region" aria-labelledby="titulo-equipes">
+          <table class="simples">
+            <thead>
               <tr>
-                <td>
-                  <button
-                    matButton
-                    type="button"
-                    class="link"
-                    (click)="filtrar({ equipe: e.equipeId })"
-                  >
-                    {{ e.equipeNome }}
-                  </button>
-                  <span class="nota">{{ e.tipo === 'PROPRIA' ? 'Própria' : 'Terceirizada' }}</span>
-                </td>
-                <td class="dado">{{ fmt.numero(e.emCampo) }}</td>
-                <td class="dado">{{ fmt.numero(e.executadas) }}</td>
-                <td class="dado">{{ fmt.numero(e.confirmadas) }}</td>
-                <td class="dado">{{ fmt.numero(e.naoExecutadas) }}</td>
-                <td class="dado">{{ fmt.numero(e.devolvidas) }}</td>
-                <td class="dado" [class.alerta]="e.atrasadas > 0">{{ fmt.numero(e.atrasadas) }}</td>
+                <th>Equipe</th>
+                <th>Em campo</th>
+                <th>Executadas</th>
+                <th>Confirmadas</th>
+                <th>Não executadas</th>
+                <th>Devolvidas</th>
+                <th>Atrasadas</th>
               </tr>
-            }
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @for (e of p.equipes; track e.equipeId) {
+                <tr>
+                  <td>
+                    <button
+                      matButton
+                      type="button"
+                      class="link"
+                      (click)="filtrar({ equipe: e.equipeId })"
+                    >
+                      {{ e.equipeNome }}
+                    </button>
+                    <span class="nota">{{
+                      e.tipo === 'PROPRIA' ? 'Própria' : 'Terceirizada'
+                    }}</span>
+                  </td>
+                  <td class="dado">{{ fmt.numero(e.emCampo) }}</td>
+                  <td class="dado">{{ fmt.numero(e.executadas) }}</td>
+                  <td class="dado">{{ fmt.numero(e.confirmadas) }}</td>
+                  <td class="dado">{{ fmt.numero(e.naoExecutadas) }}</td>
+                  <td class="dado">{{ fmt.numero(e.devolvidas) }}</td>
+                  <td class="dado" [class.alerta]="e.atrasadas > 0">
+                    {{ fmt.numero(e.atrasadas) }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       </section>
     }
 
@@ -324,7 +330,7 @@
         <ng-container matColumnDef="matricula">
           <th mat-header-cell *matHeaderCellDef>Imóvel</th>
           <td mat-cell *matCellDef="let o">
-            <span class="dado">{{ alvo(os(o)) }}</span>
+            <aurora-alvo-da-ordem [ordem]="os(o)" />
             <span class="nota bloco">{{ o.unidadeNome }}</span>
           </td>
         </ng-container>

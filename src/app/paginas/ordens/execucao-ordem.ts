@@ -5,7 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import type { ExecucaoDaOrdem, OrdemServico } from '../../api/tipos';
 import { dataEHora, numero } from '../../nucleo/formato';
 import { Selo } from '../../ui/selo';
-import { ROTULO_STATUS, alvoDaOrdem } from '../campanhas/textos';
+import { AlvoDaOrdem } from '../campanhas/alvo-da-ordem';
+import { ROTULO_STATUS } from '../campanhas/textos';
 import { FotoDaOrdem } from './foto-da-ordem';
 import {
   ROTULO_ACAO,
@@ -28,7 +29,7 @@ export interface DadosExecucao {
  */
 @Component({
   selector: 'aurora-execucao-ordem',
-  imports: [MatDialogModule, MatButtonModule, Selo, FotoDaOrdem],
+  imports: [MatDialogModule, MatButtonModule, AlvoDaOrdem, Selo, FotoDaOrdem],
   templateUrl: './execucao-ordem.html',
   styleUrl: './execucao-ordem.scss',
 })
@@ -45,7 +46,6 @@ export class ExecucaoOrdemDialogo {
     conflito: ROTULO_CONFLITO,
     status: ROTULO_STATUS,
   };
-  protected readonly alvo = alvoDaOrdem(this.dados.ordem);
 
   protected readonly encerramento = computed(() =>
     encerramentoComValores(this.execucao.value()?.eventos ?? []),

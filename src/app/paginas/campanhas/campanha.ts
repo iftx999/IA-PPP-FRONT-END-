@@ -51,6 +51,7 @@ import {
 } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
+import { AlvoDaOrdem } from './alvo-da-ordem';
 import { ResultadoOrdemDialogo, type DadosResultado } from './resultado-ordem';
 import {
   ROTULO_ACAO,
@@ -60,7 +61,6 @@ import {
   ROTULO_STATUS,
   ROTULO_STATUS_CAMPANHA,
   STATUS_DA_OS,
-  alvoDaOrdem,
   etapasDoFunil,
   podeEncerrar,
   podeProgramar,
@@ -105,6 +105,7 @@ function paginadorEmPortugues(): MatPaginatorIntl {
     MatTableModule,
     MatTooltipModule,
     MatDatepickerModule,
+    AlvoDaOrdem,
     Selo,
   ],
   providers: [{ provide: MatPaginatorIntl, useFactory: paginadorEmPortugues }],
@@ -191,7 +192,6 @@ export class CampanhaPagina {
     conferencia: ROTULO_CONFERENCIA,
   };
   protected readonly etapas = etapasDoFunil;
-  protected readonly alvo = alvoDaOrdem;
   protected readonly tamanho = TAMANHO;
   protected readonly colunas = computed(() => [
     ...(this.ativa() ? ['selecao'] : []),

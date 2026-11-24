@@ -132,6 +132,17 @@ export function chaveDoRotulo(rotulo: string): string {
   return /^[a-z]/.test(chave) ? chave : chave ? `p_${chave}`.slice(0, 40) : '';
 }
 
+/** Chave do rótulo que ninguém usa ainda: "foto", "foto_2", "foto_3". */
+export function chaveLivre(rotulo: string, usadas: readonly string[]): string {
+  const base = chaveDoRotulo(rotulo);
+  let chave = base;
+  for (let n = 2; chave && usadas.includes(chave); n++) {
+    const sufixo = `_${n}`;
+    chave = base.slice(0, 40 - sufixo.length) + sufixo;
+  }
+  return chave;
+}
+
 /** Filtro da lista de serviços (no cliente: o catálogo vem inteiro). */
 export function filtrarServicos(
   servicos: readonly Servico[],

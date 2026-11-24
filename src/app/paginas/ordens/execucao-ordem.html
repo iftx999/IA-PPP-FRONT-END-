@@ -1,7 +1,7 @@
 <h2 mat-dialog-title>OS {{ dados.ordem.numero }} · {{ dados.ordem.servicoNome }}</h2>
 <mat-dialog-content>
   <p class="resumo">
-    <span class="dado">{{ alvo }}</span>
+    <aurora-alvo-da-ordem [ordem]="dados.ordem" />
     <aurora-selo [tom]="rotulos.status[dados.ordem.status].tom">{{
       rotulos.status[dados.ordem.status].texto
     }}</aurora-selo>

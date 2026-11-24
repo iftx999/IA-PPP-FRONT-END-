@@ -87,7 +87,11 @@ test.describe('Programação de OS', () => {
     await encerrar.getByRole('button', { name: 'Encerrar' }).click();
     await expect(page.getByText(/OS \d+: encerrada\./)).toBeVisible();
     for (const situacao of ['Devolvida', 'Planejada']) {
-      await linhas.filter({ hasText: situacao }).getByRole('button', { name: 'Cancelar' }).click();
+      await linhas
+        .filter({ hasText: situacao })
+        .getByRole('button', { name: /^Mais ações/ })
+        .click();
+      await page.getByRole('menuitem', { name: 'Cancelar OS' }).click();
       const cancelar = page.getByRole('dialog', { name: /Cancelar OS \d+/ });
       await cancelar.getByLabel('Motivo').click();
       await page.getByRole('option', { name: 'OS duplicada' }).click();

@@ -14,9 +14,15 @@ import { firstValueFrom } from 'rxjs';
         <img [src]="src" [alt]="descricao()" loading="lazy" />
       </a>
     } @else if (falhou()) {
-      <span class="falha nota">Foto indisponível</span>
+      <span class="falha" role="img" [attr.aria-label]="descricao() + ': não foi possível abrir'">
+        <span class="material-symbols-rounded" aria-hidden="true">broken_image</span>
+        Não foi possível abrir
+      </span>
     } @else {
-      <span class="carregando" role="status" aria-label="Carregando foto"></span>
+      <span class="carregando" role="status">
+        <span class="material-symbols-rounded" aria-hidden="true">image</span>
+        Carregando…
+      </span>
     }
   `,
   styles: `
@@ -45,10 +51,21 @@ import { firstValueFrom } from 'rxjs';
     .falha,
     .carregando {
       display: grid;
-      place-items: center;
+      place-content: center;
+      justify-items: center;
+      gap: 4px;
       block-size: 100%;
       padding: 0.5rem;
       text-align: center;
+      color: var(--text-2);
+      font-size: var(--fs-label);
+    }
+    .material-symbols-rounded {
+      font-size: 28px;
+      color: var(--text-3);
+    }
+    .falha .material-symbols-rounded {
+      color: var(--danger);
     }
   `,
 })

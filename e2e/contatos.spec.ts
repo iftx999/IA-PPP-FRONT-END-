@@ -10,7 +10,7 @@ import { entrar } from './login';
 test.describe('Celulares dos imóveis', () => {
   test('importa, explica as recusas e não mostra o número', async ({ page }) => {
     await entrar(page, 'admin@exemplo.dev', '/logradouros');
-    await expect(page.getByText(/imóveis com celular para o aviso/)).toBeVisible();
+    await expect(page.locator('.indicador', { hasText: 'Imóveis com celular' })).toBeVisible();
     try {
       await importar(
         page,
@@ -34,7 +34,9 @@ test.describe('Celulares dos imóveis', () => {
       ).toEqual([]);
       await page.screenshot({ path: 'e2e/capturas/contatos-importacao.png' });
       await page.getByRole('button', { name: 'Fechar' }).click();
-      await expect(page.getByText(/[1-9]\d* imóveis com celular para o aviso/)).toBeVisible();
+      await expect(
+        page.locator('.indicador', { hasText: 'Imóveis com celular' }).locator('.valor'),
+      ).toHaveText(/^[1-9]/);
     } finally {
       await importar(page, 'matricula;telefone\n1000000;\n');
       await page.getByRole('button', { name: 'Fechar' }).click();
@@ -43,7 +45,8 @@ test.describe('Celulares dos imóveis', () => {
 });
 
 async function importar(page: import('@playwright/test').Page, csv: string): Promise<void> {
-  await page.getByRole('button', { name: 'Importar celulares' }).click();
+  await page.getByRole('button', { name: 'Importar' }).click();
+  await page.getByRole('menuitem', { name: /Celulares/ }).click();
   await page.getByLabel('Arquivo dos celulares').setInputFiles({
     name: 'celulares.csv',
     mimeType: 'text/csv',

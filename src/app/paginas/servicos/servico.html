@@ -26,26 +26,7 @@
         </p>
       }
     </div>
-    <div class="acoes-topo">
-      @if (servico(); as s) {
-        <aurora-selo [tom]="s.ativo ? 'ok' : 'neutro'">{{
-          s.ativo ? 'Ativo' : 'Inativo'
-        }}</aurora-selo>
-      }
-      <button matButton="filled" type="submit" form="form-servico" [disabled]="salvando()">
-        @if (salvando()) {
-          <mat-spinner diameter="18" />
-        }
-        Salvar
-      </button>
-    </div>
   </header>
-
-  @if (erro()) {
-    <p class="erro faixa" role="alert">
-      <span class="material-symbols-rounded" aria-hidden="true">error</span>{{ erro() }}
-    </p>
-  }
 
   <div class="editor">
     <form id="form-servico" [formGroup]="form" (ngSubmit)="salvar()" class="coluna-form">
@@ -115,8 +96,18 @@
               </mat-select>
             </mat-form-field>
           </div>
-          <div class="dupla">
-            <mat-form-field>
+          <!-- Primeiro como o tempo é contado, depois o valor: a escolha muda o que o número significa. -->
+          <div class="tempo">
+            @if (unidadeContavel()) {
+              <mat-button-toggle-group
+                formControlName="tempoPorUnidade"
+                aria-label="Como contar o tempo"
+              >
+                <mat-button-toggle [value]="false">Tempo fixo por OS</mat-button-toggle>
+                <mat-button-toggle [value]="true">Tempo por {{ unidadeLonga() }}</mat-button-toggle>
+              </mat-button-toggle-group>
+            }
+            <mat-form-field class="valor-tempo">
               <mat-label>Tempo padrão</mat-label>
               <input
                 matInput
@@ -126,16 +117,12 @@
                 max="1440"
                 step="0.5"
               />
-              <span matTextSuffix>min</span>
-              <mat-hint>{{ resumoTempo() }} · usado na estimativa das rotas.</mat-hint>
+              <span matTextSuffix>{{
+                form.controls.tempoPorUnidade.value ? 'min/' + unidadeCurta() : 'min'
+              }}</span>
+              <mat-hint>Usado na estimativa das rotas.</mat-hint>
               <mat-error>De 0,01 a 1.440 minutos.</mat-error>
             </mat-form-field>
-            <mat-slide-toggle
-              formControlName="tempoPorUnidade"
-              [disabled]="!unidadeContavel()"
-              class="alinhado"
-              >Tempo por unidade de medida</mat-slide-toggle
-            >
           </div>
           <div class="dupla">
             <mat-form-field>
@@ -245,7 +232,7 @@
                         matInput
                         formControlName="rotulo"
                         maxlength="80"
-                        (blur)="sugerirChave(i)"
+                        (input)="sugerirChave(i)"
                       />
                       <mat-error>2 a 80 letras.</mat-error>
                     </mat-form-field>
@@ -266,19 +253,11 @@
                       </mat-select>
                     </mat-form-field>
                   </div>
-                  <div class="dupla">
-                    <mat-form-field>
-                      <mat-label>Chave</mat-label>
-                      <input matInput formControlName="chave" maxlength="40" class="dado" />
-                      <mat-hint>Nome do campo nas integrações e relatórios.</mat-hint>
-                      <mat-error>Letras minúsculas, números e "_", começando por letra.</mat-error>
-                    </mat-form-field>
-                    <mat-form-field>
-                      <mat-label>Ajuda</mat-label>
-                      <input matInput formControlName="ajuda" maxlength="200" />
-                      <mat-hint>Opcional, aparece abaixo do campo no app.</mat-hint>
-                    </mat-form-field>
-                  </div>
+                  <mat-form-field>
+                    <mat-label>Ajuda</mat-label>
+                    <input matInput formControlName="ajuda" maxlength="200" />
+                    <mat-hint>Opcional, aparece abaixo do campo no app.</mat-hint>
+                  </mat-form-field>
 
                   @if (
                     p.controls.tipo.value === 'LISTA' || p.controls.tipo.value === 'LISTA_MULTIPLA'
@@ -360,6 +339,41 @@
                       }
                     </div>
                   }
+
+                  <div class="avancado">
+                    <button
+                      matButton
+                      type="button"
+                      [attr.aria-expanded]="avancadoAberto(p)"
+                      (click)="alternarAvancado(p)"
+                    >
+                      <span class="material-symbols-rounded" aria-hidden="true">{{
+                        avancadoAberto(p) ? 'expand_less' : 'expand_more'
+                      }}</span>
+                      Avançado
+                    </button>
+                    @if (avancadoAberto(p)) {
+                      <mat-form-field>
+                        <mat-label>Chave</mat-label>
+                        <input
+                          matInput
+                          formControlName="chave"
+                          maxlength="40"
+                          class="dado"
+                          (input)="chaveManual(p)"
+                        />
+                        <mat-hint
+                          >Nome do campo nas integrações e relatórios. Vem do rótulo; só mude se
+                          precisar.</mat-hint
+                        >
+                        <mat-error>{{
+                          p.controls.chave.hasError('repetida')
+                            ? 'Outro parâmetro já usa esta chave.'
+                            : 'Letras minúsculas, números e "_", começando por letra.'
+                        }}</mat-error>
+                      </mat-form-field>
+                    }
+                  </div>
 
                   <div class="rodape-parametro">
                     <mat-slide-toggle formControlName="obrigatorio">Obrigatório</mat-slide-toggle>
@@ -499,11 +513,49 @@
               }
             </ol>
           } @else {
-            <div class="esqueleto pequeno" role="status" aria-busy="true" aria-label="Carregando versões"></div>
+            <div
+              class="esqueleto pequeno"
+              role="status"
+              aria-busy="true"
+              aria-label="Carregando versões"
+            ></div>
           }
         </section>
       }
     </aside>
+  </div>
+
+  <!-- Sempre à vista: salvar não depende de voltar ao topo de um formulário longo. -->
+  <div class="barra-salvar" role="region" aria-label="Salvar serviço">
+    <div class="situacao">
+      @if (erro()) {
+        <p class="erro" role="alert">
+          <span class="material-symbols-rounded" aria-hidden="true">error</span>{{ erro() }}
+        </p>
+      } @else if (alterado()) {
+        <p class="pendente">
+          <span class="material-symbols-rounded" aria-hidden="true">edit</span>Alterações não salvas
+        </p>
+      } @else {
+        <p class="nota">
+          {{ novo() ? 'Preencha os dados do serviço.' : 'Nenhuma alteração.' }}
+        </p>
+      }
+    </div>
+    <button matButton type="button" [disabled]="!alterado() || salvando()" (click)="descartar()">
+      Descartar
+    </button>
+    <button
+      matButton="filled"
+      type="submit"
+      form="form-servico"
+      [disabled]="!alterado() || salvando()"
+    >
+      @if (salvando()) {
+        <mat-spinner diameter="18" />
+      }
+      Salvar
+    </button>
   </div>
 }
 

@@ -1,6 +1,6 @@
 <header class="cabecalho">
   <div class="titulo">
-    <span class="rotulo">Serviços de campo</span>
+    <span class="rotulo">Operação de campo</span>
     <h1>Programação de OS</h1>
     <p class="orientacao">
       Crie OS para imóveis, trechos de rede ou uma rua inteira; escolha as planejadas e programe
@@ -33,6 +33,8 @@
         matButton="outlined"
         type="button"
         [disabled]="!selecionadas()"
+        disabledInteractive
+        [matTooltip]="selecionadas() ? '' : 'Marque na lista as OS que quer programar'"
         (click)="abrirProgramacao()"
       >
         <span class="material-symbols-rounded" aria-hidden="true">event_available</span>
@@ -209,7 +211,7 @@
                     </span>
                   </td>
                   <td>
-                    <span class="dado">{{ alvo(o) }}</span>
+                    <aurora-alvo-da-ordem [ordem]="o" />
                     <span class="nota bloco">{{ o.unidadeNome }}</span>
                   </td>
                   <td>
@@ -255,7 +257,15 @@
                       <button matButton type="button" (click)="encerrar(o)">Encerrar</button>
                     }
                     @if (regras.podeCancelar(o.status)) {
-                      <button matButton type="button" (click)="cancelar(o)">Cancelar</button>
+                      <button
+                        matIconButton
+                        type="button"
+                        [matMenuTriggerFor]="menuDaOrdem"
+                        [matMenuTriggerData]="{ ordem: o }"
+                        [attr.aria-label]="'Mais ações da OS ' + o.numero"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">more_vert</span>
+                      </button>
                     }
                   </td>
                 </tr>
@@ -304,6 +314,14 @@
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
   }
 }
+
+<mat-menu #menuDaOrdem="matMenu" xPosition="before">
+  <ng-template matMenuContent let-ordem="ordem">
+    <button mat-menu-item type="button" class="item-perigo" (click)="cancelar(ordem)">
+      <span class="material-symbols-rounded" aria-hidden="true">cancel</span> Cancelar OS
+    </button>
+  </ng-template>
+</mat-menu>
 
 <ng-template #modeloProgramacao>
   <h2 mat-dialog-title>Programar {{ fmt.numero(selecionadas()) }} OS</h2>

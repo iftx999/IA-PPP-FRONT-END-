@@ -68,7 +68,8 @@ test.describe('Logradouros e trechos', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Logradouros e trechos');
 
     // Trechos: simular mostra o relatório sem gravar; só então "Importar" fica disponível.
-    await page.getByRole('button', { name: 'Importar trechos' }).click();
+    await page.getByRole('button', { name: 'Importar' }).click();
+    await page.getByRole('menuitem', { name: /Trechos/ }).click();
     const dialogo = page.getByRole('dialog', { name: 'Importar trechos' });
     await dialogo.getByLabel('Município').click();
     await page.getByRole('option', { name: 'Cidade A', exact: true }).click();
@@ -88,7 +89,8 @@ test.describe('Logradouros e trechos', () => {
     await dialogo.getByRole('button', { name: 'Fechar' }).click();
 
     // Endereços.
-    await page.getByRole('button', { name: 'Importar endereços' }).click();
+    await page.getByRole('button', { name: 'Importar' }).click();
+    await page.getByRole('menuitem', { name: /Endereços/ }).click();
     const enderecos = page.getByRole('dialog', { name: 'Importar endereços' });
     await enderecos.getByLabel('Arquivo da importação').setInputFiles({
       name: 'enderecos-e2e.csv',

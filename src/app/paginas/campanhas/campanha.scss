@@ -66,7 +66,7 @@ h2 {
 
 .grade {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
   gap: var(--space-3);
   margin-bottom: var(--space-3);
 }
@@ -148,6 +148,13 @@ h2 {
   color: var(--danger);
 }
 
+.equipes,
+.motivos {
+  grid-column: 1 / -1;
+}
+.rolagem-x {
+  overflow-x: auto;
+}
 table.simples {
   width: 100%;
   border-collapse: collapse;
@@ -162,6 +169,11 @@ table.simples {
   td {
     padding: 6px 8px;
     border-bottom: var(--border);
+  }
+  th:not(:first-child),
+  td:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
   }
   td .nota {
     margin-left: 4px;

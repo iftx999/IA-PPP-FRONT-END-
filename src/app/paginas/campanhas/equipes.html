@@ -121,7 +121,7 @@
         <mat-error>Escolha uma unidade da lista.</mat-error>
       </mat-form-field>
 
-      <span class="rotulo">Pessoas</span>
+      <h3 class="secao-form">Pessoas</h3>
       @if (membros().length) {
         <mat-chip-set aria-label="Pessoas da equipe">
           @for (m of membros(); track m.id) {
@@ -199,12 +199,12 @@
           }
         </mat-select>
       </mat-form-field>
-      <span class="rotulo">Base da equipe</span>
-      <aurora-escolher-ponto [(ponto)]="base" rotulo="Base da equipe" />
+      <h3 class="secao-form">Base da equipe</h3>
       <p class="nota">
-        Ponto de partida da prévia da rota. No dia, a rota parte de onde o agente estiver ao iniciar
-        a jornada.
+        Clique no mapa para definir a base; arraste o marcador para ajustar. É o ponto de partida da
+        prévia da rota: no dia, a rota parte de onde o agente estiver ao iniciar a jornada.
       </p>
+      <aurora-escolher-ponto [(ponto)]="base" rotulo="Base da equipe" />
       @if (editando()) {
         <mat-slide-toggle formControlName="ativa">Equipe ativa</mat-slide-toggle>
       }

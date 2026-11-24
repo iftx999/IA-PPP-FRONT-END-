@@ -1,6 +1,7 @@
 import type { ParametroServico, Servico } from '../../api/tipos';
 import {
   chaveDoRotulo,
+  chaveLivre,
   faixaDoParametro,
   filtrarServicos,
   origensDeCondicao,
@@ -111,6 +112,14 @@ describe('textos do catálogo de serviços', () => {
     expect(chaveDoRotulo('  Volume (m³) ')).toBe('volume_m');
     expect(chaveDoRotulo('2ª foto')).toBe('p_2_foto');
     expect(chaveDoRotulo('—')).toBe('');
+  });
+
+  it('chave livre não repete a de outro parâmetro nem passa de 40 letras', () => {
+    expect(chaveLivre('Foto', [])).toBe('foto');
+    expect(chaveLivre('Foto', ['foto', 'foto_2'])).toBe('foto_3');
+    expect(chaveLivre('', [''])).toBe('');
+    const longo = 'a'.repeat(50);
+    expect(chaveLivre(longo, ['a'.repeat(40)])).toBe(`${'a'.repeat(38)}_2`);
   });
 
   it('filtra por nome ou código sem acento, grupo e inativos', () => {

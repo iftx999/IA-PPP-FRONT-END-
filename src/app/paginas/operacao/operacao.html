@@ -1,6 +1,6 @@
 <header class="cabecalho">
   <div class="titulo">
-    <span class="rotulo">Serviços de campo</span>
+    <span class="rotulo">Operação de campo</span>
     <h1>Operação do dia</h1>
     <p class="orientacao">
       Onde estão as equipes, como andam as OS e o que pede uma nova rota. Atrasos e tempos são
@@ -301,9 +301,7 @@
         </div>
         <div class="cartao numero">
           <span class="rotulo">Percorrido</span>
-          <span class="valor"
-            >{{ r.km.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }} km</span
-          >
+          <span class="valor">{{ fmt.umaCasa(r.km) }} km</span>
           <span class="sub">pelas posições das jornadas</span>
         </div>
       </section>
@@ -468,21 +466,15 @@
               <ng-container matColumnDef="osPorHora">
                 <th mat-header-cell *matHeaderCellDef class="num">OS por hora</th>
                 <td mat-cell *matCellDef="let e" class="num">
-                  {{
-                    e.osPorHora == null
-                      ? '—'
-                      : e.osPorHora.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
-                  }}
+                  {{ fmt.umaCasa(e.osPorHora) }}
                 </td>
               </ng-container>
               <ng-container matColumnDef="km">
-                <th mat-header-cell *matHeaderCellDef class="num">km (por OS)</th>
+                <th mat-header-cell *matHeaderCellDef class="num">Distância</th>
                 <td mat-cell *matCellDef="let e" class="num">
-                  {{ e.km.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }}
-                  @if (e.kmPorOs != null) {
-                    <span class="sub">
-                      ({{ e.kmPorOs.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) }})</span
-                    >
+                  {{ e.km > 0 ? fmt.umaCasa(e.km) + ' km' : '—' }}
+                  @if (e.km > 0 && e.kmPorOs != null) {
+                    <span class="sub bloco">{{ fmt.umaCasa(e.kmPorOs) }} km por OS</span>
                   }
                 </td>
               </ng-container>

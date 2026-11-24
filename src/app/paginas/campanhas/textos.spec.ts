@@ -1,12 +1,14 @@
 import type { FunilCampanha, ImpactoNaMeta, MotivoDaOrdem, StatusOrdem } from '../../api/tipos';
 import {
   STATUS_DA_OS,
+  agruparPorDia,
   alvoDaOrdem,
   comEquipe,
   etapasDoFunil,
   frasesDoImpacto,
   linkDoPonto,
   motivosPara,
+  partesDoAlvo,
   podeCancelar,
   podeEncerrar,
   podeProgramar,
@@ -85,6 +87,31 @@ describe('textos das campanhas', () => {
         logradouroNome: 'Rua das Flores',
       }),
     ).toBe('Trecho T-1 · Rua das Flores');
+  });
+
+  it('partes do alvo separam o código do endereço', () => {
+    expect(
+      partesDoAlvo({
+        alvo: 'IMOVEL',
+        matricula: '2001002',
+        trechoCodigo: null,
+        logradouroNome: 'Rua das Flores',
+        numeroImovel: '12A',
+        complemento: 'fundos',
+      }),
+    ).toEqual({ tipo: 'Matrícula', codigo: '2001002', endereco: 'Rua das Flores, 12A, fundos' });
+  });
+
+  it('agrupa por dia: hoje, ontem e a data', () => {
+    const agora = new Date(2026, 10, 24, 10, 0);
+    const em = (dia: number, hora: number) => new Date(2026, 10, dia, hora).toISOString();
+    const itens = [em(24, 9), em(24, 0), em(23, 23), em(20, 12)];
+    expect(agruparPorDia(itens, (i) => i, agora)).toEqual([
+      { dia: 'Hoje', itens: [itens[0], itens[1]] },
+      { dia: 'Ontem', itens: [itens[2]] },
+      { dia: '20/11/2026', itens: [itens[3]] },
+    ]);
+    expect(agruparPorDia([], String, agora)).toEqual([]);
   });
 
   it('quantidade com a unidade do serviço', () => {

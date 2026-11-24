@@ -35,15 +35,16 @@ import type {
   UnidadeMedida,
   VersaoServico,
 } from '../../api/tipos';
+import { confirmarDescarte, type ComAlteracoes } from '../../nucleo/alteracoes';
 import { mensagemDeErro } from '../../nucleo/erro-api';
 import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
-import { Selo } from '../../ui/selo';
 import {
   ROTULO_ALVO,
   ROTULO_TIPO_PARAMETRO,
   ROTULO_UNIDADE,
   chaveDoRotulo,
+  chaveLivre,
   faixaDoParametro,
   origensDeCondicao,
   parametrosVisiveis,
@@ -125,12 +126,12 @@ function parametroDoFormulario(v: FormParametro['value']): ParametroServico {
     MatProgressSpinnerModule,
     MatSelectModule,
     MatSlideToggleModule,
-    Selo,
   ],
   templateUrl: './servico.html',
   styleUrls: ['../campanhas/campanhas.scss', './servico.scss'],
+  host: { '(window:beforeunload)': 'aoFecharAba($event)' },
 })
-export class ServicoPagina {
+export class ServicoPagina implements ComAlteracoes {
   /** "novo" ou o id do serviço (rota). */
   readonly id = input.required<string>();
 
@@ -251,17 +252,10 @@ export class ServicoPagina {
   protected readonly unidadeCurta = computed(
     () => ROTULO_UNIDADE[this.valor().unidadeMedida].curto,
   );
+  protected readonly unidadeLonga = computed(() =>
+    ROTULO_UNIDADE[this.valor().unidadeMedida].longo.toLowerCase(),
+  );
   protected readonly emImovel = computed(() => this.valor().alvo === 'IMOVEL');
-  protected readonly resumoTempo = computed(() => {
-    const v = this.valor();
-    return v.tempoPadraoMin
-      ? tempoPadrao({
-          tempoPadraoMin: Number(v.tempoPadraoMin),
-          tempoPorUnidade: v.tempoPorUnidade,
-          unidadeMedida: v.unidadeMedida,
-        })
-      : '';
-  });
 
   // Pré-visualização: valores escolhidos pela pessoa para testar as condições.
   protected readonly valoresPreview = signal<Record<string, string | undefined>>({});
@@ -275,6 +269,35 @@ export class ServicoPagina {
   protected readonly salvando = signal(false);
   protected readonly erro = signal<string | null>(null);
   private carregado: string | null = null;
+
+  // ----- Alterações não salvas -----
+  /** Formulário como foi carregado ou salvo; desfazer tudo à mão volta a "nenhuma alteração". */
+  private readonly original = signal(JSON.stringify(this.form.getRawValue()));
+  protected readonly alterado = computed(() => JSON.stringify(this.valor()) !== this.original());
+
+  temAlteracoes(): boolean {
+    return this.alterado();
+  }
+
+  protected aoFecharAba(evento: BeforeUnloadEvent): void {
+    if (this.alterado()) {
+      evento.preventDefault();
+    }
+  }
+
+  protected async descartar(): Promise<void> {
+    const confirmou = await confirmarDescarte(this.dialogos, {
+      titulo: 'Descartar as alterações?',
+      texto: 'O formulário volta a como estava na última vez que foi salvo.',
+      confirmar: 'Descartar',
+      voltar: 'Continuar editando',
+    });
+    if (confirmou) {
+      this.erro.set(null);
+      this.aberto.set(null);
+      this.preencher(this.servico() ?? null);
+    }
+  }
 
   constructor() {
     // Preenche o formulário uma vez por serviço (não sobrescreve a edição em curso a cada recarga).
@@ -329,6 +352,9 @@ export class ServicoPagina {
       this.form.controls.codigo.disable();
     }
     this.valoresPreview.set({});
+    this.avancados.set(new Set());
+    this.chavesFixas = new WeakSet(this.parametros.controls);
+    this.original.set(JSON.stringify(this.form.getRawValue()));
   }
 
   // ----- Parâmetros -----
@@ -375,11 +401,46 @@ export class ServicoPagina {
     this.aberto.set(destino);
   }
 
+  /** Parâmetros com a chave já salva ou escolhida à mão: mudar o rótulo não muda a chave. */
+  private chavesFixas = new WeakSet<FormParametro>();
+  private readonly avancados = signal<ReadonlySet<FormParametro>>(new Set());
+
+  /** A chave acompanha o rótulo enquanto o parâmetro é novo. */
   protected sugerirChave(indice: number): void {
     const p = this.parametros.at(indice);
-    if (!p.controls.chave.value) {
-      p.controls.chave.setValue(chaveDoRotulo(p.controls.rotulo.value));
+    if (!this.chavesFixas.has(p)) {
+      const usadas = this.parametros.controls
+        .filter((outro) => outro !== p)
+        .map((outro) => outro.controls.chave.value);
+      const anterior = p.controls.chave.value;
+      const chave = chaveLivre(p.controls.rotulo.value, usadas);
+      p.controls.chave.setValue(chave);
+      // Condições que já apontavam para este parâmetro continuam apontando.
+      for (const outro of this.parametros.controls) {
+        if (anterior && outro.controls.condicaoChave.value === anterior) {
+          outro.controls.condicaoChave.setValue(chave);
+        }
+      }
     }
+  }
+
+  protected chaveManual(p: FormParametro): void {
+    this.chavesFixas.add(p);
+  }
+
+  /** Aberto a pedido, ou quando a chave está inválida (para o erro não ficar escondido). */
+  protected avancadoAberto(p: FormParametro): boolean {
+    return this.avancados().has(p) || (p.controls.chave.invalid && p.controls.chave.touched);
+  }
+
+  protected alternarAvancado(p: FormParametro): void {
+    this.avancados.update((atuais) => {
+      const novos = new Set(atuais);
+      if (!novos.delete(p)) {
+        novos.add(p);
+      }
+      return novos;
+    });
   }
 
   protected adicionarOpcao(indice: number, evento: MatChipInputEvent): void {
@@ -456,7 +517,20 @@ export class ServicoPagina {
   }
 
   // ----- Salvar -----
+  /** Marca as chaves repetidas (a segunda em diante) para o erro aparecer no campo. */
+  private conferirChaves(): void {
+    const vistas = new Set<string>();
+    for (const { controls } of this.parametros.controls) {
+      controls.chave.updateValueAndValidity({ emitEvent: false });
+      if (controls.chave.value && vistas.has(controls.chave.value)) {
+        controls.chave.setErrors({ ...controls.chave.errors, repetida: true });
+      }
+      vistas.add(controls.chave.value);
+    }
+  }
+
   protected async salvar(): Promise<void> {
+    this.conferirChaves();
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       const primeiroInvalido = this.parametros.controls.findIndex((p) => p.invalid);
@@ -509,6 +583,7 @@ export class ServicoPagina {
         { duration: 5000 },
       );
       this.carregado = null;
+      this.original.set(JSON.stringify(this.form.getRawValue()));
       this.catalogo.reload();
       this.versoes.reload();
       if (!atual) {

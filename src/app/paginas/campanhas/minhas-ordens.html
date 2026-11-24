@@ -37,7 +37,7 @@
               rotulos.prioridade[o.prioridade].texto
             }}</aurora-selo>
           </div>
-          <p class="matricula dado">{{ alvo(o) }}</p>
+          <p class="matricula"><aurora-alvo-da-ordem [ordem]="o" /></p>
           <p class="nota">
             {{ o.unidadeNome }} · OS {{ o.numero }}
             @if (o.campanhaNome) {
@@ -77,29 +77,36 @@
   }
   @if (concluidas().length) {
     <h2>Últimos 30 dias</h2>
-    <ul class="ordens">
-      @for (o of concluidas(); track o.id) {
-        <li class="cartao ordem concluida">
-          <div class="topo">
-            <span class="tipo"
-              >{{ o.servicoNome }} · <span class="dado">{{ alvo(o) }}</span></span
-            >
-            <aurora-selo [tom]="rotulos.status[o.status].tom">{{
-              rotulos.status[o.status].texto
-            }}</aurora-selo>
-          </div>
-          <p class="nota">
-            {{ fmt.dataEHora(o.movimentadaEm) }}
-            @if (o.motivoNome) {
-              · {{ o.motivoNome }}
-            }
-            @if (o.conferencia !== 'NAO_SE_APLICA') {
-              · {{ rotulos.conferencia[o.conferencia].texto }}
-            }
-          </p>
-        </li>
-      }
-    </ul>
+    @for (g of concluidasPorDia(); track g.dia) {
+      <h3>{{ g.dia }}</h3>
+      <ul class="ordens">
+        @for (o of g.itens; track o.id) {
+          <li class="cartao ordem concluida">
+            <div class="topo">
+              <span class="tipo">{{ o.servicoNome }}</span>
+              <aurora-selo [tom]="rotulos.status[o.status].tom">{{
+                rotulos.status[o.status].texto
+              }}</aurora-selo>
+            </div>
+            <p class="nota"><aurora-alvo-da-ordem [ordem]="o" /></p>
+            <p class="nota">
+              {{ fmt.dataEHora(o.movimentadaEm) }}
+              @if (o.motivoNome) {
+                · {{ o.motivoNome }}
+              }
+              @if (o.conferencia !== 'NAO_SE_APLICA') {
+                · {{ rotulos.conferencia[o.conferencia].texto }}
+              }
+            </p>
+          </li>
+        }
+      </ul>
+    }
+    @if (concluidas().length > mostradas()) {
+      <button matButton="outlined" type="button" class="ver-mais" (click)="verMais()">
+        Ver mais ({{ concluidas().length - mostradas() }})
+      </button>
+    }
   }
 } @else if (dados.error()) {
   <section class="cartao aviso" role="alert"><p>Não foi possível carregar as OS.</p></section>

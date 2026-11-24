@@ -109,7 +109,7 @@ h3 {
   gap: var(--space-4);
   align-items: start;
   @media (max-width: 1000px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -241,10 +241,6 @@ h3 {
     gap: 4px;
     align-content: start;
   }
-  .rotulo {
-    color: var(--text-3);
-    font-size: var(--fs-label);
-  }
   .valor {
     font: 600 28px/1.1 var(--font-display);
     font-variant-numeric: tabular-nums;
@@ -261,7 +257,7 @@ h3 {
   margin: var(--space-4) 0;
   align-items: start;
   @media (max-width: 1000px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -292,6 +288,7 @@ table {
 }
 
 .tabela-dados {
+  overflow-x: auto;
   margin-top: var(--space-2);
   summary {
     cursor: pointer;
@@ -356,4 +353,8 @@ table {
 .lista-equipes .confirmacao {
   display: block;
   margin-top: 2px;
+}
+
+.bloco {
+  display: block;
 }

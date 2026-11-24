@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Shell } from './layout/shell';
+import { avisarAlteracoes } from './nucleo/alteracoes';
 import { ROTA_RETORNO, RetornoDoLogin, exigirLogin } from './nucleo/autenticacao';
 import { ROTA_ACESSO, ROTA_PLATAFORMA } from './nucleo/cliente';
 import { irParaTelaInicial } from './nucleo/telas';
@@ -19,7 +20,7 @@ const telas: Routes = [
   { path: 'campanhas/:id', title: 'Campanha · Aurora', loadComponent: () => import('./paginas/campanhas/campanha').then((m) => m.CampanhaPagina) },
   { path: 'equipes', title: 'Equipes · Aurora', loadComponent: () => import('./paginas/campanhas/equipes').then((m) => m.Equipes) },
   { path: 'servicos', title: 'Catálogo de serviços · Aurora', loadComponent: () => import('./paginas/servicos/catalogo').then((m) => m.Catalogo) },
-  { path: 'servicos/:id', title: 'Serviço · Aurora', loadComponent: () => import('./paginas/servicos/servico').then((m) => m.ServicoPagina) },
+  { path: 'servicos/:id', title: 'Serviço · Aurora', canDeactivate: [avisarAlteracoes], loadComponent: () => import('./paginas/servicos/servico').then((m) => m.ServicoPagina) },
   { path: 'logradouros', title: 'Logradouros · Aurora', loadComponent: () => import('./paginas/logradouros/logradouros').then((m) => m.Logradouros) },
   { path: 'logradouros/:id', title: 'Logradouro · Aurora', loadComponent: () => import('./paginas/logradouros/logradouro').then((m) => m.LogradouroPagina) },
   { path: 'ordens', title: 'Programação de OS · Aurora', loadComponent: () => import('./paginas/ordens/ordens').then((m) => m.Ordens) },

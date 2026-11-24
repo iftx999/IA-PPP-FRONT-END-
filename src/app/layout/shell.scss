@@ -1,6 +1,6 @@
 :host {
   display: grid;
-  grid-template-columns: var(--sidebar-largura) 1fr;
+  grid-template-columns: var(--sidebar-largura) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   grid-template-areas: 'lateral topo' 'lateral conteudo';
   min-height: 100vh;
@@ -96,29 +96,6 @@ a.atrasadas { text-decoration: underline; text-underline-offset: 2px; }
 
 .abrir-menu, .fundo-menu { display: none; }
 
-// Telas estreitas: a lateral sai do grid e vira gaveta sobre o conteúdo, aberta pelo botão de menu do topo.
-@media (max-width: 860px) {
-  :host { grid-template-columns: 1fr; grid-template-areas: 'topo' 'conteudo'; }
-  .lateral {
-    position: fixed; inset: 0 auto 0 0; z-index: 1001;
-    width: min(var(--sidebar-largura), 85vw);
-    transform: translateX(-100%); visibility: hidden;
-    transition: transform .2s ease, visibility 0s linear .2s;
-    box-shadow: var(--shadow-2, 0 8px 32px rgb(0 0 0 / .4));
-  }
-  .lateral.aberta { transform: none; visibility: visible; transition: transform .2s ease; }
-  .fundo-menu { display: block; position: fixed; inset: 0; z-index: 1000; background: rgb(0 0 0 / .5); }
-  .abrir-menu { display: inline-flex; flex: none; }
-  .topo { gap: var(--space-2); }
-  .topo, .conteudo { padding-inline: var(--space-4); }
-  .busca { flex: 1; min-width: 0; .texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } kbd { display: none; } }
-  .acoes kbd, .usuario-texto, .seta { display: none; }
-}
-@media (max-width: 560px) {
-  .acoes .assistente-texto { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .lateral { transition: none !important; } }
-
 .usuario {
   display: flex; align-items: center; gap: var(--space-2); margin-left: var(--space-2);
   padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-m);
@@ -141,3 +118,31 @@ a.atrasadas { text-decoration: underline; text-underline-offset: 2px; }
   > div { display: grid; gap: var(--space-3); justify-items: start; }
   .icone { font-size: 28px; color: var(--accent); }
 }
+
+// Por último no arquivo, para valer sobre as regras acima.
+// Telas estreitas: a lateral sai do grid e vira gaveta sobre o conteúdo, aberta pelo botão de menu do topo.
+@media (max-width: 860px) {
+  :host { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topo' 'conteudo'; }
+  .lateral {
+    position: fixed; inset: 0 auto 0 0; z-index: 1001;
+    width: min(var(--sidebar-largura), 85vw);
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .2s ease, visibility 0s linear .2s;
+    box-shadow: var(--shadow-2, 0 8px 32px rgb(0 0 0 / .4));
+  }
+  .lateral.aberta { transform: none; visibility: visible; transition: transform .2s ease; }
+  .fundo-menu { display: block; position: fixed; inset: 0; z-index: 1000; background: rgb(0 0 0 / .5); }
+  .abrir-menu { display: inline-flex; flex: none; }
+  .topo { gap: var(--space-2); }
+  .topo, .conteudo { padding-inline: var(--space-4); }
+  .busca { flex: 1; min-width: 0; .texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } kbd { display: none; } }
+  .acoes kbd, .usuario-texto, .seta { display: none; }
+}
+@media (max-width: 560px) {
+  .acoes .assistente-texto { display: none; }
+  // Tema e sair passam para o menu da conta (shell.html).
+  .acoes .so-largo { display: none; }
+  .acoes { gap: 0; }
+  .usuario { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .lateral { transition: none !important; } }

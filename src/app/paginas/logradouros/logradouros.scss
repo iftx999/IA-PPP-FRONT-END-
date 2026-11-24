@@ -34,6 +34,10 @@
     width: 100%;
     border-collapse: collapse;
     font-size: var(--fs-small);
+    // Em tela estreita a tabela rola na horizontal em vez de espremer as colunas.
+    @media (max-width: 860px) {
+      min-width: 760px;
+    }
   }
   th {
     text-align: left;
@@ -144,13 +148,6 @@
   }
 }
 
-.nota.contatos {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin: var(--space-3) 0;
-  .material-symbols-rounded {
-    font-size: 18px;
-    color: var(--accent);
-  }
+.rodape-tabela {
+  padding: var(--space-2) var(--space-3);
 }

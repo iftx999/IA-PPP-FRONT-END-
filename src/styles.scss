@@ -145,6 +145,14 @@ a { color: var(--accent); }
   color: var(--text-3);
 }
 
+// Rótulo de indicador: lido junto do número, em caixa normal (caixa-alta espaçada quebrava em duas linhas).
+:is(.cartao.numero, .cartao.indicador, .comparacao) .rotulo {
+  font: 500 var(--fs-small)/1.3 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+
 .cartao {
   background: var(--bg-2);
   border: var(--border);
@@ -160,6 +168,20 @@ a { color: var(--accent); }
   .filtro { width: 200px; }
   .prefixo { margin: 0 4px 0 10px; color: var(--text-3); }
   .contagem-filtro { color: var(--text-2); font-size: var(--fs-small); margin-left: auto; }
+}
+
+// Celular: filtros em duas colunas alinhadas (a busca e o resto na linha inteira), cartões com menos margem e abas que
+// rolam em vez de cortar. O !important vence as larguras fixas de cada tela, que só valem em tela larga.
+@media (max-width: 640px) {
+  .barra-filtros {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr));
+    > * { grid-column: 1 / -1; width: 100% !important; max-width: none !important; }
+    > .filtro:not(.periodo) { grid-column: span 1; }
+    > .mat-mdc-button-base, > mat-slide-toggle { width: auto !important; justify-self: start; }
+    .contagem-filtro { margin-left: 0; }
+  }
+  .cartao { padding: var(--space-4); }
+  .mat-button-toggle-group { max-width: 100%; overflow-x: auto !important; }
 }
 
 .botao {
@@ -187,9 +209,12 @@ kbd {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+// Com a barra de salvar no rodapé, o aviso sobe para não cobrir os botões dela.
+body:has(.barra-salvar) .mat-mdc-snack-bar-container { margin-bottom: 88px; }
+
 // ---------- Diálogos e formulários (conteúdo é renderizado fora dos componentes) ----------
 .formulario { display: grid; gap: var(--space-4); padding-top: var(--space-1); }
-.formulario .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.formulario .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); align-items: start; }
 .formulario mat-form-field { width: 100%; }
 .formulario .ajuda, .vencimentos .ajuda {
   display: flex; align-items: center; gap: 6px; margin: 0;
@@ -215,6 +240,12 @@ button.perigo { --mat-button-filled-container-color: var(--danger); --mat-button
 .dialogo-revisao .mat-mdc-dialog-surface { padding: 0; overflow: hidden; }
 .dialogo-revisao .mat-mdc-dialog-container .mat-mdc-dialog-surface > * { height: 100%; }
 
+/* Itens do menu da conta que, em tela larga, já estão no topo. */
+@media (min-width: 561px) { .mat-mdc-menu-item.so-estreito { display: none; } }
+/* Menu com uma linha de explicação em cada opção. */
+.menu-importar .mat-mdc-menu-item { min-height: 56px; }
+.menu-importar .opcao { display: grid; line-height: 1.3; small { color: var(--text-3); font-size: var(--fs-label); } }
+.item-perigo.mat-mdc-menu-item { --mat-menu-item-label-text-color: var(--danger); }
 /* Menu "Exportar área" do mapa (abre no overlay, fora do componente). */
 .menu-exportar .mat-mdc-menu-item { min-height: 56px; }
 .menu-exportar .opcao { display: grid; line-height: 1.3; small { color: var(--text-3); font-size: var(--fs-label); } }

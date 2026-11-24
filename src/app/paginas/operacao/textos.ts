@@ -68,6 +68,11 @@ export function minutos(valor: number | null | undefined): string {
   return valor == null ? '—' : `${valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} min`;
 }
 
+/** Até uma casa decimal; as demais só dariam falsa precisão a uma média. */
+export function umaCasa(valor: number | null | undefined): string {
+  return valor == null ? '—' : valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+}
+
 export function porcentagem(parte: number, total: number): string {
   return total > 0
     ? `${((parte / total) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}%`

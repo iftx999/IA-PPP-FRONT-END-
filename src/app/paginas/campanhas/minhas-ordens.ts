@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, type MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -8,18 +8,21 @@ import type { MotivoDaOrdem, OrdemServico } from '../../api/tipos';
 import { data, dataEHora } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
+import { AlvoDaOrdem } from './alvo-da-ordem';
 import { JustificativaOrdemDialogo, type DadosJustificativa } from './justificativa-ordem';
 import { ResultadoOrdemDialogo, type DadosResultado } from './resultado-ordem';
 import {
   ROTULO_CONFERENCIA,
   ROTULO_PRIORIDADE,
   ROTULO_STATUS,
-  alvoDaOrdem,
+  agruparPorDia,
   comEquipe,
   linkDoPonto,
   podeEncerrar,
   quantidadeComUnidade,
 } from './textos';
+
+const PRIMEIRAS = 10;
 
 /**
  * OS das equipes de que a pessoa faz parte (ADR 0036, 0044): as com a equipe primeiro (data, prioridade e prazo),
@@ -28,7 +31,7 @@ import {
  */
 @Component({
   selector: 'aurora-minhas-ordens',
-  imports: [MatButtonModule, Selo],
+  imports: [AlvoDaOrdem, MatButtonModule, Selo],
   templateUrl: './minhas-ordens.html',
   styleUrl: './minhas-ordens.scss',
 })
@@ -51,6 +54,11 @@ export class MinhasOrdens {
   protected readonly concluidas = computed(() =>
     this.dados.hasValue() ? this.dados.value().filter((o) => !comEquipe(o.status)) : [],
   );
+  /** Encerradas e devolvidas aparecem aos poucos: a lista de 30 dias chega a centenas. */
+  protected readonly mostradas = signal(PRIMEIRAS);
+  protected readonly concluidasPorDia = computed(() =>
+    agruparPorDia(this.concluidas().slice(0, this.mostradas()), (o) => o.movimentadaEm),
+  );
   protected readonly atrasadas = computed(() => this.emCampo().filter((o) => o.atrasada).length);
 
   protected readonly fmt = { data, dataEHora, quantidade: quantidadeComUnidade };
@@ -59,13 +67,16 @@ export class MinhasOrdens {
     prioridade: ROTULO_PRIORIDADE,
     conferencia: ROTULO_CONFERENCIA,
   };
-  protected readonly alvo = alvoDaOrdem;
   protected readonly podeEncerrar = podeEncerrar;
 
   /** URI geo: (o Angular bloqueia esquemas desconhecidos; o texto vem só de dois números). */
   protected ponto(o: OrdemServico): SafeUrl | null {
     const link = linkDoPonto(o);
     return link ? this.sanitizador.bypassSecurityTrustUrl(link) : null;
+  }
+
+  protected verMais(): void {
+    this.mostradas.update((n) => n + PRIMEIRAS * 2);
   }
 
   protected encerrar(ordem: OrdemServico): void {

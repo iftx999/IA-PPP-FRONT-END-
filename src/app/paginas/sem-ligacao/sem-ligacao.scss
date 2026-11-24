@@ -6,6 +6,7 @@
 h1 { font: 700 var(--fs-h1) var(--font-display); }
 .orientacao { margin: 0; color: var(--text-2); font-size: var(--fs-small); }
 .exportar { display: grid; justify-items: end; gap: var(--space-1); }
+@media (max-width: 640px) { .exportar { justify-items: start; } }
 .aviso-auditoria {
   display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-label); color: var(--text-3);
   .material-symbols-rounded { font-size: 14px; }
@@ -52,3 +53,5 @@ table { width: 100%; }
 }
 @keyframes brilho { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 .motivo { display: block; margin-top: 2px; color: var(--text-3); font-size: var(--fs-small); }
+
+@media (max-width: 640px) { .rolagem table { min-width: 620px; } .busca { width: 100%; } }
