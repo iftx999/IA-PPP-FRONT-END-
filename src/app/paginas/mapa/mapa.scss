@@ -71,3 +71,5 @@ h1 { font: 700 var(--fs-h1) var(--font-display); margin: 0; }
   .painel { width: auto; max-width: 60%; }
   .detalhe { bottom: 56px; }
 }
+
+.falha-dados { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(520px, calc(100% - 32px)); transform: translate(-50%, -50%); }

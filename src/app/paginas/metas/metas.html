@@ -106,7 +106,7 @@
             @if (p.origem || p.doContrato) {
               <span class="origem contrato" [matTooltip]="p.origem ?? 'Contrato'">
                 <span class="material-symbols-rounded" aria-hidden="true">description</span>
-                <span class="texto">{{ p.origem ?? 'Contrato' }}</span>
+                <span class="texto">{{ (p.origem ?? 'Contrato').split(',')[0] }}</span>
               </span>
             } @else {
               <span class="origem"><span class="material-symbols-rounded" aria-hidden="true">edit</span>Manual</span>

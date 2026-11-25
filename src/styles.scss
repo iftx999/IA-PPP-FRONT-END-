@@ -160,7 +160,7 @@ a { color: var(--accent); }
 .mat-mdc-slide-toggle .mdc-label { padding-left: 10px; }
 
 // Cabeçalho das telas: o texto encolhe antes de as ações caírem para outra linha, para os dados começarem mais acima.
-.cabecalho > .titulo { flex: 1 1 360px; min-width: 0; }
+.cabecalho > .titulo { flex: 1 1 300px; min-width: 0; }
 .cabecalho .acoes-topo { flex: none; max-width: 100%; }
 
 // Primeiro item focável da página (teclado): vai direto ao conteúdo, sem percorrer o menu.
@@ -211,7 +211,7 @@ a { color: var(--accent); }
 // Celular: filtros em duas colunas alinhadas (a busca e o resto na linha inteira), cartões com menos margem e abas que
 // rolam em vez de cortar. O !important vence as larguras fixas de cada tela, que só valem em tela larga.
 @media (max-width: 640px) {
-  .barra-filtros {
+  .barra-filtros:not([hidden]) {
     display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr));
     > * { grid-column: 1 / -1; width: 100% !important; max-width: none !important; }
     > .filtro:not(.periodo) { grid-column: span 1; }
@@ -297,6 +297,9 @@ button.perigo { --mat-button-filled-container-color: var(--danger); --mat-button
 :root:not([data-theme='light']) .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg); }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-scale { background: color-mix(in srgb, var(--bg-2) 85%, transparent); color: var(--text-2); }
 .maplibregl-ctrl-attrib a { color: var(--text-2); }
+
+// Áreas que rolam: seguram também os textos só para leitor de tela (posicionados), que senão alargariam a página.
+.rolagem, .rolagem-x, .tabela, .tabela-dados { position: relative; }
 
 // Texto só para leitor de tela (ex.: completar o nome acessível de um botão).
 .visualmente-oculto {

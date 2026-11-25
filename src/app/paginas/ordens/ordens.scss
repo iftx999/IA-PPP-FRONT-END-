@@ -5,10 +5,10 @@
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-4);
   .busca {
-    flex: 1 1 240px;
+    flex: 1 1 200px;
   }
   .filtro {
-    width: 200px;
+    width: 156px;
   }
   .filtro.curto {
     width: 190px;
@@ -103,4 +103,51 @@
 .quantas {
   flex: 1;
   font-weight: 600;
+}
+
+// Celular: cada OS vira um cartão (a tabela rolando para o lado escondia prazo e situação). Fica no fim para valer sobre
+// as larguras acima.
+@media (max-width: 640px) {
+  .tabela table {
+    min-width: 0;
+  }
+  .tabela {
+    overflow: visible;
+    table,
+    tbody {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-2) var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: var(--border);
+    }
+    td {
+      padding: 0;
+      border: 0;
+      grid-column: 2 / -1;
+    }
+    td.selecao {
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
+    }
+    td.dado {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    td.acoes-linha {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
 }

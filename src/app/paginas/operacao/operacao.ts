@@ -49,6 +49,7 @@ import { SessaoService } from '../../nucleo/sessao';
 import { TemaService } from '../../nucleo/tema';
 import { FiltroUnidade } from '../../ui/filtro-unidade';
 import { Selo, type Tom } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 import { estiloBase } from '../mapa/estilo-mapa';
 import { hora } from '../roteirizacao/textos';
 import { GraficoPrazos } from './grafico-prazos';
@@ -82,6 +83,7 @@ type Aba = 'mapa' | 'indicadores';
 @Component({
   selector: 'aurora-operacao',
   imports: [
+    Falha,
     ReactiveFormsModule,
     MatButtonModule,
     MatButtonToggleModule,

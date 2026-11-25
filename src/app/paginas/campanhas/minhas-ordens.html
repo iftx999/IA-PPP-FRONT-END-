@@ -1,14 +1,8 @@
 <header class="cabecalho">
-  <span class="rotulo">Equipe de campo</span>
-  <h1>Minhas OS</h1>
-  @if (dados.hasValue()) {
-    <p class="resumo">
-      <b>{{ emCampo().length }}</b> com a equipe
-      @if (atrasadas()) {
-        · <b class="alerta">{{ atrasadas() }}</b> atrasadas
-      }
-    </p>
-  }
+  <div class="titulo">
+    <h1>Minhas OS</h1>
+    <p class="orientacao">O que a sua equipe tem para fazer, na ordem de atendimento.</p>
+  </div>
 </header>
 
 @if (!sessao.usuario()) {
@@ -19,92 +13,208 @@
     <p>Seu perfil não inclui ordens de serviço de campo.</p>
   </section>
 } @else if (dados.hasValue()) {
-  @if (!dados.value().length) {
-    <section class="cartao vazio">
-      <span class="material-symbols-rounded" aria-hidden="true">assignment_turned_in</span>
-      <p>Nenhuma OS para a sua equipe agora.</p>
-      <p class="nota">Quando o programador enviar OS à sua equipe, elas aparecem aqui.</p>
-    </section>
-  }
-  @if (emCampo().length) {
-    <h2>Com a equipe</h2>
-    <ul class="ordens">
-      @for (o of emCampo(); track o.id) {
-        <li class="cartao ordem" [class.atrasada]="o.atrasada">
-          <div class="topo">
-            <span class="tipo">{{ o.servicoNome }}</span>
-            <aurora-selo [tom]="rotulos.prioridade[o.prioridade].tom">{{
-              rotulos.prioridade[o.prioridade].texto
-            }}</aurora-selo>
-          </div>
-          <p class="matricula"><aurora-alvo-da-ordem [ordem]="o" /></p>
-          <p class="nota">
-            {{ o.unidadeNome }} · OS {{ o.numero }}
-            @if (o.campanhaNome) {
-              · {{ o.campanhaNome }}
-            }
-            @if (o.alvo === 'TRECHO') {
-              · {{ fmt.quantidade(o.quantidadePrevista, o.unidadeMedida) }}
-            }
-          </p>
-          @if (o.instrucoes) {
-            <p class="nota">{{ o.instrucoes }}</p>
-          }
-          <p class="prazo" [class.alerta]="o.atrasada">
-            <span class="material-symbols-rounded" aria-hidden="true">event</span>
-            Programada para {{ fmt.data(o.dataProgramada) }} · prazo {{ fmt.dataEHora(o.prazoEm) }}
-            @if (o.atrasada) {
-              · atrasada
-            }
-          </p>
-          <div class="acoes">
-            @if (podeEncerrar(o.status)) {
-              <button matButton="filled" type="button" (click)="encerrar(o)">Encerrar</button>
-            }
-            <button matButton="outlined" type="button" (click)="devolver(o)">
-              <span class="material-symbols-rounded" aria-hidden="true">undo</span> Devolver
-            </button>
-            @if (ponto(o); as link) {
-              <a matButton="outlined" [href]="link">
-                <span class="material-symbols-rounded" aria-hidden="true">near_me</span> Abrir no
-                mapa
-              </a>
-            }
-          </div>
-        </li>
-      }
-    </ul>
-  }
-  @if (concluidas().length) {
-    <h2>Últimos 30 dias</h2>
-    @for (g of concluidasPorDia(); track g.dia) {
-      <h3>{{ g.dia }}</h3>
-      <ul class="ordens">
-        @for (o of g.itens; track o.id) {
-          <li class="cartao ordem concluida">
-            <div class="topo">
-              <span class="tipo">{{ o.servicoNome }}</span>
-              <aurora-selo [tom]="rotulos.status[o.status].tom">{{
-                rotulos.status[o.status].texto
-              }}</aurora-selo>
-            </div>
-            <p class="nota"><aurora-alvo-da-ordem [ordem]="o" /></p>
-            <p class="nota">
-              {{ fmt.dataEHora(o.movimentadaEm) }}
-              @if (o.motivoNome) {
-                · {{ o.motivoNome }}
-              }
-              @if (o.conferencia !== 'NAO_SE_APLICA') {
-                · {{ rotulos.conferencia[o.conferencia].texto }}
-              }
-            </p>
-          </li>
+  <mat-button-toggle-group
+    class="abas"
+    [value]="aba()"
+    (change)="escolherAba($event.value)"
+    aria-label="Quais OS mostrar"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="fazer"
+      >Para fazer <span class="contagem">{{ emCampo().length }}</span></mat-button-toggle
+    >
+    <mat-button-toggle value="concluidas"
+      >Concluídas <span class="contagem">{{ concluidas().length }}</span></mat-button-toggle
+    >
+  </mat-button-toggle-group>
+
+  @if (aba() === 'fazer') {
+    @if (!emCampo().length) {
+      <section class="cartao vazio">
+        <span class="material-symbols-rounded" aria-hidden="true">task_alt</span>
+        <p class="forte">Nada pendente</p>
+        <p>Quando o programador enviar OS à sua equipe, elas aparecem aqui.</p>
+        @if (concluidas().length) {
+          <button matButton="outlined" type="button" (click)="escolherAba('concluidas')">
+            Ver as concluídas
+          </button>
         }
-      </ul>
+      </section>
+    } @else {
+      <div class="colunas" [class.com-mapa]="comMapa()">
+        <div class="lista">
+          @for (g of grupos(); track g.titulo) {
+            <section [attr.aria-label]="g.titulo">
+              <h2 [class]="g.tom">
+                {{ g.titulo }} <span class="contagem">{{ g.ordens.length }}</span>
+              </h2>
+              <ul class="ordens">
+                @for (o of g.ordens; track o.id) {
+                  <li
+                    class="cartao ordem"
+                    [id]="'os-' + o.id"
+                    [class.escolhida]="escolhida() === o.id"
+                    [style.--cor]="'var(' + cor[o.prioridade] + ')'"
+                  >
+                    <div class="topo">
+                      <span class="posicao" aria-hidden="true">{{ posicoes().get(o.id) }}</span>
+                      <div class="o-que">
+                        <span class="servico">{{ o.servicoNome }}</span>
+                        <span class="onde">{{ onde(o) }}</span>
+                      </div>
+                      <div class="selos">
+                        @if (o.status !== 'PROGRAMADA') {
+                          <aurora-selo [tom]="rotulos.status[o.status].tom">{{
+                            rotulos.status[o.status].texto
+                          }}</aurora-selo>
+                        }
+                        <aurora-selo [tom]="rotulos.prioridade[o.prioridade].tom">{{
+                          rotulos.prioridade[o.prioridade].texto
+                        }}</aurora-selo>
+                      </div>
+                    </div>
+                    @if (o.instrucoes) {
+                      <p class="instrucoes">
+                        <span class="material-symbols-rounded" aria-hidden="true">info</span>
+                        {{ o.instrucoes }}
+                      </p>
+                    }
+                    @let p = prazo(o);
+                    <p class="detalhes">
+                      <span class="prazo" [class.vencido]="p.vencido">
+                        <span class="material-symbols-rounded" aria-hidden="true">schedule</span
+                        >{{ p.texto }}
+                      </span>
+                      @if (g.titulo !== 'Hoje' && o.dataProgramada) {
+                        <span>Programada para {{ fmt.data(o.dataProgramada) }}</span>
+                      }
+                      <span
+                        >OS <span class="dado">{{ o.numero }}</span></span
+                      >
+                      @if (o.alvo === 'IMOVEL' && o.logradouroNome) {
+                        <span
+                          >Matrícula <span class="dado">{{ o.matricula }}</span></span
+                        >
+                      }
+                      <span>{{ o.unidadeNome }}</span>
+                      @if (o.alvo === 'TRECHO') {
+                        <span>{{ fmt.quantidade(o.quantidadePrevista, o.unidadeMedida) }}</span>
+                      }
+                      @if (o.campanhaNome) {
+                        <span>{{ o.campanhaNome }}</span>
+                      }
+                    </p>
+                    <div class="acoes">
+                      @if (podeEncerrar(o.status)) {
+                        <button matButton="filled" type="button" (click)="encerrar(o)">
+                          <span class="material-symbols-rounded" aria-hidden="true">check</span>
+                          Encerrar
+                        </button>
+                      }
+                      <button matButton="outlined" type="button" (click)="devolver(o)">
+                        <span class="material-symbols-rounded" aria-hidden="true">undo</span>
+                        Devolver
+                      </button>
+                      @if (ponto(o); as link) {
+                        @if (noCelular) {
+                          <a matButton="outlined" [href]="link">
+                            <span class="material-symbols-rounded" aria-hidden="true">near_me</span>
+                            Como chegar
+                          </a>
+                        } @else if (comMapa()) {
+                          <button matButton type="button" (click)="escolhida.set(o.id)">
+                            <span class="material-symbols-rounded" aria-hidden="true">place</span>
+                            Ver no mapa
+                          </button>
+                        }
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+        @if (comMapa()) {
+          <aside class="lado-mapa">
+            @defer {
+              <aurora-mapa-das-ordens
+                [pontos]="pontos()"
+                [escolhida]="escolhida()"
+                (escolher)="mostrarNaLista($event)"
+              />
+            } @placeholder {
+              <div class="esqueleto"></div>
+            }
+          </aside>
+        }
+      </div>
     }
-    @if (concluidas().length > mostradas()) {
+  } @else {
+    <div class="barra-filtros" role="search" aria-label="Buscar nas concluídas">
+      <mat-form-field class="busca" subscriptSizing="dynamic">
+        <span matPrefix class="material-symbols-rounded prefixo" aria-hidden="true">search</span>
+        <input
+          matInput
+          type="search"
+          [formControl]="busca"
+          placeholder="OS, serviço, endereço ou matrícula"
+          aria-label="Buscar nas concluídas"
+        />
+      </mat-form-field>
+      <span class="contagem-filtro">Últimos 30 dias</span>
+    </div>
+    @for (g of concluidasPorDia(); track g.dia) {
+      <section [attr.aria-label]="g.dia">
+        <h2>
+          {{ g.dia }} <span class="contagem">{{ g.itens.length }}</span>
+        </h2>
+        <ul class="cartao historico">
+          @for (o of g.itens; track o.id) {
+            <li>
+              <span class="hora dado">{{ hora(o.movimentadaEm) }}</span>
+              <span class="o-que">
+                <span class="servico">{{ o.servicoNome }}</span>
+                <span class="onde">{{ onde(o) }}</span>
+              </span>
+              <span class="numero"
+                >OS <span class="dado">{{ o.numero }}</span></span
+              >
+              <span class="selos">
+                <aurora-selo
+                  [tom]="o.resultado === 'NAO_EXECUTADA' ? 'atencao' : rotulos.status[o.status].tom"
+                  >{{
+                    o.resultado === 'NAO_EXECUTADA'
+                      ? 'Não executada'
+                      : rotulos.status[o.status].texto
+                  }}</aurora-selo
+                >
+                @if (o.motivoNome) {
+                  <span class="motivo">{{ o.motivoNome }}</span>
+                }
+                @if (o.conferencia !== 'NAO_SE_APLICA') {
+                  <span class="motivo">{{ rotulos.conferencia[o.conferencia].texto }}</span>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    } @empty {
+      <section class="cartao vazio">
+        <span class="material-symbols-rounded" aria-hidden="true">search_off</span>
+        <p>
+          {{
+            textoBuscado()
+              ? 'Nada encontrado com essa busca.'
+              : 'Nenhuma OS concluída nos últimos 30 dias.'
+          }}
+        </p>
+      </section>
+    }
+    @if (encontradas().length > mostradas()) {
       <button matButton="outlined" type="button" class="ver-mais" (click)="verMais()">
-        Ver mais ({{ concluidas().length - mostradas() }})
+        Ver mais ({{ encontradas().length - mostradas() }})
       </button>
     }
   }

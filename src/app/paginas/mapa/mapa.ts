@@ -32,6 +32,7 @@ import { SessaoService } from '../../nucleo/sessao';
 import { prepararMaplibre } from '../../nucleo/maplibre';
 import { TemaService } from '../../nucleo/tema';
 import { SeloSituacao } from '../../ui/selo-situacao';
+import { Falha } from '../../ui/falha';
 import {
   CAMADAS_DO_GRUPO, CAMADAS_PADRAO, type Camadas, PREFIXO_AGRUPAMENTO, SITUACOES, SITUACOES_MUNICIPIO, areaVisivel,
   camadasDaAurora, colecoes, estiloBase, iconeAgrupamento, iconeCasa, iconeCasaAproximada, iconeEstacao, iconePino,
@@ -60,6 +61,7 @@ const LARGURA_IMAGEM = 2000;
 @Component({
   selector: 'aurora-mapa',
   imports: [
+    Falha,
     ReactiveFormsModule, RouterLink, MatButtonModule, MatCheckboxModule, MatDialogModule, MatFormFieldModule,
     MatInputModule, MatMenuModule, MatProgressSpinnerModule, MatSelectModule, MatTooltipModule, SeloSituacao,
   ],

@@ -396,6 +396,11 @@
         </button>
       </div>
     }
+  } @else if (unidades.error() || candidatas.error()) {
+    <aurora-falha
+      texto="Não foi possível carregar as equipes e as OS do dia."
+      (tentar)="unidades.error() ? unidades.reload() : candidatas.reload()"
+    />
   } @else {
     <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
   }

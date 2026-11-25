@@ -38,7 +38,14 @@
             <span class="quando">{{ fmt.haQuantoTempo(c.atualizadaEm) }}</span>
           </button>
         } @empty {
+          @if (conversas.error()) {
+            <p class="vazio" role="alert">
+              Não foi possível carregar as conversas.
+              <button matButton type="button" (click)="conversas.reload()">Tentar de novo</button>
+            </p>
+          } @else {
           <p class="vazio">{{ busca.value ? 'Nada encontrado.' : 'Suas conversas aparecem aqui.' }}</p>
+          }
         }
       </nav>
     </aside>

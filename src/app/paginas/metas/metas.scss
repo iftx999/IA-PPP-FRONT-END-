@@ -29,7 +29,7 @@ h1 { font: 700 var(--fs-h1) var(--font-display); }
 .mat-column-acoes { width: 56px; }
 .mat-mdc-cell { overflow: hidden; }
 .unidade { display: flex; align-items: center; gap: 2px; min-width: 0; }
-.nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nome { line-height: 1.25; }
 .texto-curto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .alternar { --mat-icon-button-state-layer-size: 32px; width: 32px; height: 32px; padding: 4px; color: var(--text-2); }
 .sem-alternar { width: 32px; flex: none; }
@@ -44,7 +44,7 @@ h1 { font: 700 var(--fs-h1) var(--font-display); }
 }
 .origem {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-  .texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .texto { line-height: 1.25; }
   font-size: var(--fs-small); color: var(--text-2);
   .material-symbols-rounded { font-size: 16px; }
 }

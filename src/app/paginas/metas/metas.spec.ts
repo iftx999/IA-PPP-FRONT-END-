@@ -1,6 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { MatTooltip } from '@angular/material/tooltip';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { of } from 'rxjs';
@@ -53,7 +55,10 @@ describe('Metas', () => {
     const texto = elemento.textContent ?? '';
     expect(texto).toContain('3 metas cadastradas');
     expect(texto).toContain('1 do contrato');
-    expect(texto).toContain('Contrato 001/2025, cláusula 7.2, p. 2');
+    // A célula mostra só o contrato; a cláusula e a página ficam na dica.
+    expect(texto).toContain('Contrato 001/2025');
+    const origem = fixture.debugElement.query(By.css('.origem.contrato'));
+    expect(origem.injector.get(MatTooltip).message).toBe('Contrato 001/2025, cláusula 7.2, p. 2');
     expect(texto).toContain('segue Cidade A');
     expect(texto).toContain('alerta 75,0%');
     expect(texto).toContain('desde jan/2025');

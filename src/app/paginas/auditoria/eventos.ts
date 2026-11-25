@@ -236,3 +236,49 @@ export function paresDeDetalhes(detalhes: unknown): { chave: string; valor: stri
     valor: valor == null ? '—' : typeof valor === 'object' ? JSON.stringify(valor) : String(valor),
   }));
 }
+
+const RECURSOS: Record<string, string> = {
+  alerta: 'Alerta',
+  campanha: 'Campanha',
+  carga: 'Carga de dados',
+  'contatos-dos-imoveis': 'Celulares dos imóveis',
+  contrato: 'Contrato',
+  dispositivo: 'Celular do app',
+  documento: 'Documento do contrato',
+  'documento-contrato': 'Documento do contrato',
+  equipe: 'Equipe',
+  feriado: 'Feriado',
+  fonte: 'Fonte de dados',
+  fontes: 'Fonte de dados',
+  grupo: 'Grupo de serviços',
+  habilidade: 'Habilidade',
+  'imoveis/sem-ligacao': 'Imóveis sem ligação',
+  'importacao-logradouro': 'Importação de logradouros',
+  'item-contratual': 'Item do contrato',
+  logradouro: 'Logradouro',
+  'lote-os': 'Lote de OS',
+  mapa: 'Mapa',
+  marcacao: 'Marcação no mapa',
+  meta: 'Meta',
+  motivo: 'Motivo',
+  'ordem-de-servico': 'Ordem de serviço',
+  'ordens-de-servico': 'Ordens de serviço',
+  painel: 'Painel',
+  perfil: 'Perfil',
+  roteirizacao: 'Roteirização',
+  servico: 'Serviço do catálogo',
+  'sugestao-reotimizacao': 'Sugestão de nova rota',
+  tenant: 'Empresa',
+  trecho: 'Trecho',
+  unidade: 'Unidade',
+  usuario: 'Usuário',
+  veiculo: 'Veículo',
+};
+
+/** O que foi afetado, em palavras; o identificador completo fica no detalhe do evento. */
+export function nomeDoRecurso(recurso: string | null | undefined): string {
+  if (!recurso) {
+    return '—';
+  }
+  return RECURSOS[recurso] ?? RECURSOS[recurso.split('/')[0]!] ?? recurso;
+}

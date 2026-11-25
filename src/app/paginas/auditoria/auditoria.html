@@ -149,7 +149,7 @@
                   @if (e.usuarioEmail) { <span class="nota">{{ e.usuarioEmail }}</span> }
                 </td>
                 <td>
-                  <span>{{ e.recursoNome ?? e.recurso ?? '—' }}</span>
+                  <span>{{ e.recursoNome ?? nomeDoRecurso(e.recurso) }}</span>
                   @if (e.unidadeNome && e.unidadeNome !== e.recursoNome) { <span class="nota">{{ e.unidadeNome }}</span> }
                 </td>
                 <td class="expandir">

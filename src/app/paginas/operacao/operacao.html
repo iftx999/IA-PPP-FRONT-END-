@@ -135,110 +135,115 @@
     }
 
     @if (mapaDoDia.error()) {
-      <p class="erro" role="alert">
-        <span class="material-symbols-rounded" aria-hidden="true">error</span>Não deu para carregar
-        o mapa do dia. Tente de novo.
-      </p>
-    }
-
-    <div class="dia">
-      <section class="cartao painel-mapa" aria-label="Mapa do dia">
-        <div #mapa class="mapa" role="region" aria-label="Mapa com as equipes e as OS do dia"></div>
-        <ul class="legenda" aria-label="Situação das OS no mapa">
-          @for (s of legenda(); track s.situacao) {
-            <li>
-              <span
-                class="ponto"
-                [style.background]="'var(' + s.cor + ')'"
-                aria-hidden="true"
-              ></span>
-              {{ s.texto }} <b>{{ fmt.numero(s.quantidade) }}</b>
-            </li>
-          }
-          <li><span class="anel" aria-hidden="true"></span> Emergencial</li>
-          @if (semLocal()) {
-            <li class="sub">{{ fmt.numero(semLocal()) }} sem local no mapa</li>
-          }
-        </ul>
-      </section>
-
-      <section class="cartao equipes" aria-labelledby="titulo-equipes">
-        <h2 id="titulo-equipes">Equipes</h2>
-        <p class="metricas">
-          <span
-            ><b>{{ fmt.numero(emJornada()) }}</b> em jornada</span
-          >
-          <span [class.alerta]="atrasadas() > 0"
-            ><b>{{ fmt.numero(atrasadas()) }}</b> com atraso de 30 min ou mais</span
-          >
-          <span [class.alerta]="vencidas() > 0"
-            ><b>{{ fmt.numero(vencidas()) }}</b> OS com prazo vencido</span
-          >
-        </p>
-        @if (mapaDoDia.isLoading() && !mapaDoDia.hasValue()) {
-          <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
-        } @else if (!equipes().length) {
-          <div class="vazio">
-            <span class="material-symbols-rounded" aria-hidden="true">groups</span>
-            <p>Nenhuma equipe ativa nesta unidade.</p>
-          </div>
-        } @else {
-          <ul class="lista-equipes">
-            @for (e of equipes(); track e.id) {
-              @let os = ordensDaEquipe(e.id);
-              @let a = fmt.atraso(e.atrasoMin);
+      <aurora-falha
+        texto="Não foi possível carregar o mapa do dia."
+        (tentar)="mapaDoDia.reload()"
+      />
+    } @else {
+      <div class="dia">
+        <section class="cartao painel-mapa" aria-label="Mapa do dia">
+          <div
+            #mapa
+            class="mapa"
+            role="region"
+            aria-label="Mapa com as equipes e as OS do dia"
+          ></div>
+          <ul class="legenda" aria-label="Situação das OS no mapa">
+            @for (s of legenda(); track s.situacao) {
               <li>
-                <button
-                  type="button"
-                  class="equipe"
-                  [disabled]="!e.posicao"
-                  (click)="focarEquipe(e)"
-                >
-                  <span class="visualmente-oculto">Mostrar no mapa: </span>
-                  <span class="linha1">
-                    <span class="nome">{{ e.nome }}</span>
-                    @if (e.emJornada) {
-                      <aurora-selo [tom]="a.tom">{{ a.texto }}</aurora-selo>
-                    } @else if (e.jornadaFim) {
-                      <aurora-selo tom="neutro">Jornada encerrada</aurora-selo>
-                    } @else {
-                      <aurora-selo tom="neutro">Sem jornada</aurora-selo>
-                    }
-                  </span>
-                  <span class="sub">
-                    {{ fmt.numero(os.abertas) }} abertas ·
-                    {{ fmt.numero(os.encerradas) }} encerradas
-                    @if (e.emJornada) {
-                      · posição {{ fmt.desde(e.posicaoEm) }}
-                    }
-                    @if (e.fimPrevisto && e.emJornada) {
-                      · fim previsto {{ fmt.hora(e.fimPrevisto) }}
-                    }
-                  </span>
-                  @if (e.emJornada && e.rotaAguardandoConfirmacao) {
-                    <span class="confirmacao">
-                      <aurora-selo tom="atencao"
-                        >Nova rota aguardando o agente confirmar</aurora-selo
-                      >
-                    </span>
-                  } @else if (e.emJornada && e.rotaConfirmadaEm) {
-                    <span class="sub">
-                      Nova rota confirmada pelo agente às {{ fmt.hora(e.rotaConfirmadaEm) }}
-                    </span>
-                  }
-                  @if (os.atual; as atual) {
-                    <span class="sub atual">
-                      {{ rotuloOs(atual.status).texto }}: OS {{ atual.numero }} ·
-                      {{ atual.servicoNome }}
-                    </span>
-                  }
-                </button>
+                <span
+                  class="ponto"
+                  [style.background]="'var(' + s.cor + ')'"
+                  aria-hidden="true"
+                ></span>
+                {{ s.texto }} <b>{{ fmt.numero(s.quantidade) }}</b>
               </li>
             }
+            <li><span class="anel" aria-hidden="true"></span> Emergencial</li>
+            @if (semLocal()) {
+              <li class="sub">{{ fmt.numero(semLocal()) }} sem local no mapa</li>
+            }
           </ul>
-        }
-      </section>
-    </div>
+        </section>
+
+        <section class="cartao equipes" aria-labelledby="titulo-equipes">
+          <h2 id="titulo-equipes">Equipes</h2>
+          <p class="metricas">
+            <span
+              ><b>{{ fmt.numero(emJornada()) }}</b> em jornada</span
+            >
+            <span [class.alerta]="atrasadas() > 0"
+              ><b>{{ fmt.numero(atrasadas()) }}</b> com atraso de 30 min ou mais</span
+            >
+            <span [class.alerta]="vencidas() > 0"
+              ><b>{{ fmt.numero(vencidas()) }}</b> OS com prazo vencido</span
+            >
+          </p>
+          @if (mapaDoDia.isLoading() && !mapaDoDia.hasValue()) {
+            <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+          } @else if (!equipes().length) {
+            <div class="vazio">
+              <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+              <p>Nenhuma equipe ativa nesta unidade.</p>
+            </div>
+          } @else {
+            <ul class="lista-equipes">
+              @for (e of equipes(); track e.id) {
+                @let os = ordensDaEquipe(e.id);
+                @let a = fmt.atraso(e.atrasoMin);
+                <li>
+                  <button
+                    type="button"
+                    class="equipe"
+                    [disabled]="!e.posicao"
+                    (click)="focarEquipe(e)"
+                  >
+                    <span class="visualmente-oculto">Mostrar no mapa: </span>
+                    <span class="linha1">
+                      <span class="nome">{{ e.nome }}</span>
+                      @if (e.emJornada) {
+                        <aurora-selo [tom]="a.tom">{{ a.texto }}</aurora-selo>
+                      } @else if (e.jornadaFim) {
+                        <aurora-selo tom="neutro">Jornada encerrada</aurora-selo>
+                      } @else {
+                        <aurora-selo tom="neutro">Sem jornada</aurora-selo>
+                      }
+                    </span>
+                    <span class="sub">
+                      {{ fmt.numero(os.abertas) }} abertas ·
+                      {{ fmt.numero(os.encerradas) }} encerradas
+                      @if (e.emJornada) {
+                        · posição {{ fmt.desde(e.posicaoEm) }}
+                      }
+                      @if (e.fimPrevisto && e.emJornada) {
+                        · fim previsto {{ fmt.hora(e.fimPrevisto) }}
+                      }
+                    </span>
+                    @if (e.emJornada && e.rotaAguardandoConfirmacao) {
+                      <span class="confirmacao">
+                        <aurora-selo tom="atencao"
+                          >Nova rota aguardando o agente confirmar</aurora-selo
+                        >
+                      </span>
+                    } @else if (e.emJornada && e.rotaConfirmadaEm) {
+                      <span class="sub">
+                        Nova rota confirmada pelo agente às {{ fmt.hora(e.rotaConfirmadaEm) }}
+                      </span>
+                    }
+                    @if (os.atual; as atual) {
+                      <span class="sub atual">
+                        {{ rotuloOs(atual.status).texto }}: OS {{ atual.numero }} ·
+                        {{ atual.servicoNome }}
+                      </span>
+                    }
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
+    }
 
     @if (decididas().length) {
       <section class="cartao decididas" aria-labelledby="titulo-decididas">
@@ -259,10 +264,10 @@
     }
   } @else {
     @if (indicadores.error()) {
-      <p class="erro" role="alert">
-        <span class="material-symbols-rounded" aria-hidden="true">error</span>Não deu para calcular
-        os indicadores deste período.
-      </p>
+      <aurora-falha
+        texto="Não foi possível calcular os indicadores deste período."
+        (tentar)="indicadores.reload()"
+      />
     } @else if (!indicadores.hasValue()) {
       <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
     } @else {
@@ -356,7 +361,7 @@
             @if (!ind.tempos.length) {
               <p class="sub">Nenhuma OS executada pelo app neste período.</p>
             } @else {
-              <div class="rolagem">
+              <div class="rolagem" tabindex="0" role="region" aria-labelledby="titulo-tempos">
                 <table mat-table [dataSource]="ind.tempos">
                   <ng-container matColumnDef="servico">
                     <th mat-header-cell *matHeaderCellDef>Serviço</th>
@@ -439,7 +444,7 @@
 
         <section class="cartao" aria-labelledby="titulo-produtividade">
           <h2 id="titulo-produtividade">Produtividade por equipe</h2>
-          <div class="rolagem">
+          <div class="rolagem" tabindex="0" role="region" aria-labelledby="titulo-produtividade">
             <table mat-table [dataSource]="ind.equipes">
               <ng-container matColumnDef="equipe">
                 <th mat-header-cell *matHeaderCellDef>Equipe</th>

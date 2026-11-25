@@ -34,6 +34,9 @@
   <section class="area-mapa" [class.marcando]="marcando()">
     <div #recipiente class="mapa" role="application" aria-label="Mapa da adesão: municípios, setores, rede e imóveis"></div>
 
+    @if (dados.error()) {
+      <aurora-falha class="falha-dados" texto="Não foi possível carregar os dados do mapa." (tentar)="dados.reload()" />
+    }
     @if (erroDoMapa()) {
       <div class="cartao falha" role="alert">
         <span class="material-symbols-rounded" aria-hidden="true">map</span>

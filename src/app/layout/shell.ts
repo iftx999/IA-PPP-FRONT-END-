@@ -123,7 +123,9 @@ export class Shell {
   /** Ctrl+J abre o assistente (doc 05, 5.9). */
   protected abrirAssistente(evento?: Event): void {
     evento?.preventDefault();
-    void this.roteador.navigate(['/assistente']);
+    if (this.sessao.pode('assistente:usar')) {
+      void this.roteador.navigate(['/assistente']);
+    }
   }
 
   /** Doc 08, 8.4: só as telas que o perfil permite abrir. */

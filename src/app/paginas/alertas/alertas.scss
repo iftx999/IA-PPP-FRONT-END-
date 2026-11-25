@@ -19,7 +19,7 @@ h1 { font: 700 var(--fs-h1) var(--font-display); margin: 0; }
 }
 .alerta.critico { --cor: var(--danger); }
 .alerta.reconhecido, .alerta.resolvido { --cor: var(--text-3); }
-.alerta.resolvido { opacity: .75; }
+.alerta.resolvido { border-left-color: var(--line); }
 .icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; font-size: 22px;
   background: color-mix(in srgb, var(--cor) 14%, transparent); color: var(--cor); }
 .corpo { display: grid; gap: 4px; min-width: 0; }

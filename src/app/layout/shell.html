@@ -66,7 +66,7 @@
     }
     <p class="demo">
       <span class="ponto" aria-hidden="true"></span>
-      Dados fictícios de demonstração
+      Dados fictícios
     </p>
   </div>
 </aside>
@@ -88,9 +88,11 @@
     <kbd>Ctrl K</kbd>
   </button>
   <div class="acoes">
+    @if (sessao.pode('assistente:usar')) {
     <button matButton="outlined" type="button" aria-keyshortcuts="Control+J" (click)="abrirAssistente()">
       <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span> <span class="assistente-texto">Assistente</span> <kbd>Ctrl J</kbd>
     </button>
+    }
     @if (sessao.pode('indicador:ler')) {
       <a matIconButton routerLink="/alertas" class="sino" [class.com-alertas]="alertas.pendentes()"
          [matTooltip]="alertas.pendentes() ? alertas.pendentes() + ' alertas pedem atenção' : 'Nenhum alerta pendente'"

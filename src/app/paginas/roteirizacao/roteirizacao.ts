@@ -45,6 +45,7 @@ import { SessaoService } from '../../nucleo/sessao';
 import { TemaService } from '../../nucleo/tema';
 import { FiltroUnidade } from '../../ui/filtro-unidade';
 import { Selo, type Tom } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 import { ROTULO_PRIORIDADE } from '../campanhas/textos';
 import { estiloBase, lerCores } from '../mapa/estilo-mapa';
 import {
@@ -72,6 +73,7 @@ const CONSULTA_MS = 1500;
 @Component({
   selector: 'aurora-roteirizacao',
   imports: [
+    Falha,
     ReactiveFormsModule,
     MatButtonModule,
     MatCheckboxModule,
