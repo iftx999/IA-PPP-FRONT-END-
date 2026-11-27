@@ -262,8 +262,20 @@ h2 {
 }
 .fases {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.linha-fase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: var(--border);
+}
+.linha-fase:first-child {
+  border-top: 0;
 }
 .fase {
   display: block;
@@ -275,7 +287,11 @@ h2 {
   font-size: var(--fs-small);
 }
 @media (max-width: 640px) {
-  .fases {
-    grid-template-columns: 1fr;
+  .linha-fase {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+  .texto-fase {
+    grid-column: 1 / -1;
   }
 }

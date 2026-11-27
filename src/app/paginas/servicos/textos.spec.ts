@@ -45,6 +45,7 @@ const servico = (nome: string, codigo: string, grupoId: string, ativo = true): S
     habilidadeId: null,
     conferidoPelaCarga: false,
     fasesComFoto: null,
+    fasesComObservacao: null,
     parametros: [],
   },
 });

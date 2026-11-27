@@ -86,6 +86,7 @@ export const ROTULO_AVISO: Record<string, string> = {
   EXECUCAO_SIMULTANEA: 'Equipe com outra OS em execução',
   APARELHO_REVOGADO: 'Enviado por celular bloqueado',
   SEM_FOTO: 'Sem a foto exigida',
+  SEM_OBSERVACAO: 'Sem a observação exigida',
 };
 
 /** ADR 0053: de qual ação veio a foto sem parâmetro. */

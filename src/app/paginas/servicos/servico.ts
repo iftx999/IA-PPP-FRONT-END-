@@ -42,7 +42,7 @@ import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Falha } from '../../ui/falha';
 import {
-  FASES_COM_FOTO,
+  FASES_DA_OS,
   ROTULO_ALVO,
   ROTULO_TIPO_PARAMETRO,
   ROTULO_UNIDADE,
@@ -194,7 +194,7 @@ export class ServicoPagina implements ComAlteracoes {
   }));
   protected readonly rotuloTipo = ROTULO_TIPO_PARAMETRO;
   protected readonly maximoDeParametros = MAXIMO_DE_PARAMETROS;
-  protected readonly fasesComFoto = FASES_COM_FOTO;
+  protected readonly fasesDaOs = FASES_DA_OS;
 
   protected readonly form = new FormGroup({
     grupoId: new FormControl<string | null>(null, Validators.required),
@@ -236,13 +236,9 @@ export class ServicoPagina implements ComAlteracoes {
     tipoVeiculoId: new FormControl<string | null>(null),
     habilidadeId: new FormControl<string | null>(null),
     conferidoPelaCarga: new FormControl(false, { nonNullable: true }),
-    // ADR 0053: serviço novo pede foto em todas as fases.
-    fotos: new FormGroup({
-      INICIAR: new FormControl(true, { nonNullable: true }),
-      PARALISAR: new FormControl(true, { nonNullable: true }),
-      RETOMAR: new FormControl(true, { nonNullable: true }),
-      DEVOLVER: new FormControl(true, { nonNullable: true }),
-    }),
+    // ADR 0053: serviço novo pede foto e observação em todas as fases.
+    fotos: grupoDeFases(),
+    observacao: grupoDeFases(),
     parametros: new FormArray<FormParametro>([]),
   });
   protected get parametros(): FormArray<FormParametro> {
@@ -360,6 +356,7 @@ export class ServicoPagina implements ComAlteracoes {
       habilidadeId: d?.habilidadeId ?? null,
       conferidoPelaCarga: d?.conferidoPelaCarga ?? false,
       fotos: marcacaoDasFases(d?.fasesComFoto),
+      observacao: marcacaoDasFases(d?.fasesComObservacao),
     });
     for (const p of d?.parametros ?? []) {
       this.parametros.push(formularioDoParametro(p));
@@ -574,6 +571,7 @@ export class ServicoPagina implements ComAlteracoes {
       habilidadeId: v.habilidadeId,
       conferidoPelaCarga: v.conferidoPelaCarga,
       fasesComFoto: fasesMarcadas(v.fotos),
+      fasesComObservacao: fasesMarcadas(v.observacao),
       parametros: v.parametros.map((p) => parametroDoFormulario(p)),
     };
     const pedido: PedidoServico = {
@@ -612,4 +610,14 @@ export class ServicoPagina implements ComAlteracoes {
       this.salvando.set(false);
     }
   }
+}
+
+/** Uma marcação por fase da OS, todas ligadas (ADR 0053). */
+function grupoDeFases() {
+  return new FormGroup({
+    INICIAR: new FormControl(true, { nonNullable: true }),
+    PARALISAR: new FormControl(true, { nonNullable: true }),
+    RETOMAR: new FormControl(true, { nonNullable: true }),
+    DEVOLVER: new FormControl(true, { nonNullable: true }),
+  });
 }

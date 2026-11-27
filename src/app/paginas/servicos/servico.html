@@ -183,20 +183,32 @@
         </div>
       </section>
 
-      <section class="cartao secao" aria-labelledby="sec-fotos">
-        <h2 id="sec-fotos">Fotos nas fases da OS</h2>
+      <section class="cartao secao" aria-labelledby="sec-fases">
+        <h2 id="sec-fases">Foto e observação nas fases da OS</h2>
         <p class="nota">
-          Em quais ações o app exige ao menos uma foto. As fotos do encerramento são parâmetros,
-          logo abaixo.
+          O que o app exige do agente em cada ação: ao menos uma foto e uma observação escrita. O
+          encerramento pede os parâmetros, logo abaixo.
         </p>
-        <div class="fases" formGroupName="fotos" role="group" aria-labelledby="sec-fotos">
-          @for (f of fasesComFoto; track f.fase) {
-            <mat-checkbox [formControlName]="f.fase">
-              <span class="fase">{{ f.rotulo }}</span>
-              <span class="ajuda-fase">{{ f.ajuda }}</span>
-            </mat-checkbox>
+        <ul class="fases">
+          @for (f of fasesDaOs; track f.fase) {
+            <li class="linha-fase">
+              <div class="texto-fase">
+                <span class="fase">{{ f.rotulo }}</span>
+                <span class="ajuda-fase">{{ f.ajuda }}</span>
+              </div>
+              <mat-checkbox
+                [formControl]="form.controls.fotos.controls[f.fase]"
+                [aria-label]="'Foto ' + f.rotulo.toLowerCase()"
+                >Foto</mat-checkbox
+              >
+              <mat-checkbox
+                [formControl]="form.controls.observacao.controls[f.fase]"
+                [aria-label]="'Observação ' + f.rotulo.toLowerCase()"
+                >Observação</mat-checkbox
+              >
+            </li>
           }
-        </div>
+        </ul>
       </section>
 
       <section class="cartao secao" aria-labelledby="sec-parametros">

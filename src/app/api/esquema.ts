@@ -3148,6 +3148,7 @@ export interface components {
       habilidadeId: string | null;
       conferidoPelaCarga: boolean;
       fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[] | null;
+      fasesComObservacao: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[] | null;
       parametros: components['schemas']['ParametroDto'][];
     };
     ParametroDto: {
@@ -3870,6 +3871,7 @@ export interface components {
       /** Format: date-time */
       avisadoEm: string | null;
       fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
+      fasesComObservacao: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
     };
     PacoteResponse: {
       /** Format: int64 */
