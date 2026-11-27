@@ -3147,6 +3147,7 @@ export interface components {
       /** Format: uuid */
       habilidadeId: string | null;
       conferidoPelaCarga: boolean;
+      fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[] | null;
       parametros: components['schemas']['ParametroDto'][];
     };
     ParametroDto: {
@@ -3868,6 +3869,7 @@ export interface components {
       avisoDeChegada: boolean;
       /** Format: date-time */
       avisadoEm: string | null;
+      fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
     };
     PacoteResponse: {
       /** Format: int64 */
@@ -3929,6 +3931,7 @@ export interface components {
       posicao: components['schemas']['PosicaoRequest'] | null;
       /** Format: int64 */
       versaoPacote: number | null;
+      fotos: string[] | null;
     };
     LoteDeEventosRequest: {
       /** Format: date-time */
@@ -4536,6 +4539,7 @@ export interface components {
       precisaoM: number | null;
       distanciaM: number | null;
       avisos: string[];
+      fotos: string[];
       equipeNome: string;
       usuarioNome: string;
     };

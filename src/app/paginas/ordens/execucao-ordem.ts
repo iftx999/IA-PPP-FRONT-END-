@@ -15,6 +15,7 @@ import {
   ROTULO_SITUACAO_EVENTO,
   distancia,
   encerramentoComValores,
+  fotosDaExecucao,
   valorDoParametro,
 } from './textos';
 
@@ -58,17 +59,7 @@ export class ExecucaoOrdemDialogo {
       .filter((p) => p.tipo !== 'FOTO' && p.chave in valores)
       .map((p) => ({ rotulo: p.rotulo, valor: valorDoParametro(p, valores[p.chave]) }));
   });
-  protected readonly fotos = computed(() => {
-    const rotulos = new Map(
-      (this.execucao.value()?.parametros ?? []).map((p) => [p.chave, p.rotulo] as const),
-    );
-    return (this.execucao.value()?.anexos ?? [])
-      .filter((a) => a.situacao === 'DISPONIVEL')
-      .map((a) => ({
-        id: a.id,
-        descricao: (a.parametro && rotulos.get(a.parametro)) || 'Foto da OS',
-      }));
-  });
+  protected readonly fotos = computed(() => fotosDaExecucao(this.execucao.value()));
   protected readonly fotosPendentes = computed(
     () => (this.execucao.value()?.anexos ?? []).filter((a) => a.situacao === 'RECEBENDO').length,
   );

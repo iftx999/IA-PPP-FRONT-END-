@@ -13,6 +13,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatChipInputEvent, MatChipsModule } from '@angular/material/chips';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -41,12 +42,15 @@ import { dataEHora, numero } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Falha } from '../../ui/falha';
 import {
+  FASES_COM_FOTO,
   ROTULO_ALVO,
   ROTULO_TIPO_PARAMETRO,
   ROTULO_UNIDADE,
   chaveDoRotulo,
   chaveLivre,
   faixaDoParametro,
+  fasesMarcadas,
+  marcacaoDasFases,
   origensDeCondicao,
   parametrosVisiveis,
   resumoDosPrazos,
@@ -120,6 +124,7 @@ function parametroDoFormulario(v: FormParametro['value']): ParametroServico {
     RouterLink,
     MatButtonModule,
     MatButtonToggleModule,
+    MatCheckboxModule,
     MatChipsModule,
     MatDialogModule,
     MatExpansionModule,
@@ -189,6 +194,7 @@ export class ServicoPagina implements ComAlteracoes {
   }));
   protected readonly rotuloTipo = ROTULO_TIPO_PARAMETRO;
   protected readonly maximoDeParametros = MAXIMO_DE_PARAMETROS;
+  protected readonly fasesComFoto = FASES_COM_FOTO;
 
   protected readonly form = new FormGroup({
     grupoId: new FormControl<string | null>(null, Validators.required),
@@ -230,6 +236,13 @@ export class ServicoPagina implements ComAlteracoes {
     tipoVeiculoId: new FormControl<string | null>(null),
     habilidadeId: new FormControl<string | null>(null),
     conferidoPelaCarga: new FormControl(false, { nonNullable: true }),
+    // ADR 0053: serviço novo pede foto em todas as fases.
+    fotos: new FormGroup({
+      INICIAR: new FormControl(true, { nonNullable: true }),
+      PARALISAR: new FormControl(true, { nonNullable: true }),
+      RETOMAR: new FormControl(true, { nonNullable: true }),
+      DEVOLVER: new FormControl(true, { nonNullable: true }),
+    }),
     parametros: new FormArray<FormParametro>([]),
   });
   protected get parametros(): FormArray<FormParametro> {
@@ -346,6 +359,7 @@ export class ServicoPagina implements ComAlteracoes {
       tipoVeiculoId: d?.tipoVeiculoId ?? null,
       habilidadeId: d?.habilidadeId ?? null,
       conferidoPelaCarga: d?.conferidoPelaCarga ?? false,
+      fotos: marcacaoDasFases(d?.fasesComFoto),
     });
     for (const p of d?.parametros ?? []) {
       this.parametros.push(formularioDoParametro(p));
@@ -559,6 +573,7 @@ export class ServicoPagina implements ComAlteracoes {
       tipoVeiculoId: v.tipoVeiculoId,
       habilidadeId: v.habilidadeId,
       conferidoPelaCarga: v.conferidoPelaCarga,
+      fasesComFoto: fasesMarcadas(v.fotos),
       parametros: v.parametros.map((p) => parametroDoFormulario(p)),
     };
     const pedido: PedidoServico = {

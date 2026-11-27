@@ -111,6 +111,9 @@
                     @if (e.distanciaM != null) {
                       · a {{ fmt.distancia(e.distanciaM) }} do local
                     }
+                    @if (e.fotos.length) {
+                      · {{ e.fotos.length === 1 ? '1 foto' : e.fotos.length + ' fotos' }}
+                    }
                   </p>
                   @if (e.motivoNome || e.observacao) {
                     <p>

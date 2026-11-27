@@ -1,7 +1,13 @@
-import type { EventoDaOrdem, ParametroDaExecucao, ServicoParaOrdem } from '../../api/tipos';
+import type {
+  EventoDaOrdem,
+  ExecucaoDaOrdem,
+  ParametroDaExecucao,
+  ServicoParaOrdem,
+} from '../../api/tipos';
 import {
   distancia,
   encerramentoComValores,
+  fotosDaExecucao,
   matriculasDoTexto,
   prazoDoServico,
   servicosPara,
@@ -88,5 +94,29 @@ describe('registros do campo', () => {
     expect(distancia(null)).toBe('');
     expect(distancia(420.4)).toBe('420 m');
     expect(distancia(1530)).toBe('1,5 km');
+  });
+
+  it('foto do parâmetro pelo rótulo; foto sem parâmetro pela ação que a cita', () => {
+    const x = {
+      parametros: [{ chave: 'fachada', rotulo: 'Foto da fachada' }],
+      eventos: [
+        { id: 'e1', tipo: 'INICIAR', fotos: ['f2'] },
+        { id: 'e2', tipo: 'PARALISAR', fotos: ['f3'] },
+      ],
+      anexos: [
+        { id: 'f1', parametro: 'fachada', situacao: 'DISPONIVEL' },
+        { id: 'f2', parametro: null, situacao: 'DISPONIVEL' },
+        { id: 'f3', parametro: null, situacao: 'DISPONIVEL' },
+        { id: 'f4', parametro: null, situacao: 'DISPONIVEL' },
+        { id: 'f5', parametro: null, situacao: 'RECEBENDO' },
+      ],
+    } as unknown as ExecucaoDaOrdem;
+    expect(fotosDaExecucao(x)).toEqual([
+      { id: 'f1', descricao: 'Foto da fachada' },
+      { id: 'f2', descricao: 'Foto ao iniciar' },
+      { id: 'f3', descricao: 'Foto da paralisação' },
+      { id: 'f4', descricao: 'Foto da OS' },
+    ]);
+    expect(fotosDaExecucao(undefined)).toEqual([]);
   });
 });

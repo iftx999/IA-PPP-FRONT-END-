@@ -183,6 +183,22 @@
         </div>
       </section>
 
+      <section class="cartao secao" aria-labelledby="sec-fotos">
+        <h2 id="sec-fotos">Fotos nas fases da OS</h2>
+        <p class="nota">
+          Em quais ações o app exige ao menos uma foto. As fotos do encerramento são parâmetros,
+          logo abaixo.
+        </p>
+        <div class="fases" formGroupName="fotos" role="group" aria-labelledby="sec-fotos">
+          @for (f of fasesComFoto; track f.fase) {
+            <mat-checkbox [formControlName]="f.fase">
+              <span class="fase">{{ f.rotulo }}</span>
+              <span class="ajuda-fase">{{ f.ajuda }}</span>
+            </mat-checkbox>
+          }
+        </div>
+      </section>
+
       <section class="cartao secao" aria-labelledby="sec-parametros">
         <div class="topo">
           <div class="identificacao">

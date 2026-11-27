@@ -3,7 +3,9 @@ import {
   chaveDoRotulo,
   chaveLivre,
   faixaDoParametro,
+  fasesMarcadas,
   filtrarServicos,
+  marcacaoDasFases,
   origensDeCondicao,
   parametrosVisiveis,
   tempoPadrao,
@@ -42,6 +44,7 @@ const servico = (nome: string, codigo: string, grupoId: string, ativo = true): S
     tipoVeiculoId: null,
     habilidadeId: null,
     conferidoPelaCarga: false,
+    fasesComFoto: null,
     parametros: [],
   },
 });
@@ -142,5 +145,18 @@ describe('textos do catálogo de serviços', () => {
       filtrarServicos(lista, { termo: '', grupo: 'g2', inativos: false }).map((s) => s.codigo),
     ).toEqual(['LIMPEZA_REDE']);
     expect(filtrarServicos(lista, { termo: 'rede', grupo: 'g1', inativos: true })).toEqual([]);
+  });
+
+  it('fases com foto: sem a informação, todas; a API recebe na ordem da OS', () => {
+    expect(marcacaoDasFases(undefined)).toEqual({
+      INICIAR: true,
+      PARALISAR: true,
+      RETOMAR: true,
+      DEVOLVER: true,
+    });
+    const marcadas = marcacaoDasFases(['DEVOLVER', 'INICIAR']);
+    expect(marcadas).toEqual({ INICIAR: true, PARALISAR: false, RETOMAR: false, DEVOLVER: true });
+    expect(fasesMarcadas(marcadas)).toEqual(['INICIAR', 'DEVOLVER']);
+    expect(fasesMarcadas(marcacaoDasFases([]))).toEqual([]);
   });
 });

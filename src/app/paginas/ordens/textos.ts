@@ -1,6 +1,7 @@
 import type {
   AcaoDeCampo,
   EventoDaOrdem,
+  ExecucaoDaOrdem,
   ParametroDaExecucao,
   Prioridade,
   ServicoParaOrdem,
@@ -84,6 +85,16 @@ export const ROTULO_AVISO: Record<string, string> = {
   SEM_JORNADA: 'Fora da jornada',
   EXECUCAO_SIMULTANEA: 'Equipe com outra OS em execução',
   APARELHO_REVOGADO: 'Enviado por celular bloqueado',
+  SEM_FOTO: 'Sem a foto exigida',
+};
+
+/** ADR 0053: de qual ação veio a foto sem parâmetro. */
+export const FOTO_DA_ACAO: Record<AcaoDeCampo, string> = {
+  INICIAR: 'Foto ao iniciar',
+  PARALISAR: 'Foto da paralisação',
+  RETOMAR: 'Foto ao retomar',
+  DEVOLVER: 'Foto da devolução',
+  ENCERRAR: 'Foto do encerramento',
 };
 
 export const ROTULO_CONFLITO: Record<TipoConflito, string> = {
@@ -144,4 +155,23 @@ export function distancia(metros: number | null | undefined): string {
   return metros < 1000
     ? `${Math.round(metros).toLocaleString('pt-BR')} m`
     : `${(metros / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`;
+}
+
+/**
+ * Fotos disponíveis da OS com a descrição: o rótulo do parâmetro (encerramento) ou, na foto
+ * sem parâmetro, a ação cujo evento a cita (ADR 0053).
+ */
+export function fotosDaExecucao(
+  x: ExecucaoDaOrdem | undefined,
+): { id: string; descricao: string }[] {
+  const rotulos = new Map((x?.parametros ?? []).map((p) => [p.chave, p.rotulo] as const));
+  const daAcao = new Map(
+    (x?.eventos ?? []).flatMap((e) => e.fotos.map((id) => [id, FOTO_DA_ACAO[e.tipo]] as const)),
+  );
+  return (x?.anexos ?? [])
+    .filter((a) => a.situacao === 'DISPONIVEL')
+    .map((a) => ({
+      id: a.id,
+      descricao: (a.parametro && rotulos.get(a.parametro)) || daAcao.get(a.id) || 'Foto da OS',
+    }));
 }

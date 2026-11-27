@@ -1,6 +1,7 @@
 import type {
   AlvoServico,
   DefinicaoServico,
+  FaseComFoto,
   ParametroServico,
   PerfilRota,
   Servico,
@@ -16,6 +17,40 @@ export const ROTULO_ALVO: Record<AlvoServico, string> = {
   TRECHO: 'Trecho de logradouro',
   AMBOS: 'Imóvel ou trecho',
 };
+
+/** ADR 0053: fases em que o app pode exigir foto, na ordem da OS. */
+export const FASES_COM_FOTO: readonly { fase: FaseComFoto; rotulo: string; ajuda: string }[] = [
+  { fase: 'INICIAR', rotulo: 'Ao iniciar', ajuda: 'O local como estava antes do serviço.' },
+  {
+    fase: 'PARALISAR',
+    rotulo: 'Ao paralisar',
+    ajuda: 'O que impede o trabalho (chuva, trânsito).',
+  },
+  { fase: 'RETOMAR', rotulo: 'Ao retomar', ajuda: 'O impedimento resolvido.' },
+  {
+    fase: 'DEVOLVER',
+    rotulo: 'Ao devolver',
+    ajuda: 'Por que não deu para fazer (portão fechado).',
+  },
+];
+
+/** Marcação do formulário a partir da versão (sem a informação, todas: o padrão do servidor). */
+export function marcacaoDasFases(
+  fases: readonly FaseComFoto[] | null | undefined,
+): Record<FaseComFoto, boolean> {
+  const marcadas = new Set(fases ?? FASES_COM_FOTO.map((f) => f.fase));
+  return {
+    INICIAR: marcadas.has('INICIAR'),
+    PARALISAR: marcadas.has('PARALISAR'),
+    RETOMAR: marcadas.has('RETOMAR'),
+    DEVOLVER: marcadas.has('DEVOLVER'),
+  };
+}
+
+/** As fases marcadas, na ordem da OS (o que vai para a API). */
+export function fasesMarcadas(marcacao: Record<FaseComFoto, boolean>): FaseComFoto[] {
+  return FASES_COM_FOTO.map((f) => f.fase).filter((f) => marcacao[f]);
+}
 
 export const ROTULO_UNIDADE: Record<UnidadeMedida, { curto: string; longo: string }> = {
   UN: { curto: 'un', longo: 'Unidade' },

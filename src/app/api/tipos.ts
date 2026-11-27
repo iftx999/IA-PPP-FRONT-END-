@@ -158,6 +158,8 @@ export type ParametroServico = Esquemas['ParametroDto'];
 export type TipoParametro = ParametroServico['tipo'];
 export type AlvoServico = DefinicaoServico['alvo'];
 export type UnidadeMedida = DefinicaoServico['unidadeMedida'];
+/** ADR 0053: ação da OS em que o app exige foto. */
+export type FaseComFoto = NonNullable<DefinicaoServico['fasesComFoto']>[number];
 export type VersaoServico = Esquemas['VersaoResponse'];
 export type GrupoServico = Esquemas['GrupoResponse'];
 export type TipoVeiculo = Esquemas['VeiculoResponse'];

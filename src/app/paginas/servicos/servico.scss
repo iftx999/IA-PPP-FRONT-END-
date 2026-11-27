@@ -260,3 +260,22 @@ h2 {
     }
   }
 }
+.fases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+.fase {
+  display: block;
+  font-weight: 600;
+}
+.ajuda-fase {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-small);
+}
+@media (max-width: 640px) {
+  .fases {
+    grid-template-columns: 1fr;
+  }
+}
