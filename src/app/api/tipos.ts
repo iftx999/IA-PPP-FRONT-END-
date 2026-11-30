@@ -203,3 +203,6 @@ export type ImportacaoDeContatos = Esquemas['ImportacaoDeContatosResponse'];
 export type ResumoOrdens = Esquemas['ResumoOrdensResponse'];
 export type PedidoCancelamento = Esquemas['CancelamentoRequest'];
 export type ResultadoCancelamento = Esquemas['CancelamentoResponse'];
+
+/** Atendimento ao titular (ADR 0041 do back-end). */
+export type RelatorioDoTitular = Esquemas['RelatorioDoTitularResponse'];

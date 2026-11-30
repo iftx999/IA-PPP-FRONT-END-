@@ -532,6 +532,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/titulares/relatorio': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['relatorioDoTitular'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/titulares/fotos/{foto}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['fotoDoTitular'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/roteirizacoes': {
     parameters: {
       query?: never;
@@ -3293,6 +3325,97 @@ export interface components {
     UnidadeCriada: {
       /** Format: uuid */
       id: string;
+    };
+    PedidoDoTitularRequest: {
+      matricula: string;
+      protocolo: string;
+    };
+    RelatorioDoTitularResponse: {
+      matricula: string;
+      protocolo: string;
+      /** Format: date-time */
+      emitidoEm: string;
+      encontrado: boolean;
+      situacoes: components['schemas']['TitularSituacaoResponse'][];
+      localizacao: components['schemas']['TitularLocalizacaoResponse'] | null;
+      endereco: components['schemas']['TitularEnderecoResponse'] | null;
+      contato: components['schemas']['TitularContatoResponse'] | null;
+      ordens: components['schemas']['TitularOrdemResponse'][];
+      avisosDeChegada: components['schemas']['TitularAvisoResponse'][];
+    };
+    TitularAvisoResponse: {
+      /** Format: int64 */
+      numeroDaOrdem: number;
+      situacao: string;
+      finalTelefone: string;
+      /** Format: int32 */
+      minutos: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    TitularContatoResponse: {
+      finalTelefone: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    TitularEnderecoResponse: {
+      tipo: string | null;
+      logradouro: string;
+      bairro: string | null;
+      numero: string | null;
+      complemento: string | null;
+      unidadeNome: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    TitularFotoResponse: {
+      /** Format: uuid */
+      id: string;
+      parametro: string | null;
+      tipoMidia: string;
+      /** Format: int32 */
+      tamanho: number;
+      /** Format: date-time */
+      tiradaEm: string;
+    };
+    TitularLocalizacaoResponse: {
+      /** Format: double */
+      longitude: number;
+      /** Format: double */
+      latitude: number;
+      origem: string;
+      precisao: string;
+      unidadeNome: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    TitularOrdemResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int64 */
+      numero: number;
+      campanha: string | null;
+      servico: string;
+      status: string;
+      /** Format: date-time */
+      prazo: string;
+      equipe: string | null;
+      motivo: string | null;
+      observacao: string | null;
+      /** Format: date-time */
+      resultadoEm: string | null;
+      /** Format: date-time */
+      criadaEm: string;
+      fotos: components['schemas']['TitularFotoResponse'][];
+    };
+    TitularSituacaoResponse: {
+      competencia: string;
+      situacao: string;
+      motivoCorte: string | null;
+      unidadeNome: string;
+      fonte: string;
+      /** Format: date-time */
+      atualizadoEm: string;
     };
     RoteirizacaoRequest: {
       /** Format: uuid */
@@ -6542,6 +6665,56 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['UnidadeCriada'];
+        };
+      };
+    };
+  };
+  relatorioDoTitular: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PedidoDoTitularRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RelatorioDoTitularResponse'];
+        };
+      };
+    };
+  };
+  fotoDoTitular: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        foto: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PedidoDoTitularRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': string;
         };
       };
     };

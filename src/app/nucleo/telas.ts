@@ -140,6 +140,12 @@ export const SECOES: { titulo: string; telas: Tela[] }[] = [
         permissao: 'auditoria:ler',
       },
       {
+        rota: '/admin/titular',
+        rotulo: 'Atendimento ao titular',
+        icone: 'privacy_tip',
+        permissao: 'titular:atender',
+      },
+      {
         rota: '/admin/integracoes',
         rotulo: 'Integrações',
         icone: 'sync_alt',

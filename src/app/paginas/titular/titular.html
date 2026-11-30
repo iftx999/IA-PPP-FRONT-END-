@@ -1,0 +1,272 @@
+<header class="cabecalho">
+  <div class="titulo">
+    <span class="rotulo">Administração</span>
+    <h1>Atendimento ao titular</h1>
+    <p class="orientacao nao-imprimir">
+      Responda ao pedido de um morador (LGPD, art. 18): informe a matrícula do imóvel e o protocolo
+      do pedido. O relatório mostra tudo o que a Aurora guarda dessa matrícula no seu escopo e fica
+      registrado na auditoria com o protocolo.
+    </p>
+  </div>
+</header>
+
+@if (!sessao.usuario()) {
+  <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+} @else if (!podeAtender()) {
+  <section class="cartao aviso" role="alert">
+    <p class="rotulo">Sem acesso</p>
+    <p>Seu perfil não permite atender pedidos de titulares.</p>
+  </section>
+} @else {
+  <section class="cartao pedido nao-imprimir" aria-label="Pedido do titular">
+    <form [formGroup]="form" (ngSubmit)="gerar()" class="campos-pedido">
+      <mat-form-field>
+        <mat-label>Matrícula do imóvel</mat-label>
+        <input matInput formControlName="matricula" maxlength="40" autocomplete="off" />
+        <mat-error>Informe a matrícula.</mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Protocolo do pedido</mat-label>
+        <input matInput formControlName="protocolo" maxlength="60" autocomplete="off" />
+        <mat-hint>O número que o encarregado deu ao pedido.</mat-hint>
+        <mat-error>Informe o protocolo.</mat-error>
+      </mat-form-field>
+      <div class="botoes-pedido">
+        <button matButton="filled" type="submit" [disabled]="gerando()">
+          @if (gerando()) {
+            <mat-spinner diameter="18" />
+          }
+          Gerar relatório
+        </button>
+        @if (relatorio()) {
+          <button matButton type="button" (click)="limpar()">Novo pedido</button>
+        }
+      </div>
+    </form>
+    @if (erro()) {
+      <p class="erro" role="alert">{{ erro() }}</p>
+    }
+  </section>
+
+  @if (relatorio(); as r) {
+    <section class="cartao identificacao" aria-labelledby="titulo-relatorio">
+      <div>
+        <h2 id="titulo-relatorio">
+          Relatório da matrícula <span class="dado">{{ r.matricula }}</span>
+        </h2>
+        <p class="nota">
+          Protocolo <span class="dado">{{ r.protocolo }}</span> · emitido em
+          {{ fmt.dataEHora(r.emitidoEm) }} por {{ sessao.usuario()?.nome }}
+        </p>
+      </div>
+      <div class="acoes-relatorio nao-imprimir">
+        <button matButton type="button" (click)="imprimir()">
+          <span class="material-symbols-rounded" aria-hidden="true">print</span>
+          Imprimir ou salvar PDF
+        </button>
+        <button matButton type="button" (click)="baixarJson()">
+          <span class="material-symbols-rounded" aria-hidden="true">download</span>
+          Baixar dados (JSON)
+        </button>
+      </div>
+    </section>
+
+    @if (!r.encontrado) {
+      <section class="cartao vazio" role="status">
+        <span class="material-symbols-rounded" aria-hidden="true">search_off</span>
+        <p>A Aurora não guarda dados desta matrícula no seu escopo.</p>
+        <p class="nota">
+          Confira a matrícula. Se o imóvel for de um município fora do seu acesso, peça a alguém com
+          acesso ao grupo todo.
+        </p>
+      </section>
+    } @else {
+      <section class="cartao" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">O que a Aurora guarda</h2>
+        <dl class="resumo">
+          @for (linha of resumo(); track linha.rotulo) {
+            <div>
+              <dt>{{ linha.rotulo }}</dt>
+              <dd>{{ linha.valor }}</dd>
+            </div>
+          }
+        </dl>
+        <p class="nota">
+          Nome do morador não é guardado. Do celular só aparecem os 4 últimos dígitos: o número
+          completo fica cifrado e só é usado para o aviso "Estou chegando".
+        </p>
+      </section>
+
+      @if (r.endereco || r.localizacao || r.contato) {
+        <section class="cartao" aria-labelledby="titulo-imovel">
+          <h2 id="titulo-imovel">Imóvel</h2>
+          <dl class="detalhes">
+            @if (r.endereco; as e) {
+              <dt>Endereço</dt>
+              <dd>
+                {{ enderecoPorExtenso(e) }}
+                <span class="nota bloco"
+                  >{{ e.unidadeNome }} · atualizado em {{ fmt.data(e.atualizadoEm) }}</span
+                >
+              </dd>
+            }
+            @if (r.localizacao; as l) {
+              <dt>Ponto no mapa</dt>
+              <dd>
+                <span class="dado">{{ l.latitude }}, {{ l.longitude }}</span>
+                <span class="nota bloco"
+                  >{{ l.unidadeNome }} · atualizado em {{ fmt.data(l.atualizadoEm) }}</span
+                >
+              </dd>
+            }
+            @if (r.contato; as c) {
+              <dt>Celular</dt>
+              <dd>
+                Final <span class="dado">{{ c.finalTelefone }}</span>
+                <span class="nota bloco"
+                  >recebido da concessionária em {{ fmt.data(c.atualizadoEm) }}</span
+                >
+              </dd>
+            }
+          </dl>
+        </section>
+      }
+
+      @if (r.situacoes.length) {
+        <section class="cartao tabela" aria-labelledby="titulo-situacoes">
+          <h2 id="titulo-situacoes">Situação mensal</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Competência</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Motivo do corte</th>
+                <th scope="col">Unidade</th>
+                <th scope="col">Fonte</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of r.situacoes; track s.competencia) {
+                <tr>
+                  <td>{{ fmt.competenciaLonga(s.competencia) }}</td>
+                  <td>{{ s.situacao }}</td>
+                  <td>{{ s.motivoCorte ?? '—' }}</td>
+                  <td>{{ s.unidadeNome }}</td>
+                  <td>{{ s.fonte }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
+      @if (r.ordens.length) {
+        <section class="cartao tabela" aria-labelledby="titulo-ordens">
+          <h2 id="titulo-ordens">Ordens de serviço</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">OS</th>
+                <th scope="col">Serviço</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Equipe</th>
+                <th scope="col">Registro da equipe</th>
+                <th scope="col">Fotos</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (o of r.ordens; track o.id) {
+                <tr>
+                  <td>
+                    <span class="dado">{{ o.numero }}</span>
+                    <span class="nota bloco">aberta em {{ fmt.data(o.criadaEm) }}</span>
+                  </td>
+                  <td>
+                    {{ o.servico }}
+                    @if (o.campanha) {
+                      <span class="nota bloco">{{ o.campanha }}</span>
+                    }
+                  </td>
+                  <td>
+                    <aurora-selo [tom]="rotuloDaOrdem(o.status).tom">{{
+                      rotuloDaOrdem(o.status).texto
+                    }}</aurora-selo>
+                    @if (o.resultadoEm) {
+                      <span class="nota bloco">em {{ fmt.dataEHora(o.resultadoEm) }}</span>
+                    }
+                  </td>
+                  <td>{{ o.equipe ?? '—' }}</td>
+                  <td>
+                    @if (o.motivo) {
+                      <span class="bloco">{{ o.motivo }}</span>
+                    }
+                    @if (o.observacao) {
+                      <span class="nota bloco">{{ o.observacao }}</span>
+                    }
+                    @if (!o.motivo && !o.observacao) {
+                      —
+                    }
+                  </td>
+                  <td>
+                    @for (f of o.fotos; track f.id) {
+                      <button
+                        matButton
+                        type="button"
+                        class="foto"
+                        [disabled]="baixando() === f.id"
+                        [attr.aria-label]="
+                          'Baixar foto de ' + fmt.dataEHora(f.tiradaEm) + ' da OS ' + o.numero
+                        "
+                        (click)="baixarFoto(f, o.numero)"
+                      >
+                        <span class="material-symbols-rounded" aria-hidden="true">image</span>
+                        {{ fmt.data(f.tiradaEm) }} · {{ fmt.tamanhoDoArquivo(f.tamanho) }}
+                      </button>
+                    } @empty {
+                      —
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
+      @if (r.avisosDeChegada.length) {
+        <section class="cartao tabela" aria-labelledby="titulo-avisos">
+          <h2 id="titulo-avisos">Avisos de chegada por SMS</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Quando</th>
+                <th scope="col">OS</th>
+                <th scope="col">Celular</th>
+                <th scope="col">Previsão</th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (a of r.avisosDeChegada; track $index) {
+                <tr>
+                  <td>{{ fmt.dataEHora(a.ocorridoEm) }}</td>
+                  <td class="dado">{{ a.numeroDaOrdem }}</td>
+                  <td>
+                    Final <span class="dado">{{ a.finalTelefone }}</span>
+                  </td>
+                  <td>{{ a.minutos }} min</td>
+                  <td>{{ rotuloDoAviso(a.situacao) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
+      <p class="nota rodape-relatorio">
+        Correção ou exclusão dos dados é feita no sistema comercial da concessionária, de onde a
+        Aurora recebe as informações; a mudança aparece aqui na próxima carga.
+      </p>
+    }
+  }
+}

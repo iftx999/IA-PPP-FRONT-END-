@@ -34,6 +34,7 @@ const telas: Routes = [
   { path: 'admin/usuarios', title: 'Usuários · Aurora', loadComponent: () => import('./paginas/usuarios/usuarios').then((m) => m.Usuarios) },
   { path: 'admin/perfis', title: 'Perfis · Aurora', loadComponent: () => import('./paginas/perfis/perfis').then((m) => m.Perfis) },
   { path: 'admin/auditoria', title: 'Auditoria · Aurora', loadComponent: () => import('./paginas/auditoria/auditoria').then((m) => m.Auditoria) },
+  { path: 'admin/titular', title: 'Atendimento ao titular · Aurora', loadComponent: () => import('./paginas/titular/titular').then((m) => m.Titular) },
   { path: 'admin/integracoes', title: 'Integrações · Aurora', loadComponent: () => import('./paginas/integracoes/integracoes').then((m) => m.Integracoes) },
 ];
 

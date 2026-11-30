@@ -306,3 +306,22 @@ button.perigo { --mat-button-filled-container-color: var(--danger); --mat-button
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* Impressão (relatório do titular e afins): só o conteúdo da página, sem menu, topo nem botões. */
+@media print {
+  .lateral,
+  .topo,
+  .fundo-menu,
+  .pular-para-conteudo,
+  .nao-imprimir {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .cartao {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
