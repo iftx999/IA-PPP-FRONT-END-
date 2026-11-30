@@ -24,6 +24,18 @@ export function rotuloDaOrdem(status: string): { texto: string; tom: Tom } {
   return STATUS[status] ?? { texto: status, tom: 'neutro' };
 }
 
+const SITUACAO_DO_IMOVEL: Record<string, { texto: string; tom: Tom }> = {
+  LIGADO: { texto: 'Ligado', tom: 'ok' },
+  FACTIVEL: { texto: 'Factível', tom: 'atencao' },
+  CORTADO: { texto: 'Cortado', tom: 'perigo' },
+  POTENCIAL: { texto: 'Potencial', tom: 'neutro' },
+};
+
+/** Situação do imóvel na carga mensal (RN-01). */
+export function rotuloDaSituacao(situacao: string): { texto: string; tom: Tom } {
+  return SITUACAO_DO_IMOVEL[situacao] ?? { texto: situacao, tom: 'neutro' };
+}
+
 const AVISO: Record<string, string> = {
   ENVIADO: 'SMS enviado',
   REGISTRADO: 'Registrado, sem envio de SMS',

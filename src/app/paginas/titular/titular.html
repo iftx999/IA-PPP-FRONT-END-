@@ -149,7 +149,11 @@
               @for (s of r.situacoes; track s.competencia) {
                 <tr>
                   <td>{{ fmt.competenciaLonga(s.competencia) }}</td>
-                  <td>{{ s.situacao }}</td>
+                  <td>
+                    <aurora-selo [tom]="rotuloDaSituacao(s.situacao).tom">{{
+                      rotuloDaSituacao(s.situacao).texto
+                    }}</aurora-selo>
+                  </td>
                   <td>{{ s.motivoCorte ?? '—' }}</td>
                   <td>{{ s.unidadeNome }}</td>
                   <td>{{ s.fonte }}</td>

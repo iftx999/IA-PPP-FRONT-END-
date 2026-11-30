@@ -16,6 +16,7 @@ import {
   enderecoPorExtenso,
   resumoDoRelatorio,
   rotuloDaOrdem,
+  rotuloDaSituacao,
   rotuloDoAviso,
   tamanhoDoArquivo,
 } from './textos';
@@ -49,6 +50,7 @@ export class Titular {
   protected readonly enderecoPorExtenso = enderecoPorExtenso;
   protected readonly rotuloDaOrdem = rotuloDaOrdem;
   protected readonly rotuloDoAviso = rotuloDoAviso;
+  protected readonly rotuloDaSituacao = rotuloDaSituacao;
 
   protected readonly form = new FormGroup({
     matricula: new FormControl('', {

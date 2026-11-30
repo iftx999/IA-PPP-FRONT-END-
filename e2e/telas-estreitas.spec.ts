@@ -26,6 +26,7 @@ const ROTAS = [
   '/admin/usuarios',
   '/admin/perfis',
   '/admin/integracoes',
+  '/admin/titular',
 ];
 
 /** No celular (390px) o menu abre como gaveta e nenhuma tela rola para o lado (tabelas rolam dentro do cartão). */

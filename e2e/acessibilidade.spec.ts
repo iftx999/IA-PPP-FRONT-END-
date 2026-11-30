@@ -31,6 +31,7 @@ const TELAS = [
   '/admin/usuarios',
   '/admin/perfis',
   '/admin/integracoes',
+  '/admin/titular',
 ];
 
 /** Violações sérias ou críticas da tela, uma por linha (tela, regra, elementos e o detalhe do axe). */

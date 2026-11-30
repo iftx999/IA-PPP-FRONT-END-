@@ -1,5 +1,11 @@
 import type { RelatorioDoTitular } from '../../api/tipos';
-import { enderecoPorExtenso, resumoDoRelatorio, rotuloDaOrdem, tamanhoDoArquivo } from './textos';
+import {
+  enderecoPorExtenso,
+  resumoDoRelatorio,
+  rotuloDaOrdem,
+  rotuloDaSituacao,
+  tamanhoDoArquivo,
+} from './textos';
 
 const vazio: RelatorioDoTitular = {
   matricula: '2001002',
@@ -84,6 +90,7 @@ describe('textos do atendimento ao titular', () => {
 
   it('rotula status desconhecido sem quebrar e mostra tamanhos legíveis', () => {
     expect(rotuloDaOrdem('ENCERRADA')).toEqual({ texto: 'Encerrada', tom: 'ok' });
+    expect(rotuloDaSituacao('FACTIVEL')).toEqual({ texto: 'Factível', tom: 'atencao' });
     expect(rotuloDaOrdem('NOVO')).toEqual({ texto: 'NOVO', tom: 'neutro' });
     expect(tamanhoDoArquivo(500)).toBe('500 B');
     expect(tamanhoDoArquivo(2048)).toBe('2 KB');
