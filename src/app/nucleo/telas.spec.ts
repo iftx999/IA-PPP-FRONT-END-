@@ -1,4 +1,4 @@
-import { secoesPermitidas, telaInicial } from './telas';
+import { SECOES, recolhidasDeInicio, secoesPermitidas, telaInicial } from './telas';
 
 describe('Telas por permissão', () => {
   it('administrador vê tudo e entra no painel', () => {
@@ -17,8 +17,18 @@ describe('Telas por permissão', () => {
 
   it('equipe de campo entra em Minhas OS', () => {
     const campo = ['os:executar', 'dados_pessoais:ler', 'unidade:ler'];
-    expect(secoesPermitidas(campo).map((s) => s.titulo)).toEqual(['Campo', 'Administração']);
+    expect(secoesPermitidas(campo).map((s) => s.titulo)).toEqual(['Equipe de campo', 'Administração']);
     expect(telaInicial(campo)).toBe('/minhas-ordens');
+  });
+
+  it('só o menu grande começa com os cadastros recolhidos', () => {
+    expect(recolhidasDeInicio(SECOES)).toEqual(['Cadastros de campo', 'Administração']);
+    expect(recolhidasDeInicio(secoesPermitidas(['indicador:ler', 'unidade:ler']))).toEqual([]);
+  });
+
+  it('quem programa OS entra no Início', () => {
+    expect(telaInicial(['os:programar', 'unidade:ler'])).toBe('/inicio');
+    expect(telaInicial(['indicador:ler', 'os:programar'])).toBe('/inicio');
   });
 
   it('sem permissão de tela, entra no painel (que explica a falta de acesso)', () => {

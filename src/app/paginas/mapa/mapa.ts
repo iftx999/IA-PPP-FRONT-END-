@@ -16,7 +16,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterLink } from '@angular/router';
 import {
   type GeoJSONSource, Map as MapaLibre, type MapGeoJSONFeature, type MapMouseEvent, NavigationControl, ScaleControl,
-  type VectorTileSource, setWorkerUrl,
+  type VectorTileSource,
 } from 'maplibre-gl';
 import type { Point } from 'geojson';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
@@ -29,8 +29,10 @@ import { mensagemDeErro } from '../../nucleo/erro-api';
 import { competenciaLonga, data, percentual } from '../../nucleo/formato';
 import { FUNDO_DO_MAPA } from '../../nucleo/fundo-mapa';
 import { SessaoService } from '../../nucleo/sessao';
+import { prepararMaplibre } from '../../nucleo/maplibre';
 import { TemaService } from '../../nucleo/tema';
 import { SeloSituacao } from '../../ui/selo-situacao';
+import { Falha } from '../../ui/falha';
 import {
   CAMADAS_DO_GRUPO, CAMADAS_PADRAO, type Camadas, PREFIXO_AGRUPAMENTO, SITUACOES, SITUACOES_MUNICIPIO, areaVisivel,
   camadasDaAurora, colecoes, estiloBase, iconeAgrupamento, iconeCasa, iconeCasaAproximada, iconeEstacao, iconePino,
@@ -59,6 +61,7 @@ const LARGURA_IMAGEM = 2000;
 @Component({
   selector: 'aurora-mapa',
   imports: [
+    Falha,
     ReactiveFormsModule, RouterLink, MatButtonModule, MatCheckboxModule, MatDialogModule, MatFormFieldModule,
     MatInputModule, MatMenuModule, MatProgressSpinnerModule, MatSelectModule, MatTooltipModule, SeloSituacao,
   ],
@@ -322,8 +325,7 @@ export class Mapa {
   // ----- Mapa -----
 
   private criarMapa(recipiente: HTMLElement): void {
-    garantirEstilosDoMapa();
-    setWorkerUrl(new URL('/maplibre/maplibre-gl-worker.mjs', window.location.origin).href);
+    prepararMaplibre();
     const [lon, lat, zoom] = [this.lon(), this.lat(), this.zoom()];
     const vistaPedida = lon != null && lat != null && Math.abs(lon) <= 180 && Math.abs(lat) <= 90;
     this.enquadrado = vistaPedida;
@@ -605,16 +607,6 @@ export class Mapa {
       });
       mapa.triggerRepaint();
     });
-  }
-}
-
-function garantirEstilosDoMapa(): void {
-  if (!document.querySelector('link[data-maplibre]')) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'maplibre.css';
-    link.dataset['maplibre'] = '';
-    document.head.appendChild(link);
   }
 }
 

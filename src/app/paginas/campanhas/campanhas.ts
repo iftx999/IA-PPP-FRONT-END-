@@ -43,9 +43,16 @@ import { mensagemDeErro } from '../../nucleo/erro-api';
 import { filtrosNaUrl } from '../../nucleo/filtros';
 import { competenciaLonga, data, numero, percentual } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
-import { arvoreDeUnidades, filtrarUnidades, semAcento, subarvore, type OpcaoUnidade } from '../../nucleo/unidades-arvore';
+import {
+  arvoreDeUnidades,
+  filtrarUnidades,
+  semAcento,
+  subarvore,
+  type OpcaoUnidade,
+} from '../../nucleo/unidades-arvore';
 import { FiltroUnidade } from '../../ui/filtro-unidade';
 import { Selo } from '../../ui/selo';
+import { Falha } from '../../ui/falha';
 import {
   ROTULO_ACAO,
   ROTULO_ORIGEM,
@@ -73,6 +80,7 @@ interface AreaDaUrl {
 @Component({
   selector: 'aurora-campanhas',
   imports: [
+    Falha,
     ReactiveFormsModule,
     RouterLink,
     MatAutocompleteModule,
@@ -126,7 +134,9 @@ export class Campanhas {
     const acao = this.filtroAcao();
     const id = this.filtroUnidade();
     const unidades =
-      id && this.dadosUnidades.hasValue() ? new Set(subarvore(this.dadosUnidades.value(), id).map((u) => u.id)) : null;
+      id && this.dadosUnidades.hasValue()
+        ? new Set(subarvore(this.dadosUnidades.value(), id).map((u) => u.id))
+        : null;
     return this.dados
       .value()
       .filter(

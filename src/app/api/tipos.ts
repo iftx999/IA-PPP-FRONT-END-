@@ -92,6 +92,9 @@ export type Equipe = Esquemas['EquipeResponse'];
 export type TipoEquipe = Equipe['tipo'];
 export type PedidoEquipe = Esquemas['EquipeRequest'];
 export type PessoaParaEquipe = Esquemas['PessoaResponse'];
+export type OperacaoDaEquipe = Esquemas['OperacaoResponse'];
+export type OpcoesDaEquipe = Esquemas['OpcoesDaEquipeResponse'];
+export type ItemDoCatalogo = Esquemas['ItemDoCatalogoResponse'];
 export type Campanha = Esquemas['CampanhaResponse'];
 export type FunilCampanha = Esquemas['FunilResponse'];
 export type StatusCampanha = Campanha['status'];
@@ -105,12 +108,107 @@ export type PainelCampanha = Esquemas['PainelCampanhaResponse'];
 export type ProdutividadeEquipe = Esquemas['ProdutividadeResponse'];
 export type OrdemServico = Esquemas['OrdemServicoResponse'];
 export type PaginaOrdens = Esquemas['PaginaOrdensResponse'];
-export type TipoOrdem = OrdemServico['tipo'];
 export type StatusOrdem = OrdemServico['status'];
 export type Prioridade = OrdemServico['prioridade'];
 export type Conferencia = OrdemServico['conferencia'];
+export type AlvoOrdem = OrdemServico['alvo'];
+export type OrigemOrdem = OrdemServico['origem'];
 export type PedidoResultado = Esquemas['ResultadoRequest'];
 export type ResultadoOrdem = PedidoResultado['resultado'];
-export type MotivoResultado = NonNullable<PedidoResultado['motivo']>;
+export type PedidoJustificativa = Esquemas['JustificativaRequest'];
+export type MotivoDaOrdem = Esquemas['MotivoDaOrdemResponse'];
 export type PedidoDistribuicao = Esquemas['DistribuicaoRequest'];
 export type ResultadoDistribuicao = Esquemas['DistribuicaoResponse'];
+export type MotivoNaCampanha = Esquemas['MotivoResponse'];
+
+// Programação das OS (ADR 0044).
+export type OpcoesDasOrdens = Esquemas['OpcoesResponse'];
+export type ServicoParaOrdem = Esquemas['ServicoParaOrdemResponse'];
+export type PaginaOrdensGeral = Esquemas['PaginaResponse'];
+export type EquipeParaProgramar = Esquemas['EquipeParaProgramarResponse'];
+export type PedidoOrdensParaImoveis = Esquemas['ParaImoveisRequest'];
+export type PedidoOrdensParaTrechos = Esquemas['ParaTrechosRequest'];
+export type PedidoFaixa = Esquemas['FaixaRequest'];
+export type LadoDaFaixa = PedidoFaixa['lado'];
+export type PedidoLote = Esquemas['LoteRequest'];
+export type PreviaLote = Esquemas['PreviaLoteResponse'];
+export type ResultadoCriacaoOrdens = Esquemas['CriacaoResponse'];
+export type PedidoProgramacao = Esquemas['ProgramacaoRequest'];
+export type ResultadoProgramacao = Esquemas['ProgramacaoResponse'];
+export type Feriado = Esquemas['FeriadoResponse'];
+
+// Execução de campo (ADR 0045).
+export type ExecucaoDaOrdem = Esquemas['ExecucaoDaOrdemResponse'];
+export type EventoDaOrdem = Esquemas['EventoDaOrdemResponse'];
+export type AcaoDeCampo = EventoDaOrdem['tipo'];
+export type AnexoDaOrdem = Esquemas['AnexoDaOrdemResponse'];
+export type ParametroDaExecucao = Esquemas['ParametroDaExecucaoResponse'];
+export type ConflitoDeCampo = Esquemas['ConflitoResponse'];
+export type TipoConflito = ConflitoDeCampo['tipo'];
+export type PaginaConflitos = Esquemas['PaginaConflitosResponse'];
+export type PedidoDecisao = Esquemas['DecisaoRequest'];
+export type Dispositivo = Esquemas['DispositivoResponse'];
+
+// Catálogo de serviços de campo (ADR 0042).
+export type CatalogoServicos = Esquemas['CatalogoResponse'];
+export type Servico = Esquemas['ServicoResponse'];
+export type PedidoServico = Esquemas['ServicoRequest'];
+export type DefinicaoServico = Esquemas['DefinicaoDto'];
+export type ParametroServico = Esquemas['ParametroDto'];
+export type TipoParametro = ParametroServico['tipo'];
+export type AlvoServico = DefinicaoServico['alvo'];
+export type UnidadeMedida = DefinicaoServico['unidadeMedida'];
+/** ADR 0053: ação da OS em que o app pode exigir foto e observação. */
+export type FaseDaOrdem = NonNullable<DefinicaoServico['fasesComFoto']>[number];
+export type VersaoServico = Esquemas['VersaoResponse'];
+export type GrupoServico = Esquemas['GrupoResponse'];
+export type TipoVeiculo = Esquemas['VeiculoResponse'];
+export type PerfilRota = TipoVeiculo['perfilRota'];
+export type Habilidade = Esquemas['HabilidadeResponse'];
+export type MotivoCatalogo = Esquemas['MotivoDoCatalogoResponse'];
+export type TipoMotivo = MotivoCatalogo['tipo'];
+
+// Logradouros e trechos (ADR 0043).
+export type PaginaLogradouros = Esquemas['PaginaLogradourosResponse'];
+export type LogradouroResumo = Esquemas['LogradouroResponse'];
+export type DetalheLogradouro = Esquemas['DetalheLogradouroResponse'];
+export type TrechoLogradouro = Esquemas['TrechoResponse'];
+export type LadoTrecho = TrechoLogradouro['lado'];
+export type ImovelDoLogradouro = Esquemas['ImovelDoLogradouroResponse'];
+export type CoberturaEnderecos = Esquemas['CoberturaResponse'];
+export type ResultadoImportacaoLogradouro = Esquemas['ResultadoImportacaoResponse'];
+export type ImportacaoLogradouro = Esquemas['ImportacaoResponse'];
+export type Roteirizacao = Esquemas['RoteirizacaoResponse'];
+export type SituacaoRoteirizacao = Roteirizacao['situacao'];
+export type RotaDaEquipe = Esquemas['RotaDaEquipeResponse'];
+export type ParadaDaRota = Esquemas['ParadaDaRotaResponse'];
+export type OsSemRota = Esquemas['OsSemRotaResponse'];
+export type MotivoSemRota = OsSemRota['motivo'];
+export type CandidatasDaRota = Esquemas['CandidatasResponse'];
+export type OrdemCandidata = Esquemas['OrdemCandidataResponse'];
+export type EquipeCandidata = Esquemas['EquipeCandidataResponse'];
+
+// Operação do dia (J12, J7; ADR 0049).
+export type MapaDoDia = Esquemas['MapaDoDiaResponse'];
+export type EquipeNoDia = Esquemas['EquipeNoDiaResponse'];
+export type OrdemNoDia = Esquemas['OrdemNoDiaResponse'];
+export type IndicadoresDaOperacao = Esquemas['IndicadoresResponse'];
+export type PrazoDoServico = Esquemas['PrazoDoServicoResponse'];
+export type SugestaoReotimizacao = Esquemas['SugestaoReotimizacaoResponse'];
+export type ResumoDasSugestoes = Esquemas['ResumoDasSugestoesResponse'];
+
+// Aviso de chegada (ADR 0052).
+export type ResumoDeContatos = Esquemas['ResumoDeContatosResponse'];
+export type ImportacaoDeContatos = Esquemas['ImportacaoDeContatosResponse'];
+export type ResumoDeDebitos = Esquemas['ResumoDeDebitosResponse'];
+export type ImportacaoDeDebitos = Esquemas['ImportacaoDeDebitosResponse'];
+export type ImpressaoDeDebito = Esquemas['ImpressaoDeDebitoWebResponse'];
+export type RecebedorPix = Esquemas['RecebedorPixResponse'];
+export type RecebedorPixPedido = Esquemas['RecebedorPixRequest'];
+export type TipoChavePix = RecebedorPix['tipoChave'];
+export type ResumoOrdens = Esquemas['ResumoOrdensResponse'];
+export type PedidoCancelamento = Esquemas['CancelamentoRequest'];
+export type ResultadoCancelamento = Esquemas['CancelamentoResponse'];
+
+/** Atendimento ao titular (ADR 0041 do back-end). */
+export type RelatorioDoTitular = Esquemas['RelatorioDoTitularResponse'];

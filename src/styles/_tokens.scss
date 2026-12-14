@@ -3,12 +3,15 @@
   --bg-0: #051313; --bg-1: #081018; --bg-2: #0c181c; --bg-3: #12212a; --line: #1c2e36;
   --text-1: #e8f0ee; --text-2: #b4c1c3;
   // WCAG AA (4,5:1) também sobre --bg-3 e nos selos (axe nos E2E).
-  --text-3: #7a8d93;
+  --text-3: #93a5ab;
   --accent: #4ad7bc; --accent-2: #1acbd8; --accent-3: #2c9aeb;
   --accent-glow: rgba(74, 215, 188, .35);
   --on-accent: #04201b;
   --ok: #3de693; --warn: #ecc32a; --danger: #ec8087; --danger-soft: #ee7a62; --neutral: #86929e;
   --net-confirmed: #43c3c5; --net-presumed: #e0c573;
+  // Rotas da roteirização (ADR 0046): uma cor por equipe, distintas entre si sobre o mapa escuro.
+  --rota-1: #4ad7bc; --rota-2: #f2a65a; --rota-3: #8fa8ff; --rota-4: #f07ca8;
+  --rota-5: #e6d35c; --rota-6: #6fd36f; --rota-7: #c792ea; --rota-8: #5cc8f2;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
   --radius-s: 8px; --radius-m: 14px; --radius-l: 20px;
@@ -21,22 +24,26 @@
   --font-data: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --fs-kpi: 4.5rem; --fs-h1: 1.75rem; --fs-h2: 1.125rem;
-  --fs-body: .9375rem; --fs-small: .8125rem; --fs-label: .6875rem;
+  --fs-body: .9375rem; --fs-small: .875rem; --fs-label: .8125rem;
+  // Só para rótulos em caixa-alta espaçada; nenhum texto fica abaixo de 12 px.
+  --fs-caixa-alta: .75rem;
 
   --logo-gradiente: conic-gradient(from 210deg, #1acbd8, #2c9aeb, #4ad7bc, #1acbd8);
-  --sidebar-largura: 220px;
+  --sidebar-largura: 248px;
 
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
   --bg-0: #e9f1ef; --bg-1: #f4f8f7; --bg-2: #ffffff; --bg-3: #e9f1ef; --line: #d3e0dd;
-  --text-1: #0b1a1f; --text-2: #3d5359; --text-3: #5b6f74;
+  --text-1: #0b1a1f; --text-2: #3d5359; --text-3: #4b5e63;
   // Tons escurecidos para servir também de texto sobre fundo claro e nos selos (WCAG AA 4,5:1).
   --accent: #0a6b5b;
   --accent-glow: rgba(10, 107, 91, .25);
   --ok: #176038; --warn: #6a5813; --danger: #8b3a3f; --neutral: #58636e;
   --on-accent: #ffffff;
+  --rota-1: #0a6b5b; --rota-2: #b85a00; --rota-3: #3b55c9; --rota-4: #b8336a;
+  --rota-5: #7a6a00; --rota-6: #2e7d32; --rota-7: #7b3fb0; --rota-8: #0b6fa4;
   --shadow-card: 0 8px 30px rgba(11, 26, 31, .08);
   color-scheme: light;
 }

@@ -1,0 +1,153 @@
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  .busca {
+    flex: 1 1 200px;
+  }
+  .filtro {
+    width: 156px;
+  }
+  .filtro.curto {
+    width: 190px;
+  }
+}
+.filtro-lote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+.tabela {
+  .selecao {
+    width: 48px;
+    padding-right: 0;
+  }
+  tr.selecionada td {
+    background: var(--accent-soft, color-mix(in srgb, var(--accent) 8%, transparent));
+  }
+  @media (max-width: 860px) {
+    table {
+      min-width: 980px;
+    }
+  }
+  .bloco {
+    display: block;
+    font-family: var(--font-ui);
+  }
+  .alerta {
+    color: var(--danger);
+  }
+}
+.acoes-linha {
+  white-space: nowrap;
+  text-align: right;
+}
+.formulario {
+  display: grid;
+  gap: var(--space-4);
+}
+.erro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-small);
+}
+.acoes-topo .com-pendencia {
+  border-color: var(--danger);
+}
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin-left: var(--space-1);
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: var(--bg-2);
+  font-family: var(--font-data);
+  font-size: var(--fs-small);
+}
+
+.contador-filtros {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 var(--fs-caixa-alta) var(--font-ui);
+}
+.barra-selecao {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-m);
+  background: var(--bg-3);
+  box-shadow: var(--shadow-card);
+}
+.quantas {
+  flex: 1;
+  font-weight: 600;
+}
+
+// Celular: cada OS vira um cartão (a tabela rolando para o lado escondia prazo e situação). Fica no fim para valer sobre
+// as larguras acima.
+@media (max-width: 640px) {
+  .tabela table {
+    min-width: 0;
+  }
+  .tabela {
+    overflow: visible;
+    table,
+    tbody {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-2) var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border-bottom: var(--border);
+    }
+    td {
+      padding: 0;
+      border: 0;
+      grid-column: 2 / -1;
+    }
+    td.selecao {
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
+    }
+    td.dado {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    td.acoes-linha {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+}

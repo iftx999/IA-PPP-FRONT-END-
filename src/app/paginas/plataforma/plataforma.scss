@@ -27,8 +27,8 @@ h1 { margin: 0; font: 700 var(--fs-h1) var(--font-display); }
 }
 .aviso { display: grid; gap: var(--space-2); max-width: 520px; p { margin: 0; } button { justify-self: start; } }
 .tabela { padding: 0; overflow: auto; table { width: 100%; } }
-.mat-column-situacao { width: 220px; }
-.mat-column-usuarios { width: 260px; }
+.mat-column-situacao { width: 140px; }
+.mat-column-usuarios { width: 360px; }
 .mat-column-criado { width: 130px; color: var(--text-2); }
 .mat-column-acoes { width: 56px; text-align: right; }
 .cliente { display: flex; align-items: center; gap: var(--space-3); padding: 6px 0; }
@@ -42,7 +42,7 @@ h1 { margin: 0; font: 700 var(--fs-h1) var(--font-display); }
 .codigo { color: var(--text-3); font-size: var(--fs-small); }
 .nota { display: block; color: var(--text-3); font-size: var(--fs-label); }
 .cheio { color: var(--danger); font-weight: 600; }
-tr.inativo { opacity: .6; }
+// O selo já diz "Inativo"; apagar a linha inteira deixava o texto ilegível.
 .sem-resultado { padding: var(--space-5); text-align: center; color: var(--text-2); }
 .limites {
   margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2);

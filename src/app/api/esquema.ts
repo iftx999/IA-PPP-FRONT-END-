@@ -132,6 +132,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/recebedores-pix/{unidade}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['gravar'];
+    post?: never;
+    delete: operations['remover'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/plataforma/clientes/{id}': {
     parameters: {
       query?: never;
@@ -174,7 +190,23 @@ export interface paths {
     get?: never;
     put: operations['alterar_2'];
     post?: never;
-    delete: operations['remover'];
+    delete: operations['remover_1'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{id}/resultado': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['encerrar'];
+    post?: never;
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -188,7 +220,39 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    put: operations['registrar'];
+    put: operations['encerrar_1'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['detalhe'];
+    put: operations['corrigir'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/trechos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['corrigirTrecho'];
     post?: never;
     delete?: never;
     options?: never;
@@ -254,7 +318,7 @@ export interface paths {
     get?: never;
     put: operations['definir_1'];
     post?: never;
-    delete: operations['remover_1'];
+    delete: operations['remover_2'];
     options?: never;
     head?: never;
     patch?: never;
@@ -276,6 +340,102 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/catalogo/veiculos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['alterarVeiculo'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/servicos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['alterar_5'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/motivos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['alterarMotivo'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/habilidades/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['alterarHabilidade'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/grupos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['alterarGrupo'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/anexos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['anexo'];
+    put: operations['enviarParte'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/campanhas/ordens/{ordem}/resultado': {
     parameters: {
       query?: never;
@@ -284,7 +444,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    put: operations['registrar_1'];
+    put: operations['registrar'];
     post?: never;
     delete?: never;
     options?: never;
@@ -388,7 +548,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v1/plataforma/clientes': {
+  '/api/v1/titulares/relatorio': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['relatorioDoTitular'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/titulares/fotos/{foto}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['fotoDoTitular'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/roteirizacoes': {
     parameters: {
       query?: never;
       header?: never;
@@ -396,6 +588,86 @@ export interface paths {
       cookie?: never;
     };
     get: operations['listar_2'];
+    put?: never;
+    post: operations['calcular'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/roteirizacoes/{id}/recalcular': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['recalcular'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/roteirizacoes/{id}/publicar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['publicar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/roteirizacoes/{id}/descartar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['descartar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/roteirizacoes/reotimizar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['reotimizar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/plataforma/clientes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listar_3'];
     put?: never;
     post: operations['criar_1'];
     delete?: never;
@@ -443,9 +715,185 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_3'];
+    get: operations['listar_4'];
     put?: never;
     post: operations['criar_2'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{id}/cancelar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cancelar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/trechos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['paraTrechos'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/programar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['programar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/lotes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['lote'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/lotes/previa': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['previaLote'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/imoveis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['paraImoveis'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/conflitos/{id}/decisao': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['decidir'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/cancelar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cancelarVarias'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/sugestoes/{id}/ignorar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['ignorar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/sugestoes/{id}/aceitar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['aceitar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/minhas-ordens/{id}/devolver': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['devolver'];
     delete?: never;
     options?: never;
     head?: never;
@@ -459,7 +907,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_4'];
+    get: operations['listar_5'];
     put?: never;
     post: operations['criar_3'];
     delete?: never;
@@ -477,7 +925,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations['encerrar'];
+    post: operations['encerrar_2'];
     delete?: never;
     options?: never;
     head?: never;
@@ -491,7 +939,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_5'];
+    get: operations['listar_6'];
     put?: never;
     post: operations['criar_4'];
     delete?: never;
@@ -510,6 +958,38 @@ export interface paths {
     get?: never;
     put?: never;
     post: operations['exportar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/importacoes/trechos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['importarTrechos'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/importacoes/enderecos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['importarEnderecos'];
     delete?: never;
     options?: never;
     head?: never;
@@ -587,9 +1067,41 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_6'];
+    get: operations['listar_7'];
     put?: never;
     post: operations['cadastrar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/dispositivos/{id}/revogar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['revogar_1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/debitos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo'];
+    put?: never;
+    post: operations['importar'];
     delete?: never;
     options?: never;
     head?: never;
@@ -603,7 +1115,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_7'];
+    get: operations['listar_8'];
     put?: never;
     post: operations['criar_6'];
     delete?: never;
@@ -708,6 +1220,262 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/contatos-dos-imoveis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo_1'];
+    put?: never;
+    post: operations['importar_1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/veiculos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cadastrarVeiculo'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/servicos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cadastrar_1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/motivos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cadastrarMotivo'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/habilidades': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cadastrarHabilidade'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/grupos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cadastrarGrupo'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/feriados': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['doAno'];
+    put?: never;
+    post: operations['cadastrar_2'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/rota/confirmacao': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['confirmar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/posicoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['posicoes'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/ordens/{os}/impressoes-de-debito': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['registrarImpressao'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/ordens/{os}/aviso-de-chegada': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['avisarChegada'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/jornada/inicio': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['iniciarJornada'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/jornada/fim': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['encerrarJornada'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/eventos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['eventos'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/dispositivo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['cadastrar_3'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/dispositivo/apagado': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['apagado'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/campanhas': {
     parameters: {
       query?: never;
@@ -715,7 +1483,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_8'];
+    get: operations['listar_9'];
     put?: never;
     post: operations['criar_7'];
     delete?: never;
@@ -733,7 +1501,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations['encerrar_1'];
+    post: operations['encerrar_3'];
     delete?: never;
     options?: never;
     head?: never;
@@ -765,7 +1533,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations['cancelar'];
+    post: operations['cancelar_1'];
     delete?: never;
     options?: never;
     head?: never;
@@ -948,6 +1716,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/roteirizacoes/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['buscar_1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/roteirizacoes/candidatas': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['candidatas'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/recebedores-pix': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listar_10'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/publico/clientes/{codigo}': {
     parameters: {
       query?: never;
@@ -1028,6 +1844,230 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/ordens': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listar_11'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{os}/impressoes-de-debito': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['impressoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['buscar_2'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{id}/execucao': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['execucao'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{id}/anexos/{anexo}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['foto'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/resumo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo_2'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/opcoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['opcoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/exportacao.csv': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['exportar_2'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/equipes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['equipes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/conflitos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['conflitos'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/sugestoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['sugestoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/sugestoes/resumo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo_3'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/indicadores': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['indicadores'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/operacao/dia': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['mapa'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/minhas-ordens': {
     parameters: {
       query?: never;
@@ -1035,7 +2075,23 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_9'];
+    get: operations['listar_12'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/minhas-ordens/motivos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['motivos'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1108,6 +2164,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/logradouros': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['buscar_3'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/{id}/imoveis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['imoveis_1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/importacoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['importacoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/logradouros/cobertura': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['cobertura'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/integracoes/fontes/{id}/execucoes': {
     parameters: {
       query?: never;
@@ -1131,7 +2251,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_10'];
+    get: operations['listar_13'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1147,7 +2267,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['exportar_2'];
+    get: operations['exportar_3'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1188,6 +2308,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/equipes/opcoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['opcoes_1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/dispositivos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listar_14'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/contratos/{id}': {
     parameters: {
       query?: never;
@@ -1211,7 +2363,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_11'];
+    get: operations['listar_15'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1252,6 +2404,86 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/catalogo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['completo'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/servicos/{id}/versoes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['versoes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/rota': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['rota'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/jornada': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['pacote'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/equipes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['equipes_1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/campanhas/{id}': {
     parameters: {
       query?: never;
@@ -1276,6 +2508,22 @@ export interface paths {
       cookie?: never;
     };
     get: operations['ordens'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campanhas/motivos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['motivos_1'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1339,7 +2587,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['eventos'];
+    get: operations['eventos_1'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1355,7 +2603,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['exportar_3'];
+    get: operations['exportar_4'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1435,7 +2683,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_12'];
+    get: operations['listar_16'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1451,7 +2699,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo'];
+    get: operations['resumo_4'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1502,7 +2750,7 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    delete: operations['remover_2'];
+    delete: operations['remover_3'];
     options?: never;
     head?: never;
     patch?: never;
@@ -1519,6 +2767,22 @@ export interface paths {
     put?: never;
     post?: never;
     delete: operations['encerrarSessoes_1'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/catalogo/feriados/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['remover_4'];
     options?: never;
     head?: never;
     patch?: never;
@@ -1606,6 +2870,27 @@ export interface components {
       /** Format: int64 */
       totalExpurgado?: number;
     };
+    RecebedorPixRequest: {
+      /** @enum {string} */
+      tipoChave: 'CPF' | 'CNPJ' | 'EMAIL' | 'TELEFONE' | 'ALEATORIA';
+      chave: string;
+      nome: string;
+      cidade: string;
+      dominioPsp: string | null;
+    };
+    RecebedorPixResponse: {
+      /** Format: uuid */
+      unidadeId: string;
+      unidadeNome: string;
+      /** @enum {string} */
+      tipoChave: 'CPF' | 'CNPJ' | 'EMAIL' | 'TELEFONE' | 'ALEATORIA';
+      chave: string;
+      nome: string;
+      cidade: string;
+      dominioPsp: string | null;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
     AlteracaoClienteRequest: {
       nome: string;
       ativo: boolean;
@@ -1642,80 +2927,142 @@ export interface components {
     };
     ResultadoRequest: {
       /** @enum {string} */
-      resultado: 'EXECUTADA' | 'RECUSADA' | 'REAGENDADA' | 'INVIAVEL';
-      /** @enum {string|null} */
-      motivo:
-        | 'SEM_INTERESSE'
-        | 'CUSTO_DA_LIGACAO'
-        | 'SOLUCAO_PROPRIA'
-        | 'DEBITO_PENDENTE'
-        | 'SEM_REDE_NA_RUA'
-        | 'IMOVEL_ABAIXO_DA_REDE'
-        | 'IMOVEL_DESOCUPADO'
-        | 'OUTRO'
-        | null;
+      resultado: 'EXECUTADA' | 'NAO_EXECUTADA';
+      /** Format: uuid */
+      motivoId: string | null;
       observacao: string | null;
-      /** Format: date */
-      reagendadaPara: string | null;
+      quantidadeExecutada: number | null;
     };
     OrdemServicoResponse: {
       /** Format: uuid */
       id: string;
-      /** Format: uuid */
-      campanhaId: string;
-      campanhaNome: string;
-      /** Format: int32 */
+      /** Format: int64 */
       numero: number;
-      matricula: string;
+      /** Format: uuid */
+      servicoId: string;
+      servicoCodigo: string;
+      servicoNome: string;
+      /** Format: int32 */
+      servicoVersao: number;
+      unidadeMedida: string;
+      /** @enum {string} */
+      alvo: 'IMOVEL' | 'TRECHO';
+      /** @enum {string} */
+      origem: 'CAMPANHA' | 'AVULSA' | 'LOTE';
+      matricula: string | null;
+      /** Format: uuid */
+      trechoId: string | null;
+      trechoCodigo: string | null;
+      /** Format: uuid */
+      logradouroId: string | null;
+      logradouroNome: string | null;
+      numeroImovel: string | null;
+      complemento: string | null;
       /** Format: uuid */
       unidadeId: string;
       unidadeNome: string;
+      /** Format: uuid */
+      campanhaId: string | null;
+      campanhaNome: string | null;
+      /** Format: uuid */
+      loteId: string | null;
+      situacaoNaCriacao: string | null;
       /** @enum {string} */
-      tipo: 'VISTORIA' | 'LIGACAO_NOVA' | 'RELIGACAO' | 'NOTIFICACAO';
-      situacaoNaCriacao: string;
-      /** @enum {string} */
-      prioridade: 'ALTA' | 'MEDIA' | 'BAIXA';
-      /** Format: date */
-      prazo: string;
+      prioridade: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+      /** Format: date-time */
+      prazoEm: string;
+      instrucoes: string | null;
+      quantidadePrevista: number;
       /** Format: uuid */
       equipeId: string | null;
       equipeNome: string | null;
+      /** Format: date */
+      dataProgramada: string | null;
       /** Format: date-time */
       enviadaEm: string | null;
       /** @enum {string} */
       status:
         | 'PLANEJADA'
-        | 'EM_CAMPO'
-        | 'REAGENDADA'
-        | 'EXECUTADA'
-        | 'RECUSADA'
-        | 'INVIAVEL'
+        | 'PROGRAMADA'
+        | 'EM_EXECUCAO'
+        | 'PARALISADA'
+        | 'DEVOLVIDA'
+        | 'ENCERRADA'
         | 'CANCELADA';
       /** @enum {string|null} */
-      motivo:
-        | 'SEM_INTERESSE'
-        | 'CUSTO_DA_LIGACAO'
-        | 'SOLUCAO_PROPRIA'
-        | 'DEBITO_PENDENTE'
-        | 'SEM_REDE_NA_RUA'
-        | 'IMOVEL_ABAIXO_DA_REDE'
-        | 'IMOVEL_DESOCUPADO'
-        | 'OUTRO'
-        | null;
+      resultado: 'EXECUTADA' | 'NAO_EXECUTADA' | null;
+      /** Format: uuid */
+      motivoId: string | null;
+      motivoNome: string | null;
       observacao: string | null;
-      /** Format: date */
-      reagendadaPara: string | null;
+      quantidadeExecutada: number | null;
       /** Format: date-time */
       resultadoEm: string | null;
       resultadoPor: string | null;
+      /** Format: date-time */
+      movimentadaEm: string | null;
+      movimentadaPor: string | null;
       /** @enum {string} */
       conferencia: 'NAO_SE_APLICA' | 'PENDENTE' | 'CONFIRMADA' | 'DIVERGENTE';
       confirmadaEm: string | null;
       atrasada: boolean;
+      /** Format: date-time */
+      criadaEm: string;
+      criadaPor: string | null;
       /** Format: double */
       latitude: number | null;
       /** Format: double */
       longitude: number | null;
+      /** Format: int32 */
+      sequenciaRota: number | null;
+    };
+    LogradouroRequest: {
+      tipo: string | null;
+      nome: string;
+      bairro: string | null;
+    };
+    DetalheLogradouroResponse: {
+      logradouro: components['schemas']['LogradouroResponse'];
+      trechos: components['schemas']['TrechoResponse'][];
+    };
+    LogradouroResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      unidadeId: string;
+      unidadeNome: string;
+      codigo: string;
+      tipo: string | null;
+      nome: string;
+      bairro: string | null;
+      /** Format: int64 */
+      trechos: number;
+      extensaoM: number;
+      /** Format: int64 */
+      imoveis: number;
+    };
+    TrechoResponse: {
+      /** Format: uuid */
+      id: string;
+      codigo: string;
+      extensaoM: number;
+      /** Format: int32 */
+      numeroInicial: number | null;
+      /** Format: int32 */
+      numeroFinal: number | null;
+      /** @enum {string} */
+      lado: 'PAR' | 'IMPAR' | 'AMBOS';
+      /** Format: int64 */
+      imoveis: number;
+      coordenadas: number[][];
+    };
+    TrechoRequest: {
+      /** Format: int32 */
+      numeroInicial: number | null;
+      /** Format: int32 */
+      numeroFinal: number | null;
+      /** @enum {string} */
+      lado: 'PAR' | 'IMPAR' | 'AMBOS';
     };
     FonteRequest: {
       nome: string;
@@ -1727,6 +3074,12 @@ export interface components {
       atrasoMaximoHoras: number;
       ativo: boolean;
     };
+    BaseDaEquipeDto: {
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+    };
     EquipeRequest: {
       /** Format: uuid */
       unidadeId: string;
@@ -1736,6 +3089,19 @@ export interface components {
       empresa: string | null;
       ativa: boolean;
       membros: string[];
+      operacao: components['schemas']['OperacaoRequest'] | null;
+    };
+    OperacaoRequest: {
+      base: components['schemas']['BaseDaEquipeDto'] | null;
+      /** Format: time-local */
+      jornadaInicio: string;
+      /** Format: time-local */
+      jornadaFim: string;
+      /** Format: int32 */
+      pausaMin: number;
+      /** Format: uuid */
+      tipoVeiculoId: string | null;
+      habilidades: string[];
     };
     EquipeResponse: {
       /** Format: uuid */
@@ -1751,6 +3117,7 @@ export interface components {
       membros: components['schemas']['MembroResponse'][];
       /** Format: int64 */
       ordensEmCampo: number;
+      operacao: components['schemas']['OperacaoResponse'];
     };
     MembroResponse: {
       /** Format: uuid */
@@ -1758,6 +3125,18 @@ export interface components {
       nome: string;
       email: string;
       ativo: boolean;
+    };
+    OperacaoResponse: {
+      base: components['schemas']['BaseDaEquipeDto'] | null;
+      /** Format: time-local */
+      jornadaInicio: string;
+      /** Format: time-local */
+      jornadaFim: string;
+      /** Format: int32 */
+      pausaMin: number;
+      /** Format: uuid */
+      tipoVeiculoId: string | null;
+      habilidades: string[];
     };
     ItemRequest: {
       /** @enum {string} */
@@ -1866,6 +3245,153 @@ export interface components {
       cumpridoEm: string;
       cumpridoPor: string | null;
     };
+    VeiculoRequest: {
+      codigo: string | null;
+      nome: string;
+      /** @enum {string} */
+      perfilRota: 'MOTO' | 'CARRO' | 'CAMINHAO';
+      ativo: boolean;
+    };
+    VeiculoResponse: {
+      /** Format: uuid */
+      id: string;
+      codigo: string;
+      nome: string;
+      /** @enum {string} */
+      perfilRota: 'MOTO' | 'CARRO' | 'CAMINHAO';
+      ativo: boolean;
+    };
+    CondicaoDto: {
+      chave: string;
+      valor: string;
+    };
+    DefinicaoDto: {
+      nome: string;
+      descricao: string | null;
+      /** @enum {string} */
+      unidadeMedida: 'UN' | 'M' | 'M2' | 'M3';
+      /** @enum {string} */
+      alvo: 'IMOVEL' | 'TRECHO' | 'AMBOS';
+      tempoPadraoMin: number;
+      tempoPorUnidade: boolean;
+      prazos: components['schemas']['PrazosDto'];
+      /** Format: uuid */
+      tipoVeiculoId: string | null;
+      /** Format: uuid */
+      habilidadeId: string | null;
+      conferidoPelaCarga: boolean;
+      fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[] | null;
+      fasesComObservacao: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[] | null;
+      parametros: components['schemas']['ParametroDto'][];
+    };
+    ParametroDto: {
+      chave: string;
+      rotulo: string;
+      ajuda: string | null;
+      /** @enum {string} */
+      tipo:
+        | 'INTEIRO'
+        | 'DECIMAL'
+        | 'TEXTO'
+        | 'LISTA'
+        | 'LISTA_MULTIPLA'
+        | 'SIM_NAO'
+        | 'DATA_HORA'
+        | 'FOTO';
+      obrigatorio: boolean;
+      minimo: number | null;
+      maximo: number | null;
+      unidade: string | null;
+      opcoes: string[] | null;
+      condicao: components['schemas']['CondicaoDto'] | null;
+    };
+    PrazosDto: {
+      /** Format: int32 */
+      emergencialHoras: number;
+      /** Format: int32 */
+      altaDias: number;
+      /** Format: int32 */
+      mediaDias: number;
+      /** Format: int32 */
+      baixaDias: number;
+    };
+    ServicoRequest: {
+      /** Format: uuid */
+      grupoId: string;
+      codigo: string | null;
+      ativo: boolean;
+      definicao: components['schemas']['DefinicaoDto'];
+    };
+    ServicoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      grupoId: string;
+      codigo: string;
+      ativo: boolean;
+      /** Format: int32 */
+      versao: number;
+      /** Format: date-time */
+      atualizadoEm: string;
+      definicao: components['schemas']['DefinicaoDto'];
+    };
+    MotivoRequest: {
+      /** @enum {string} */
+      tipo: 'PARALISACAO' | 'DEVOLUCAO' | 'NAO_EXECUCAO' | 'CANCELAMENTO';
+      codigo: string | null;
+      nome: string;
+      exigeObservacao: boolean;
+      /** Format: uuid */
+      servicoId: string | null;
+      ativo: boolean;
+    };
+    MotivoDoCatalogoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      tipo: 'PARALISACAO' | 'DEVOLUCAO' | 'NAO_EXECUCAO' | 'CANCELAMENTO';
+      codigo: string;
+      nome: string;
+      exigeObservacao: boolean;
+      /** Format: uuid */
+      servicoId: string | null;
+      ativo: boolean;
+    };
+    ItemDoCatalogoRequest: {
+      codigo: string | null;
+      nome: string;
+      ativo: boolean;
+    };
+    HabilidadeResponse: {
+      /** Format: uuid */
+      id: string;
+      codigo: string;
+      nome: string;
+      ativo: boolean;
+    };
+    GrupoResponse: {
+      /** Format: uuid */
+      id: string;
+      codigo: string;
+      nome: string;
+      ativo: boolean;
+      /** Format: int64 */
+      servicos: number;
+    };
+    AnexoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      parametro: string | null;
+      tipoMidia: string;
+      /** Format: int32 */
+      tamanho: number;
+      /** Format: int32 */
+      recebido: number;
+      situacao: string;
+      recusa: string | null;
+    };
     AvaliacaoRequest: {
       /** Format: int32 */
       avaliacao: number;
@@ -1901,6 +3427,217 @@ export interface components {
       /** Format: uuid */
       id: string;
     };
+    PedidoDoTitularRequest: {
+      matricula: string;
+      protocolo: string;
+    };
+    RelatorioDoTitularResponse: {
+      matricula: string;
+      protocolo: string;
+      /** Format: date-time */
+      emitidoEm: string;
+      encontrado: boolean;
+      situacoes: components['schemas']['TitularSituacaoResponse'][];
+      localizacao: components['schemas']['TitularLocalizacaoResponse'] | null;
+      endereco: components['schemas']['TitularEnderecoResponse'] | null;
+      contato: components['schemas']['TitularContatoResponse'] | null;
+      ordens: components['schemas']['TitularOrdemResponse'][];
+      avisosDeChegada: components['schemas']['TitularAvisoResponse'][];
+      debito: components['schemas']['TitularDebitoResponse'] | null;
+    };
+    TitularAvisoResponse: {
+      /** Format: int64 */
+      numeroDaOrdem: number;
+      situacao: string;
+      finalTelefone: string;
+      /** Format: int32 */
+      minutos: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    TitularContatoResponse: {
+      finalTelefone: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    TitularDebitoResponse: {
+      nomeTitular: string;
+      total: number;
+      /** Format: date-time */
+      posicaoEm: string;
+      faturas: components['schemas']['TitularFaturaResponse'][];
+      /** Format: int32 */
+      impressoes: number;
+    };
+    TitularEnderecoResponse: {
+      tipo: string | null;
+      logradouro: string;
+      bairro: string | null;
+      numero: string | null;
+      complemento: string | null;
+      unidadeNome: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    TitularFaturaResponse: {
+      referencia: string;
+      /** Format: date */
+      vencimento: string;
+      valor: number;
+    };
+    TitularFotoResponse: {
+      /** Format: uuid */
+      id: string;
+      parametro: string | null;
+      tipoMidia: string;
+      /** Format: int32 */
+      tamanho: number;
+      /** Format: date-time */
+      tiradaEm: string;
+    };
+    TitularLocalizacaoResponse: {
+      /** Format: double */
+      longitude: number;
+      /** Format: double */
+      latitude: number;
+      origem: string;
+      precisao: string;
+      unidadeNome: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    TitularOrdemResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int64 */
+      numero: number;
+      campanha: string | null;
+      servico: string;
+      status: string;
+      /** Format: date-time */
+      prazo: string;
+      equipe: string | null;
+      motivo: string | null;
+      observacao: string | null;
+      /** Format: date-time */
+      resultadoEm: string | null;
+      /** Format: date-time */
+      criadaEm: string;
+      fotos: components['schemas']['TitularFotoResponse'][];
+    };
+    TitularSituacaoResponse: {
+      competencia: string;
+      situacao: string;
+      motivoCorte: string | null;
+      unidadeNome: string;
+      fonte: string;
+      /** Format: date-time */
+      atualizadoEm: string;
+    };
+    RoteirizacaoRequest: {
+      /** Format: uuid */
+      unidadeId: string;
+      /** Format: date */
+      data: string;
+      equipes: string[];
+      ordens: string[];
+    };
+    OsSemRotaResponse: {
+      /** Format: uuid */
+      ordemServicoId: string;
+      /** Format: int64 */
+      numero: number;
+      servicoNome: string;
+      prioridade: string;
+      /** @enum {string} */
+      motivo: 'JORNADA' | 'HABILIDADE' | 'VEICULO' | 'AREA' | 'SEM_LOCAL';
+    };
+    ParadaDaRotaResponse: {
+      /** Format: uuid */
+      ordemServicoId: string;
+      /** Format: int64 */
+      numero: number;
+      servicoNome: string;
+      prioridade: string;
+      /** Format: int32 */
+      ordem: number;
+      /** Format: date-time */
+      chegadaPrevista: string;
+      /** Format: date-time */
+      saidaPrevista: string;
+      /** Format: double */
+      kmAte: number;
+      /** Format: int32 */
+      minutosAte: number;
+      fixada: boolean;
+      atrasa: boolean;
+      local: components['schemas']['PontoDaRotaDto'] | null;
+    };
+    PontoDaRotaDto: {
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+    };
+    RotaDaEquipeResponse: {
+      /** Format: uuid */
+      equipeId: string;
+      equipeNome: string;
+      partida: components['schemas']['PontoDaRotaDto'] | null;
+      /** Format: date-time */
+      inicio: string;
+      /** Format: date-time */
+      fimPrevisto: string;
+      /** Format: double */
+      km: number;
+      /** Format: int32 */
+      minutosDeslocamento: number;
+      /** Format: int32 */
+      minutosServico: number;
+      tracado: number[][][];
+      paradas: components['schemas']['ParadaDaRotaResponse'][];
+    };
+    RoteirizacaoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      unidadeId: string;
+      unidadeNome: string;
+      /** Format: date */
+      data: string;
+      /** @enum {string} */
+      origem: 'PREVIA' | 'JORNADA' | 'REOTIMIZACAO';
+      /** @enum {string} */
+      situacao: 'CALCULANDO' | 'PRONTA' | 'FALHOU' | 'PUBLICADA' | 'DESCARTADA';
+      /** @enum {string|null} */
+      calculo: 'VALHALLA' | 'LINHA_RETA' | null;
+      erro: string | null;
+      /** Format: uuid */
+      anteriorId: string | null;
+      /** Format: date-time */
+      criadaEm: string;
+      criadaPor: string | null;
+      /** Format: date-time */
+      concluidaEm: string | null;
+      /** Format: date-time */
+      publicadaEm: string | null;
+      rotas: components['schemas']['RotaDaEquipeResponse'][];
+      semRota: components['schemas']['OsSemRotaResponse'][];
+    };
+    FixacaoRequest: {
+      /** Format: uuid */
+      equipeId: string;
+      ordens: string[];
+    };
+    RecalculoRequest: {
+      fixadas: components['schemas']['FixacaoRequest'][];
+    };
+    ReotimizacaoRequest: {
+      /** Format: uuid */
+      unidadeId: string;
+      equipes: string[];
+      ordens: string[] | null;
+    };
     NovoClienteRequest: {
       codigo: string;
       nome: string;
@@ -1911,6 +3648,164 @@ export interface components {
     PerfilCriado: {
       /** Format: uuid */
       id: string;
+    };
+    JustificativaRequest: {
+      /** Format: uuid */
+      motivoId: string;
+      observacao: string | null;
+    };
+    ParaTrechosRequest: {
+      /** Format: uuid */
+      servicoId: string;
+      trechos: string[];
+      /** @enum {string} */
+      prioridade: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+      instrucoes: string | null;
+    };
+    CriacaoResponse: {
+      /** Format: uuid */
+      loteId: string | null;
+      /** Format: int32 */
+      criadas: number;
+      ignoradas: components['schemas']['IgnoradaResponse'][];
+      /** Format: int32 */
+      totalIgnoradas: number;
+    };
+    IgnoradaResponse: {
+      alvo: string;
+      motivo: string;
+    };
+    ProgramacaoRequest: {
+      ordens: string[];
+      /** Format: uuid */
+      equipeId: string;
+      /** Format: date */
+      data: string;
+    };
+    ProgramacaoResponse: {
+      /** Format: int32 */
+      programadas: number;
+      /** Format: int32 */
+      foraDaArea: number;
+      /** Format: int32 */
+      incompativeis: number;
+      /** Format: int32 */
+      ignoradas: number;
+    };
+    FaixaRequest: {
+      /** Format: uuid */
+      logradouroId: string;
+      /** Format: int32 */
+      numeroInicial: number | null;
+      /** Format: int32 */
+      numeroFinal: number | null;
+      /** @enum {string} */
+      lado: 'PAR' | 'IMPAR' | 'AMBOS';
+      /** Format: uuid */
+      servicoId: string;
+    };
+    LoteRequest: {
+      faixa: components['schemas']['FaixaRequest'];
+      /** @enum {string} */
+      prioridade: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+      instrucoes: string | null;
+    };
+    PreviaLoteResponse: {
+      /** Format: uuid */
+      logradouroId: string;
+      logradouroNome: string;
+      /** Format: uuid */
+      unidadeId: string;
+      /** Format: int64 */
+      imoveis: number;
+      /** Format: int64 */
+      comOsAberta: number;
+      /** Format: int64 */
+      novas: number;
+      /** Format: int32 */
+      limite: number;
+    };
+    ParaImoveisRequest: {
+      /** Format: uuid */
+      servicoId: string;
+      matriculas: string[];
+      /** @enum {string} */
+      prioridade: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+      instrucoes: string | null;
+    };
+    DecisaoRequest: {
+      decisao: string;
+    };
+    ConflitoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      /** Format: int64 */
+      osNumero: number;
+      servicoNome: string;
+      /** @enum {string} */
+      osStatus:
+        | 'PLANEJADA'
+        | 'PROGRAMADA'
+        | 'EM_EXECUCAO'
+        | 'PARALISADA'
+        | 'DEVOLVIDA'
+        | 'ENCERRADA'
+        | 'CANCELADA';
+      equipeNome: string | null;
+      /** @enum {string} */
+      tipo: 'OS_CANCELADA' | 'OUTRA_EQUIPE' | 'JA_ENCERRADA';
+      descricao: string;
+      /** @enum {string} */
+      acao: 'INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER' | 'ENCERRAR';
+      agente: string;
+      /** Format: date-time */
+      ocorridoEm: string;
+      /** Format: date-time */
+      criadoEm: string;
+      decisao: string | null;
+      decididoPor: string | null;
+      /** Format: date-time */
+      decididoEm: string | null;
+    };
+    CancelamentoRequest: {
+      ordens: string[];
+      /** Format: uuid */
+      motivoId: string;
+      observacao: string | null;
+    };
+    CancelamentoResponse: {
+      /** Format: int32 */
+      canceladas: number;
+      /** Format: int32 */
+      ignoradas: number;
+    };
+    SugestaoReotimizacaoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      unidadeId: string;
+      /** Format: date */
+      data: string;
+      gatilho: string;
+      /** Format: uuid */
+      equipeId: string | null;
+      equipeNome: string | null;
+      /** Format: uuid */
+      osId: string | null;
+      /** Format: int64 */
+      osNumero: number | null;
+      descricao: string;
+      /** Format: int32 */
+      atrasoMin: number | null;
+      situacao: string;
+      /** Format: date-time */
+      criadaEm: string;
+      /** Format: date-time */
+      decididaEm: string | null;
+      /** Format: uuid */
+      roteirizacaoId: string | null;
     };
     NovaMetaRequest: {
       /** Format: uuid */
@@ -1978,6 +3873,31 @@ export interface components {
       marcacoes: boolean;
       imagemPng: string | null;
     };
+    RejeicaoResponse: {
+      /** Format: int32 */
+      posicao: number;
+      motivo: string;
+    };
+    ResultadoImportacaoResponse: {
+      /** @enum {string} */
+      tipo: 'TRECHOS' | 'ENDERECOS';
+      simulacao: boolean;
+      /** Format: int32 */
+      lidos: number;
+      /** Format: int32 */
+      novos: number;
+      /** Format: int32 */
+      atualizados: number;
+      /** Format: int32 */
+      inalterados: number;
+      /** Format: int32 */
+      rejeitados: number;
+      rejeicoes: components['schemas']['RejeicaoResponse'][];
+      /** Format: int32 */
+      semTrecho: number;
+      /** Format: int32 */
+      ausentes: number;
+    };
     FonteCriada: {
       /** Format: uuid */
       id: string;
@@ -2017,6 +3937,45 @@ export interface components {
       matricula?: string;
       motivo?: string;
     };
+    DispositivoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      usuarioId: string;
+      usuarioNome: string;
+      modelo: string;
+      sistema: string;
+      versaoApp: string;
+      /** Format: date-time */
+      cadastradoEm: string;
+      /** Format: date-time */
+      ultimoContato: string;
+      revogado: boolean;
+      /** Format: date-time */
+      revogadoEm: string | null;
+      revogadoPor: string | null;
+      /** Format: date-time */
+      apagadoEm: string | null;
+    };
+    ImportacaoDeDebitosResponse: {
+      /** Format: int32 */
+      linhas: number;
+      /** Format: int32 */
+      imoveis: number;
+      /** Format: int32 */
+      faturas: number;
+      total: number;
+      /** Format: int32 */
+      substituidos: number;
+      /** Format: int32 */
+      rejeitadas: number;
+      rejeicoes: components['schemas']['RejeicaoDeDebitoResponse'][];
+    };
+    RejeicaoDeDebitoResponse: {
+      /** Format: int32 */
+      linha: number;
+      motivo: string;
+    };
     ContratoRequest: {
       numero: string;
       /** Format: uuid */
@@ -2040,6 +3999,263 @@ export interface components {
     };
     RejeicaoRequest: {
       motivo: string;
+    };
+    ImportacaoDeContatosResponse: {
+      /** Format: int32 */
+      linhas: number;
+      /** Format: int32 */
+      gravados: number;
+      /** Format: int32 */
+      removidos: number;
+      /** Format: int32 */
+      rejeitados: number;
+      rejeicoes: components['schemas']['RejeicaoDeContatoResponse'][];
+    };
+    RejeicaoDeContatoResponse: {
+      /** Format: int32 */
+      linha: number;
+      motivo: string;
+    };
+    FeriadoRequest: {
+      /** Format: uuid */
+      unidadeId: string;
+      /** Format: date */
+      data: string;
+      nome: string;
+    };
+    FeriadoResponse: {
+      /** Format: uuid */
+      id: string | null;
+      /** Format: uuid */
+      unidadeId: string | null;
+      unidadeNome: string;
+      /** Format: date */
+      data: string;
+      nome: string;
+      nacional: boolean;
+    };
+    ConfirmacaoRequest: {
+      /** Format: uuid */
+      roteirizacaoId: string;
+      /** Format: date-time */
+      confirmadaEm: string;
+    };
+    ConfirmacaoResponse: {
+      /** Format: uuid */
+      roteirizacaoId: string;
+      /** Format: date-time */
+      confirmadaEm: string;
+    };
+    AmostraRequest: {
+      /** Format: date-time */
+      momento: string;
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+      /** Format: double */
+      precisaoM: number | null;
+    };
+    PosicoesRequest: {
+      posicoes: components['schemas']['AmostraRequest'][];
+    };
+    PosicoesResponse: {
+      /** Format: int32 */
+      gravadas: number;
+    };
+    ImpressaoDeDebitoRequest: {
+      /** Format: uuid */
+      id: string;
+      total: number;
+      /** Format: int32 */
+      faturas: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    ImpressaoDeDebitoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      total: number;
+      /** Format: int32 */
+      faturas: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    AvisoDeChegadaRequest: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int32 */
+      minutos: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    AvisoDeChegadaResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      /** Format: int32 */
+      minutos: number;
+      situacao: string;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    InicioJornadaRequest: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      equipeId: string | null;
+      /** Format: date-time */
+      ocorridoEm: string;
+      posicao: components['schemas']['PosicaoRequest'];
+    };
+    PosicaoRequest: {
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+      /** Format: double */
+      precisaoM: number | null;
+    };
+    DebitoResponse: {
+      matricula: string;
+      nomeTitular: string;
+      total: number;
+      /** Format: date-time */
+      posicaoEm: string;
+      recebedor: string | null;
+      faturas: components['schemas']['FaturaResponse'][];
+      /** Format: date-time */
+      impressoEm: string | null;
+    };
+    FaturaResponse: {
+      referencia: string;
+      /** Format: date */
+      vencimento: string;
+      valor: number;
+      codigoBarras: string;
+      linhaDigitavel: string;
+      pix: string | null;
+    };
+    JornadaResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      equipeId: string;
+      equipeNome: string;
+      /** Format: date-time */
+      inicio: string;
+      /** Format: date-time */
+      fim: string | null;
+    };
+    MotivoDaOrdemResponse: {
+      /** Format: uuid */
+      id: string;
+      tipo: string;
+      codigo: string;
+      nome: string;
+      exigeObservacao: boolean;
+      /** Format: uuid */
+      servicoId: string | null;
+    };
+    OrdemDoPacoteResponse: {
+      ordem: components['schemas']['OrdemServicoResponse'];
+      /** Format: uuid */
+      servicoVersaoId: string;
+      /** Format: int32 */
+      ultimaSequencia: number;
+      avisoDeChegada: boolean;
+      /** Format: date-time */
+      avisadoEm: string | null;
+      fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
+      fasesComObservacao: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
+      debito: components['schemas']['DebitoResponse'] | null;
+    };
+    PacoteResponse: {
+      /** Format: int64 */
+      versao: number;
+      diferenca: boolean;
+      /** Format: uuid */
+      equipeId: string;
+      equipeNome: string;
+      jornada: components['schemas']['JornadaResponse'] | null;
+      ids: string[];
+      ordens: components['schemas']['OrdemDoPacoteResponse'][];
+      parametros: {
+        [key: string]: components['schemas']['ParametroDoPacoteResponse'][];
+      };
+      motivos: components['schemas']['MotivoDaOrdemResponse'][];
+      /** Format: int32 */
+      raioInicioM: number;
+      /** Format: date-time */
+      geradoEm: string;
+    };
+    ParametroDoPacoteResponse: {
+      chave: string;
+      rotulo: string;
+      ajuda: string | null;
+      tipo: string;
+      obrigatorio: boolean;
+      minimo: number | null;
+      maximo: number | null;
+      unidade: string | null;
+      opcoes: string[];
+      condicaoChave: string | null;
+      condicaoValor: string | null;
+    };
+    FimJornadaRequest: {
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    EventoRequest: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      /** Format: int32 */
+      sequencia: number;
+      /** @enum {string} */
+      tipo: 'INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER' | 'ENCERRAR';
+      /** Format: uuid */
+      motivoId: string | null;
+      observacao: string | null;
+      /** @enum {string|null} */
+      resultado: 'EXECUTADA' | 'NAO_EXECUTADA' | null;
+      quantidade: number | null;
+      /** @description Objeto JSON livre */
+      valores: {
+        [key: string]: unknown;
+      } | null;
+      /** Format: date-time */
+      ocorridoEm: string;
+      posicao: components['schemas']['PosicaoRequest'] | null;
+      /** Format: int64 */
+      versaoPacote: number | null;
+      fotos: string[] | null;
+    };
+    LoteDeEventosRequest: {
+      /** Format: date-time */
+      enviadoEm: string | null;
+      eventos: components['schemas']['EventoRequest'][];
+    };
+    RecebimentoResponse: {
+      eventos: components['schemas']['RespostaDoEventoResponse'][];
+      revogado: boolean;
+    };
+    RespostaDoEventoResponse: {
+      /** Format: uuid */
+      id: string;
+      situacao: string;
+      original: string | null;
+      mensagem: string | null;
+      avisos: string[];
+    };
+    DispositivoRequest: {
+      modelo: string;
+      sistema: string;
+      versaoApp: string;
     };
     AreaDaCampanha: {
       /** Format: double */
@@ -2110,11 +4326,9 @@ export interface components {
       /** Format: int64 */
       pendentesDeConferencia: number;
       /** Format: int64 */
-      recusadas: number;
+      naoExecutadas: number;
       /** Format: int64 */
-      inviaveis: number;
-      /** Format: int64 */
-      reagendadas: number;
+      devolvidas: number;
       /** Format: int64 */
       canceladas: number;
       /** Format: int64 */
@@ -2125,9 +4339,11 @@ export interface components {
     DistribuicaoRequest: {
       /** Format: uuid */
       equipeId: string;
+      /** Format: date */
+      data: string;
       ordens: string[];
       /** @enum {string|null} */
-      prioridade: 'ALTA' | 'MEDIA' | 'BAIXA' | null;
+      prioridade: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA' | null;
       /** Format: int32 */
       quantidade: number | null;
     };
@@ -2136,6 +4352,10 @@ export interface components {
       enviadas: number;
       /** Format: int32 */
       foraDaArea: number;
+      /** Format: int32 */
+      incompativeis: number;
+      /** Format: int32 */
+      ignoradas: number;
     };
     ImpactoNaMetaResponse: {
       /** Format: uuid */
@@ -2439,6 +4659,42 @@ export interface components {
       /** Format: int32 */
       regras: number;
     };
+    CandidatasResponse: {
+      ordens: components['schemas']['OrdemCandidataResponse'][];
+      truncada: boolean;
+      equipes: components['schemas']['EquipeCandidataResponse'][];
+    };
+    EquipeCandidataResponse: {
+      /** Format: uuid */
+      id: string;
+      nome: string;
+      temBase: boolean;
+      veiculoNome: string | null;
+      /** Format: time-local */
+      jornadaInicio: string;
+      /** Format: time-local */
+      jornadaFim: string;
+      /** Format: int64 */
+      habilidades: number;
+    };
+    OrdemCandidataResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int64 */
+      numero: number;
+      servicoNome: string;
+      prioridade: string;
+      status: string;
+      /** Format: date-time */
+      prazoEm: string | null;
+      atrasada: boolean;
+      /** Format: uuid */
+      equipeId: string | null;
+      equipeNome: string | null;
+      /** Format: date */
+      dataProgramada: string | null;
+      temLocal: boolean;
+    };
     ClientePublico: {
       codigo?: string;
       nome?: string;
@@ -2532,6 +4788,302 @@ export interface components {
       id: string;
       nome: string;
       tipo: string | null;
+    };
+    PaginaResponse: {
+      itens: components['schemas']['OrdemServicoResponse'][];
+      /** Format: int64 */
+      total: number;
+      /** Format: int32 */
+      pagina: number;
+      /** Format: int32 */
+      tamanho: number;
+    };
+    ImpressaoDeDebitoWebResponse: {
+      /** Format: uuid */
+      id: string;
+      usuarioNome: string;
+      total: number;
+      /** Format: int32 */
+      faturas: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    AnexoDaOrdemResponse: {
+      /** Format: uuid */
+      id: string;
+      parametro: string | null;
+      tipoMidia: string;
+      /** Format: int32 */
+      tamanho: number;
+      /** Format: int32 */
+      recebido: number;
+      situacao: string;
+      recusa: string | null;
+      /** Format: date-time */
+      criadoEm: string;
+    };
+    EventoDaOrdemResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int32 */
+      sequencia: number;
+      /** @enum {string} */
+      tipo: 'INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER' | 'ENCERRAR';
+      situacao: string;
+      mensagem: string | null;
+      /** @enum {string|null} */
+      resultado: 'EXECUTADA' | 'NAO_EXECUTADA' | null;
+      motivoNome: string | null;
+      observacao: string | null;
+      quantidade: number | null;
+      /** @description Objeto JSON livre */
+      valores: {
+        [key: string]: unknown;
+      } | null;
+      /** Format: date-time */
+      ocorridoEm: string;
+      /** Format: date-time */
+      recebidoEm: string;
+      /** Format: double */
+      latitude: number | null;
+      /** Format: double */
+      longitude: number | null;
+      precisaoM: number | null;
+      distanciaM: number | null;
+      avisos: string[];
+      fotos: string[];
+      equipeNome: string;
+      usuarioNome: string;
+    };
+    ExecucaoDaOrdemResponse: {
+      eventos: components['schemas']['EventoDaOrdemResponse'][];
+      anexos: components['schemas']['AnexoDaOrdemResponse'][];
+      conflitos: components['schemas']['ConflitoResponse'][];
+      parametros: components['schemas']['ParametroDaExecucaoResponse'][];
+    };
+    ParametroDaExecucaoResponse: {
+      chave: string;
+      rotulo: string;
+      tipo: string;
+      unidade: string | null;
+    };
+    ResumoOrdensResponse: {
+      /** Format: int64 */
+      abertas: number;
+      /** Format: int64 */
+      emergenciais: number;
+      /** Format: int64 */
+      atrasadas: number;
+      /** Format: int64 */
+      devolvidas: number;
+      /** Format: int64 */
+      planejadas: number;
+      /** Format: int64 */
+      programadasHoje: number;
+      /** Format: int64 */
+      conflitos: number;
+    };
+    OpcoesResponse: {
+      servicos: components['schemas']['ServicoParaOrdemResponse'][];
+      motivos: components['schemas']['MotivoDaOrdemResponse'][];
+    };
+    ServicoParaOrdemResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int32 */
+      versao: number;
+      codigo: string;
+      nome: string;
+      grupoNome: string;
+      alvo: string;
+      unidadeMedida: string;
+      conferidoPelaCarga: boolean;
+      /** Format: int32 */
+      prazoEmergencialHoras: number;
+      /** Format: int32 */
+      prazoAltaDias: number;
+      /** Format: int32 */
+      prazoMediaDias: number;
+      /** Format: int32 */
+      prazoBaixaDias: number;
+    };
+    EquipeParaProgramarResponse: {
+      /** Format: uuid */
+      id: string;
+      nome: string;
+      /** Format: uuid */
+      unidadeId: string;
+      unidadeNome: string;
+      /** @enum {string} */
+      tipo: 'PROPRIA' | 'TERCEIRIZADA';
+      /** Format: int64 */
+      ordensEmCampo: number;
+    };
+    PaginaConflitosResponse: {
+      itens: components['schemas']['ConflitoResponse'][];
+      /** Format: int64 */
+      total: number;
+      /** Format: int64 */
+      abertos: number;
+      /** Format: int32 */
+      pagina: number;
+      /** Format: int32 */
+      tamanho: number;
+    };
+    ResumoDasSugestoesResponse: {
+      /** Format: int32 */
+      abertas: number;
+      recentes: components['schemas']['SugestaoReotimizacaoResponse'][];
+    };
+    IndicadoresResponse: {
+      /** Format: date */
+      de: string;
+      /** Format: date */
+      ate: string;
+      resumo: components['schemas']['ResumoDaOperacaoResponse'];
+      prazos: components['schemas']['PrazoDoServicoResponse'][];
+      tempos: components['schemas']['TempoDoServicoResponse'][];
+      motivos: components['schemas']['MotivoDaOperacaoResponse'][];
+      equipes: components['schemas']['ProdutividadeDaEquipeResponse'][];
+    };
+    MotivoDaOperacaoResponse: {
+      tipo: string;
+      codigo: string;
+      nome: string;
+      /** Format: int32 */
+      quantidade: number;
+    };
+    PrazoDoServicoResponse: {
+      /** Format: uuid */
+      servicoId: string;
+      servico: string;
+      /** Format: int32 */
+      noPrazo: number;
+      /** Format: int32 */
+      foraDoPrazo: number;
+      /** Format: int32 */
+      vencidasAbertas: number;
+      /** Format: int32 */
+      abertasNoPrazo: number;
+    };
+    ProdutividadeDaEquipeResponse: {
+      /** Format: uuid */
+      equipeId: string;
+      equipe: string;
+      /** Format: int32 */
+      executadas: number;
+      /** Format: int32 */
+      naoExecutadas: number;
+      /** Format: int32 */
+      devolvidas: number;
+      /** Format: double */
+      horasDeJornada: number;
+      /** Format: double */
+      osPorHora: number | null;
+      /** Format: double */
+      km: number;
+      /** Format: double */
+      kmPorOs: number | null;
+      /** Format: double */
+      deslocamentoMedioMin: number | null;
+    };
+    ResumoDaOperacaoResponse: {
+      /** Format: int32 */
+      ordens: number;
+      /** Format: int32 */
+      executadas: number;
+      /** Format: int32 */
+      naoExecutadas: number;
+      /** Format: int32 */
+      devolvidas: number;
+      /** Format: int32 */
+      noPrazo: number;
+      /** Format: int32 */
+      foraDoPrazo: number;
+      /** Format: int32 */
+      vencidasAbertas: number;
+      /** Format: double */
+      deslocamentoMedioMin: number | null;
+      /** Format: double */
+      execucaoMediaMin: number | null;
+      /** Format: double */
+      km: number;
+    };
+    TempoDoServicoResponse: {
+      /** Format: uuid */
+      servicoId: string;
+      servico: string;
+      unidadeMedida: string;
+      tempoPorUnidade: boolean;
+      /** Format: int32 */
+      amostras: number;
+      /** Format: double */
+      execucaoMediaMin: number;
+      /** Format: double */
+      padraoMedioMin: number;
+      /** Format: double */
+      razaoMediana: number | null;
+      /** Format: double */
+      tempoPadraoAtual: number;
+      /** Format: double */
+      tempoSugerido: number | null;
+    };
+    EquipeNoDiaResponse: {
+      /** Format: uuid */
+      id: string;
+      nome: string;
+      /** Format: uuid */
+      unidadeId: string;
+      emJornada: boolean;
+      /** Format: date-time */
+      jornadaInicio: string | null;
+      /** Format: date-time */
+      jornadaFim: string | null;
+      posicao: components['schemas']['PontoDaOperacaoDto'] | null;
+      /** Format: date-time */
+      posicaoEm: string | null;
+      /** Format: double */
+      precisaoM: number | null;
+      /** Format: int32 */
+      atrasoMin: number | null;
+      /** Format: date-time */
+      fimPrevisto: string | null;
+      rotaAguardandoConfirmacao: boolean;
+      /** Format: date-time */
+      rotaConfirmadaEm: string | null;
+    };
+    MapaDoDiaResponse: {
+      /** Format: date */
+      data: string;
+      /** Format: date-time */
+      geradoEm: string;
+      equipes: components['schemas']['EquipeNoDiaResponse'][];
+      ordens: components['schemas']['OrdemNoDiaResponse'][];
+      /** Format: int32 */
+      sugestoesAbertas: number;
+    };
+    OrdemNoDiaResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int64 */
+      numero: number;
+      servicoNome: string;
+      status: string;
+      prioridade: string;
+      /** Format: uuid */
+      equipeId: string | null;
+      /** Format: int32 */
+      sequenciaRota: number | null;
+      ponto: components['schemas']['PontoDaOperacaoDto'] | null;
+      /** Format: date-time */
+      prazoEm: string | null;
+      vencida: boolean;
+    };
+    PontoDaOperacaoDto: {
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
     };
     LinhaMetaDto: {
       /** Format: uuid */
@@ -2670,6 +5222,51 @@ export interface components {
         [key: string]: unknown;
       };
     };
+    PaginaLogradourosResponse: {
+      itens: components['schemas']['LogradouroResponse'][];
+      /** Format: int64 */
+      total: number;
+      /** Format: int32 */
+      pagina: number;
+      /** Format: int32 */
+      tamanho: number;
+    };
+    ImovelDoLogradouroResponse: {
+      matricula: string;
+      numero: string | null;
+      complemento: string | null;
+      trecho: string | null;
+      precisao: string | null;
+    };
+    ImportacaoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      tipo: 'TRECHOS' | 'ENDERECOS';
+      unidadeNome: string | null;
+      arquivo: string;
+      /** Format: int32 */
+      lidos: number;
+      /** Format: int32 */
+      novos: number;
+      /** Format: int32 */
+      atualizados: number;
+      /** Format: int32 */
+      rejeitados: number;
+      feitaPor: string;
+      /** Format: date-time */
+      feitaEm: string;
+    };
+    CoberturaResponse: {
+      /** Format: int64 */
+      imoveis: number;
+      /** Format: int64 */
+      comEndereco: number;
+      /** Format: int64 */
+      comTrecho: number;
+      /** Format: int64 */
+      aproximados: number;
+    };
     FonteResponse: {
       /** Format: uuid */
       id: string;
@@ -2778,6 +5375,27 @@ export interface components {
       id: string;
       nome: string;
       email: string;
+    };
+    ItemDoCatalogoResponse: {
+      /** Format: uuid */
+      id: string;
+      codigo: string;
+      nome: string;
+      ativo: boolean;
+      perfilRota: string | null;
+    };
+    OpcoesDaEquipeResponse: {
+      veiculos: components['schemas']['ItemDoCatalogoResponse'][];
+      habilidades: components['schemas']['ItemDoCatalogoResponse'][];
+    };
+    ResumoDeDebitosResponse: {
+      /** Format: int64 */
+      imoveis: number;
+      /** Format: int64 */
+      faturas: number;
+      total: number;
+      /** Format: date-time */
+      posicaoEm: string | null;
     };
     ContratoResponse: {
       /** Format: uuid */
@@ -2896,26 +5514,83 @@ export interface components {
         | 'QUINQUENAL'
         | null;
     };
+    ResumoDeContatosResponse: {
+      /** Format: int64 */
+      total: number;
+      /** Format: date-time */
+      atualizadoEm: string | null;
+    };
+    CatalogoResponse: {
+      grupos: components['schemas']['GrupoResponse'][];
+      servicos: components['schemas']['ServicoResponse'][];
+      motivos: components['schemas']['MotivoDoCatalogoResponse'][];
+      veiculos: components['schemas']['VeiculoResponse'][];
+      habilidades: components['schemas']['HabilidadeResponse'][];
+    };
+    VersaoResponse: {
+      /** Format: int32 */
+      versao: number;
+      /** Format: date-time */
+      criadaEm: string;
+      criadaPor: string | null;
+      definicao: components['schemas']['DefinicaoDto'];
+    };
+    ParadaResponse: {
+      /** Format: uuid */
+      ordemServicoId: string;
+      /** Format: int32 */
+      ordem: number;
+      /** Format: date-time */
+      chegadaPrevista: string;
+      /** Format: date-time */
+      saidaPrevista: string;
+      /** Format: double */
+      latitude: number | null;
+      /** Format: double */
+      longitude: number | null;
+    };
+    RotaResponse: {
+      /** Format: uuid */
+      roteirizacaoId: string;
+      origem: string;
+      calculo: string;
+      /** Format: date-time */
+      publicadaEm: string | null;
+      /** Format: date-time */
+      inicio: string;
+      /** Format: date-time */
+      fimPrevisto: string;
+      /** Format: double */
+      km: number;
+      /** Format: int32 */
+      minutosDeslocamento: number;
+      /** Format: int32 */
+      minutosServico: number;
+      /** Format: double */
+      partidaLatitude: number | null;
+      /** Format: double */
+      partidaLongitude: number | null;
+      tracado: number[][][];
+      paradas: components['schemas']['ParadaResponse'][];
+      exigeConfirmacao: boolean;
+      /** Format: date-time */
+      confirmadaEm: string | null;
+    };
+    EquipeDoDiaResponse: {
+      /** Format: uuid */
+      id: string;
+      nome: string;
+      /** Format: int64 */
+      ordensHoje: number;
+      /** Format: int64 */
+      emergenciais: number;
+      veiculoNome: string | null;
+      jornadaAberta: boolean;
+    };
     MotivoResponse: {
-      /** @enum {string} */
-      status:
-        | 'PLANEJADA'
-        | 'EM_CAMPO'
-        | 'REAGENDADA'
-        | 'EXECUTADA'
-        | 'RECUSADA'
-        | 'INVIAVEL'
-        | 'CANCELADA';
-      /** @enum {string} */
-      motivo:
-        | 'SEM_INTERESSE'
-        | 'CUSTO_DA_LIGACAO'
-        | 'SOLUCAO_PROPRIA'
-        | 'DEBITO_PENDENTE'
-        | 'SEM_REDE_NA_RUA'
-        | 'IMOVEL_ABAIXO_DA_REDE'
-        | 'IMOVEL_DESOCUPADO'
-        | 'OUTRO';
+      tipo: string;
+      codigo: string;
+      nome: string;
       /** Format: int64 */
       quantidade: number;
     };
@@ -2938,9 +5613,9 @@ export interface components {
       /** Format: int64 */
       confirmadas: number;
       /** Format: int64 */
-      recusadas: number;
+      naoExecutadas: number;
       /** Format: int64 */
-      inviaveis: number;
+      devolvidas: number;
       /** Format: int64 */
       atrasadas: number;
     };
@@ -3363,6 +6038,52 @@ export interface operations {
       };
     };
   };
+  gravar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        unidade: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RecebedorPixRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RecebedorPixResponse'];
+        };
+      };
+    };
+  };
+  remover: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        unidade: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description No Content */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   buscar: {
     parameters: {
       query?: never;
@@ -3486,7 +6207,7 @@ export interface operations {
       };
     };
   };
-  remover: {
+  remover_1: {
     parameters: {
       query?: never;
       header?: never;
@@ -3506,7 +6227,7 @@ export interface operations {
       };
     };
   };
-  registrar: {
+  encerrar: {
     parameters: {
       query?: never;
       header?: never;
@@ -3528,6 +6249,106 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['OrdemServicoResponse'];
+        };
+      };
+    };
+  };
+  encerrar_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResultadoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['OrdemServicoResponse'];
+        };
+      };
+    };
+  };
+  detalhe: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['DetalheLogradouroResponse'];
+        };
+      };
+    };
+  };
+  corrigir: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LogradouroRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['DetalheLogradouroResponse'];
+        };
+      };
+    };
+  };
+  corrigirTrecho: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TrechoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['DetalheLogradouroResponse'];
         };
       };
     };
@@ -3632,7 +6453,7 @@ export interface operations {
       };
     };
   };
-  remover_1: {
+  remover_2: {
     parameters: {
       query?: never;
       header?: never;
@@ -3678,7 +6499,197 @@ export interface operations {
       };
     };
   };
-  registrar_1: {
+  alterarVeiculo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VeiculoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['VeiculoResponse'];
+        };
+      };
+    };
+  };
+  alterar_5: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ServicoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ServicoResponse'];
+        };
+      };
+    };
+  };
+  alterarMotivo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MotivoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MotivoDoCatalogoResponse'];
+        };
+      };
+    };
+  };
+  alterarHabilidade: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ItemDoCatalogoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['HabilidadeResponse'];
+        };
+      };
+    };
+  };
+  alterarGrupo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ItemDoCatalogoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['GrupoResponse'];
+        };
+      };
+    };
+  };
+  anexo: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AnexoResponse'];
+        };
+      };
+    };
+  };
+  enviarParte: {
+    parameters: {
+      query: {
+        os: string;
+        parametro?: string;
+      };
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+        'Content-Type'?: string;
+        'Content-Range'?: string;
+        'X-Conteudo-Sha256'?: string;
+      };
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'image/jpeg': string;
+        'image/png': string;
+        'image/webp': string;
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AnexoResponse'];
+        };
+      };
+    };
+  };
+  registrar: {
     parameters: {
       query?: never;
       header?: never;
@@ -3900,7 +6911,197 @@ export interface operations {
       };
     };
   };
+  relatorioDoTitular: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PedidoDoTitularRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RelatorioDoTitularResponse'];
+        };
+      };
+    };
+  };
+  fotoDoTitular: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        foto: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PedidoDoTitularRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': string;
+        };
+      };
+    };
+  };
   listar_2: {
+    parameters: {
+      query: {
+        data: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'][];
+        };
+      };
+    };
+  };
+  calcular: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RoteirizacaoRequest'];
+      };
+    };
+    responses: {
+      /** @description Accepted */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'];
+        };
+      };
+    };
+  };
+  recalcular: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RecalculoRequest'];
+      };
+    };
+    responses: {
+      /** @description Accepted */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'];
+        };
+      };
+    };
+  };
+  publicar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'];
+        };
+      };
+    };
+  };
+  descartar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'];
+        };
+      };
+    };
+  };
+  reotimizar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReotimizacaoRequest'];
+      };
+    };
+    responses: {
+      /** @description Accepted */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'];
+        };
+      };
+    };
+  };
+  listar_3: {
     parameters: {
       query?: never;
       header?: never;
@@ -3986,7 +7187,7 @@ export interface operations {
       };
     };
   };
-  listar_3: {
+  listar_4: {
     parameters: {
       query?: never;
       header?: never;
@@ -4030,7 +7231,273 @@ export interface operations {
       };
     };
   };
-  listar_4: {
+  cancelar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['JustificativaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['OrdemServicoResponse'];
+        };
+      };
+    };
+  };
+  paraTrechos: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ParaTrechosRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CriacaoResponse'];
+        };
+      };
+    };
+  };
+  programar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramacaoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ProgramacaoResponse'];
+        };
+      };
+    };
+  };
+  lote: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoteRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CriacaoResponse'];
+        };
+      };
+    };
+  };
+  previaLote: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FaixaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PreviaLoteResponse'];
+        };
+      };
+    };
+  };
+  paraImoveis: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ParaImoveisRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CriacaoResponse'];
+        };
+      };
+    };
+  };
+  decidir: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DecisaoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ConflitoResponse'];
+        };
+      };
+    };
+  };
+  cancelarVarias: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CancelamentoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CancelamentoResponse'];
+        };
+      };
+    };
+  };
+  ignorar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SugestaoReotimizacaoResponse'];
+        };
+      };
+    };
+  };
+  aceitar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SugestaoReotimizacaoResponse'];
+        };
+      };
+    };
+  };
+  devolver: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['JustificativaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['OrdemServicoResponse'];
+        };
+      };
+    };
+  };
+  listar_5: {
     parameters: {
       query?: never;
       header?: never;
@@ -4074,7 +7541,7 @@ export interface operations {
       };
     };
   };
-  encerrar: {
+  encerrar_2: {
     parameters: {
       query?: never;
       header?: never;
@@ -4098,7 +7565,7 @@ export interface operations {
       };
     };
   };
-  listar_5: {
+  listar_6: {
     parameters: {
       query?: {
         oeste?: number;
@@ -4167,6 +7634,65 @@ export interface operations {
         };
         content: {
           '*/*': string;
+        };
+      };
+    };
+  };
+  importarTrechos: {
+    parameters: {
+      query: {
+        unidade: string;
+        simular?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          arquivo: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResultadoImportacaoResponse'];
+        };
+      };
+    };
+  };
+  importarEnderecos: {
+    parameters: {
+      query?: {
+        simular?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          arquivo: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResultadoImportacaoResponse'];
         };
       };
     };
@@ -4310,7 +7836,7 @@ export interface operations {
       };
     };
   };
-  listar_6: {
+  listar_7: {
     parameters: {
       query?: never;
       header?: never;
@@ -4354,7 +7880,76 @@ export interface operations {
       };
     };
   };
-  listar_7: {
+  revogar_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['DispositivoResponse'];
+        };
+      };
+    };
+  };
+  resumo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoDeDebitosResponse'];
+        };
+      };
+    };
+  };
+  importar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          arquivo: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImportacaoDeDebitosResponse'];
+        };
+      };
+    };
+  };
+  listar_8: {
     parameters: {
       query?: never;
       header?: never;
@@ -4588,7 +8183,452 @@ export interface operations {
       };
     };
   };
-  listar_8: {
+  resumo_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoDeContatosResponse'];
+        };
+      };
+    };
+  };
+  importar_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          arquivo: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImportacaoDeContatosResponse'];
+        };
+      };
+    };
+  };
+  cadastrarVeiculo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VeiculoRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['VeiculoResponse'];
+        };
+      };
+    };
+  };
+  cadastrar_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ServicoRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ServicoResponse'];
+        };
+      };
+    };
+  };
+  cadastrarMotivo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MotivoRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MotivoDoCatalogoResponse'];
+        };
+      };
+    };
+  };
+  cadastrarHabilidade: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ItemDoCatalogoRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['HabilidadeResponse'];
+        };
+      };
+    };
+  };
+  cadastrarGrupo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ItemDoCatalogoRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['GrupoResponse'];
+        };
+      };
+    };
+  };
+  doAno: {
+    parameters: {
+      query: {
+        ano: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['FeriadoResponse'][];
+        };
+      };
+    };
+  };
+  cadastrar_2: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FeriadoRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['FeriadoResponse'];
+        };
+      };
+    };
+  };
+  confirmar: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ConfirmacaoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ConfirmacaoResponse'];
+        };
+      };
+    };
+  };
+  posicoes: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PosicoesRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PosicoesResponse'];
+        };
+      };
+    };
+  };
+  registrarImpressao: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path: {
+        os: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImpressaoDeDebitoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImpressaoDeDebitoResponse'];
+        };
+      };
+    };
+  };
+  avisarChegada: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path: {
+        os: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AvisoDeChegadaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AvisoDeChegadaResponse'];
+        };
+      };
+    };
+  };
+  iniciarJornada: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InicioJornadaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PacoteResponse'];
+        };
+      };
+    };
+  };
+  encerrarJornada: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FimJornadaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['JornadaResponse'];
+        };
+      };
+    };
+  };
+  eventos: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoteDeEventosRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RecebimentoResponse'];
+        };
+      };
+    };
+  };
+  cadastrar_3: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DispositivoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['DispositivoResponse'];
+        };
+      };
+    };
+  };
+  apagado: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  listar_9: {
     parameters: {
       query?: {
         status?: 'ATIVA' | 'ENCERRADA' | 'CANCELADA';
@@ -4634,7 +8674,7 @@ export interface operations {
       };
     };
   };
-  encerrar_1: {
+  encerrar_3: {
     parameters: {
       query?: never;
       header?: never;
@@ -4682,7 +8722,7 @@ export interface operations {
       };
     };
   };
-  cancelar: {
+  cancelar_1: {
     parameters: {
       query?: never;
       header?: never;
@@ -4706,7 +8746,9 @@ export interface operations {
   };
   previa: {
     parameters: {
-      query?: never;
+      query?: {
+        acao?: 'LIGACAO' | 'VISTORIA' | 'NOTIFICACAO';
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -4968,6 +9010,71 @@ export interface operations {
       };
     };
   };
+  buscar_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RoteirizacaoResponse'];
+        };
+      };
+    };
+  };
+  candidatas: {
+    parameters: {
+      query: {
+        unidade: string;
+        data: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CandidatasResponse'];
+        };
+      };
+    };
+  };
+  listar_10: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RecebedorPixResponse'][];
+        };
+      };
+    };
+  };
   porCodigo: {
     parameters: {
       query?: never;
@@ -5080,7 +9187,355 @@ export interface operations {
       };
     };
   };
-  listar_9: {
+  listar_11: {
+    parameters: {
+      query?: {
+        status?:
+          | 'PLANEJADA'
+          | 'PROGRAMADA'
+          | 'EM_EXECUCAO'
+          | 'PARALISADA'
+          | 'DEVOLVIDA'
+          | 'ENCERRADA'
+          | 'CANCELADA';
+        servico?: string;
+        equipe?: string;
+        unidade?: string;
+        campanha?: string;
+        lote?: string;
+        origem?: 'CAMPANHA' | 'AVULSA' | 'LOTE';
+        prioridade?: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+        conferencia?: 'NAO_SE_APLICA' | 'PENDENTE' | 'CONFIRMADA' | 'DIVERGENTE';
+        data?: string;
+        atrasadas?: boolean;
+        abertas?: boolean;
+        busca?: string;
+        ordenar?: 'PRIORIDADE' | 'NUMERO' | 'SERVICO' | 'UNIDADE' | 'PRAZO' | 'EQUIPE' | 'SITUACAO';
+        decrescente?: boolean;
+        pagina?: number;
+        tamanho?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PaginaResponse'];
+        };
+      };
+    };
+  };
+  impressoes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        os: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImpressaoDeDebitoWebResponse'][];
+        };
+      };
+    };
+  };
+  buscar_2: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['OrdemServicoResponse'];
+        };
+      };
+    };
+  };
+  execucao: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ExecucaoDaOrdemResponse'];
+        };
+      };
+    };
+  };
+  foto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        anexo: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': string;
+        };
+      };
+    };
+  };
+  resumo_2: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoOrdensResponse'];
+        };
+      };
+    };
+  };
+  opcoes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['OpcoesResponse'];
+        };
+      };
+    };
+  };
+  exportar_2: {
+    parameters: {
+      query?: {
+        status?:
+          | 'PLANEJADA'
+          | 'PROGRAMADA'
+          | 'EM_EXECUCAO'
+          | 'PARALISADA'
+          | 'DEVOLVIDA'
+          | 'ENCERRADA'
+          | 'CANCELADA';
+        servico?: string;
+        equipe?: string;
+        unidade?: string;
+        lote?: string;
+        origem?: 'CAMPANHA' | 'AVULSA' | 'LOTE';
+        prioridade?: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
+        data?: string;
+        atrasadas?: boolean;
+        abertas?: boolean;
+        busca?: string;
+        ordenar?: 'PRIORIDADE' | 'NUMERO' | 'SERVICO' | 'UNIDADE' | 'PRAZO' | 'EQUIPE' | 'SITUACAO';
+        decrescente?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': string;
+        };
+      };
+    };
+  };
+  equipes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['EquipeParaProgramarResponse'][];
+        };
+      };
+    };
+  };
+  conflitos: {
+    parameters: {
+      query?: {
+        abertos?: boolean;
+        pagina?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PaginaConflitosResponse'];
+        };
+      };
+    };
+  };
+  sugestoes: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        data?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SugestaoReotimizacaoResponse'][];
+        };
+      };
+    };
+  };
+  resumo_3: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoDasSugestoesResponse'];
+        };
+      };
+    };
+  };
+  indicadores: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        de?: string;
+        ate?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['IndicadoresResponse'];
+        };
+      };
+    };
+  };
+  mapa: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        data?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MapaDoDiaResponse'];
+        };
+      };
+    };
+  };
+  listar_12: {
     parameters: {
       query?: never;
       header?: never;
@@ -5096,6 +9551,26 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['OrdemServicoResponse'][];
+        };
+      };
+    };
+  };
+  motivos: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MotivoDaOrdemResponse'][];
         };
       };
     };
@@ -5200,6 +9675,94 @@ export interface operations {
       };
     };
   };
+  buscar_3: {
+    parameters: {
+      query?: {
+        unidade?: string;
+        busca?: string;
+        pagina?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PaginaLogradourosResponse'];
+        };
+      };
+    };
+  };
+  imoveis_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImovelDoLogradouroResponse'][];
+        };
+      };
+    };
+  };
+  importacoes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImportacaoResponse'][];
+        };
+      };
+    };
+  };
+  cobertura: {
+    parameters: {
+      query: {
+        unidade: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CoberturaResponse'];
+        };
+      };
+    };
+  };
   execucoes: {
     parameters: {
       query?: {
@@ -5224,7 +9787,7 @@ export interface operations {
       };
     };
   };
-  listar_10: {
+  listar_13: {
     parameters: {
       query?: {
         unidade?: string;
@@ -5251,7 +9814,7 @@ export interface operations {
       };
     };
   };
-  exportar_2: {
+  exportar_3: {
     parameters: {
       query: {
         unidade: string;
@@ -5317,6 +9880,46 @@ export interface operations {
       };
     };
   };
+  opcoes_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['OpcoesDaEquipeResponse'];
+        };
+      };
+    };
+  };
+  listar_14: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['DispositivoResponse'][];
+        };
+      };
+    };
+  };
   detalhar_2: {
     parameters: {
       query?: never;
@@ -5339,7 +9942,7 @@ export interface operations {
       };
     };
   };
-  listar_11: {
+  listar_15: {
     parameters: {
       query?: never;
       header?: never;
@@ -5405,6 +10008,118 @@ export interface operations {
       };
     };
   };
+  completo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CatalogoResponse'];
+        };
+      };
+    };
+  };
+  versoes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['VersaoResponse'][];
+        };
+      };
+    };
+  };
+  rota: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+        'If-None-Match'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RotaResponse'];
+        };
+      };
+    };
+  };
+  pacote: {
+    parameters: {
+      query?: {
+        desde?: number;
+        equipe?: string;
+      };
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['PacoteResponse'];
+        };
+      };
+    };
+  };
+  equipes_1: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['EquipeDoDiaResponse'][];
+        };
+      };
+    };
+  };
   painel_1: {
     parameters: {
       query?: never;
@@ -5432,15 +10147,15 @@ export interface operations {
       query?: {
         status?:
           | 'PLANEJADA'
-          | 'EM_CAMPO'
-          | 'REAGENDADA'
-          | 'EXECUTADA'
-          | 'RECUSADA'
-          | 'INVIAVEL'
+          | 'PROGRAMADA'
+          | 'EM_EXECUCAO'
+          | 'PARALISADA'
+          | 'DEVOLVIDA'
+          | 'ENCERRADA'
           | 'CANCELADA';
         equipe?: string;
         conferencia?: 'NAO_SE_APLICA' | 'PENDENTE' | 'CONFIRMADA' | 'DIVERGENTE';
-        prioridade?: 'ALTA' | 'MEDIA' | 'BAIXA';
+        prioridade?: 'EMERGENCIAL' | 'ALTA' | 'MEDIA' | 'BAIXA';
         atrasadas?: boolean;
         pagina?: number;
         tamanho?: number;
@@ -5460,6 +10175,26 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['PaginaOrdensResponse'];
+        };
+      };
+    };
+  };
+  motivos_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MotivoDaOrdemResponse'][];
         };
       };
     };
@@ -5524,7 +10259,7 @@ export interface operations {
       };
     };
   };
-  eventos: {
+  eventos_1: {
     parameters: {
       query?: {
         usuario?: string;
@@ -5552,7 +10287,7 @@ export interface operations {
       };
     };
   };
-  exportar_3: {
+  exportar_4: {
     parameters: {
       query?: {
         usuario?: string;
@@ -5662,7 +10397,7 @@ export interface operations {
       };
     };
   };
-  listar_12: {
+  listar_16: {
     parameters: {
       query?: {
         estado?: 'ABERTOS' | 'RECONHECIDOS' | 'RESOLVIDOS';
@@ -5695,7 +10430,7 @@ export interface operations {
       };
     };
   };
-  resumo: {
+  resumo_4: {
     parameters: {
       query?: never;
       header?: never;
@@ -5755,7 +10490,7 @@ export interface operations {
       };
     };
   };
-  remover_2: {
+  remover_3: {
     parameters: {
       query?: never;
       header?: never;
@@ -5786,6 +10521,26 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  remover_4: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description No Content */
+      204: {
         headers: {
           [name: string]: unknown;
         };

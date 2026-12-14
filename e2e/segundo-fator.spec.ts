@@ -35,10 +35,11 @@ test.describe('Verificação em duas etapas', () => {
   });
 
   test('administrador vê a política e a situação de cada pessoa', async ({ page }) => {
-    await entrar(page, 'admin@exemplo.dev', '/admin/usuarios');
+    await entrar(page, 'admin@exemplo.dev', '/admin/usuarios?aba=seguranca');
     const politica = page.getByRole('region', { name: 'Verificação em duas etapas' });
     await expect(politica.getByRole('switch', { name: 'Exigir de todos os usuários' })).not.toBeChecked();
 
+    await page.getByRole('radio', { name: 'Pessoas' }).click();
     await page.getByLabel('Buscar por nome ou e-mail').fill('diretoria@');
     const linha = page.getByRole('table').getByRole('row', { name: /diretoria@exemplo\.dev/ });
     await linha.getByRole('button', { name: /^Ações de / }).click();

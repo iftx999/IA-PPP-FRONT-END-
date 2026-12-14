@@ -7,20 +7,20 @@ test.describe('Perfis', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Perfis');
     const matriz = page.getByRole('table');
-    await expect(matriz.getByRole('columnheader', { name: /Administrador do tenant/ })).toBeVisible();
+    await expect(matriz.getByRole('columnheader', { name: /Administrador da empresa/ })).toBeVisible();
     await expect(matriz.getByRole('rowheader', { name: 'Usuários e perfis' })).toBeVisible();
     await page.screenshot({ path: 'e2e/capturas/perfis.png', fullPage: true });
 
     // Perfil do sistema abre só para leitura e oferece duplicar.
-    await page.getByRole('button', { name: 'Ações do perfil Administrador do tenant', exact: true }).click();
+    await page.getByRole('button', { name: 'Ações do perfil Administrador da empresa', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Ver detalhes' }).click();
-    const detalhes = page.getByRole('dialog', { name: 'Administrador do tenant' });
+    const detalhes = page.getByRole('dialog', { name: 'Administrador da empresa' });
     await expect(detalhes.getByText('Perfil do sistema: não pode ser alterado.')).toBeVisible();
     await detalhes.getByRole('button', { name: 'Duplicar' }).click();
 
     const nome = `Teste E2E ${Date.now()}`;
     const novo = page.getByRole('dialog', { name: 'Novo perfil' });
-    await expect(novo.getByLabel('Nome')).toHaveValue('Cópia de Administrador do tenant');
+    await expect(novo.getByLabel('Nome')).toHaveValue('Cópia de Administrador da empresa');
     await novo.getByLabel('Nome').fill(nome);
     await novo.getByRole('button', { name: 'Salvar perfil' }).click();
     await expect(novo).toBeHidden();

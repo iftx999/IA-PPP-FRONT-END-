@@ -1,0 +1,105 @@
+<header class="cabecalho">
+  <div class="titulo">
+    <h1>{{ saudacao() }}</h1>
+    <p class="data">{{ hojePorExtenso }}</p>
+  </div>
+  @if (podeProgramar()) {
+    <div class="acoes-topo">
+      <a matButton="outlined" routerLink="/roteirizacao">
+        <span class="material-symbols-rounded" aria-hidden="true">route</span> Calcular rotas
+      </a>
+      <a matButton="filled" routerLink="/ordens" [queryParams]="{ nova: 'imoveis' }">
+        <span class="material-symbols-rounded" aria-hidden="true">add</span> Nova OS
+      </a>
+    </div>
+  }
+</header>
+
+@if (!sessao.usuario()) {
+  <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+} @else if (!podeProgramar()) {
+  <section class="cartao" role="alert">
+    <p>Seu perfil não programa ordens de serviço. Use o menu para abrir as suas telas.</p>
+  </section>
+} @else {
+  <section aria-labelledby="titulo-pendencias">
+    <h2 id="titulo-pendencias">Precisa de você</h2>
+    @if (resumo.hasValue()) {
+      @if (pendencias().length) {
+        <ul class="cartoes">
+          @for (c of pendencias(); track c.rotulo) {
+            <li>
+              <a
+                class="cartao pendencia"
+                [class]="c.tom"
+                [routerLink]="c.rota"
+                [queryParams]="c.filtros"
+              >
+                <span class="material-symbols-rounded icone" aria-hidden="true">{{ c.icone }}</span>
+                <span class="valor">{{ fmt.numero(c.valor) }}</span>
+                <span class="nome">{{ c.rotulo }}</span>
+                <span class="detalhe">{{ c.detalhe }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="cartao em-dia">
+          <span class="material-symbols-rounded" aria-hidden="true">task_alt</span>
+          Tudo em dia: nada atrasado, devolvido, em conflito ou esperando programação.
+        </p>
+      }
+    } @else if (resumo.error()) {
+      <aurora-falha texto="Não foi possível carregar o resumo das OS." (tentar)="resumo.reload()" />
+    } @else {
+      <div class="esqueleto" role="status" aria-busy="true" aria-label="Carregando"></div>
+    }
+  </section>
+
+  <div class="dupla">
+    @if (resumo.hasValue()) {
+      <section class="cartao" aria-labelledby="titulo-hoje">
+        <h2 id="titulo-hoje">Operação de hoje</h2>
+        <dl class="numeros">
+          <div>
+            <dt>OS programadas para hoje</dt>
+            <dd>{{ fmt.numero(resumo.value().programadasHoje) }}</dd>
+          </div>
+          <div>
+            <dt>OS em aberto no total</dt>
+            <dd>{{ fmt.numero(resumo.value().abertas) }}</dd>
+          </div>
+        </dl>
+        <div class="links">
+          <a matButton routerLink="/operacao">Ver o mapa do dia</a>
+          <a matButton routerLink="/ordens" [queryParams]="{ data: hoje }">Ver as OS de hoje</a>
+        </div>
+      </section>
+    }
+    @if (painel.hasValue()) {
+      @let p = painel.value();
+      <section class="cartao" aria-labelledby="titulo-adesao">
+        <h2 id="titulo-adesao">Adesão · {{ p.unidade.nome }}</h2>
+        <dl class="numeros">
+          <div>
+            <dt>{{ fmt.competenciaLonga(p.competencia) }}</dt>
+            <dd>
+              {{ fmt.percentual(p.adesao.percentual) }}
+              <aurora-selo-situacao [situacao]="p.situacao" />
+            </dd>
+          </div>
+          <div>
+            <dt>Alertas pendentes</dt>
+            <dd>{{ fmt.numero(alertas.pendentes()) }}</dd>
+          </div>
+        </dl>
+        <div class="links">
+          <a matButton routerLink="/painel">Abrir o painel</a>
+          @if (alertas.pendentes()) {
+            <a matButton routerLink="/alertas">Ver os alertas</a>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

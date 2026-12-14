@@ -1,4 +1,6 @@
-<aside class="lateral">
+<button type="button" class="pular-para-conteudo" (click)="irParaConteudo()">Pular para o conteúdo</button>
+
+<aside class="lateral" id="menu-lateral" [class.aberta]="menuAberto()">
   <a class="marca" routerLink="/" aria-label="Aurora, ir para o início">
     <span class="logo" aria-hidden="true"></span>
     <span class="nome">Aurora</span>
@@ -9,8 +11,7 @@
       <img class="logo-cliente" [src]="'/api/v1/publico/clientes/' + sessao.usuario()!.tenantCodigo + '/logo'"
            [alt]="'Logo de ' + sessao.usuario()!.tenant" />
     }
-    <span class="rotulo">Seu escopo</span>
-    <span class="escopo-nome">{{ sessao.usuario()?.tenant ?? (sessao.semAcesso() || sessao.segundoFatorNecessario() ? '—' : 'Carregando…') }}</span>
+    <span class="escopo-nome"><span class="visualmente-oculto">Seu escopo: </span>{{ sessao.usuario()?.tenant ?? (sessao.semAcesso() || sessao.segundoFatorNecessario() ? '—' : 'Carregando…') }}</span>
     @if (variosClientes) {
       <button type="button" class="trocar" (click)="sessao.trocarDeEmpresa()">
         <span class="material-symbols-rounded" aria-hidden="true">swap_horiz</span> Trocar de empresa
@@ -20,12 +21,22 @@
 
   <nav aria-label="Menu principal">
     @for (secao of secoes(); track secao.titulo) {
-      <p class="rotulo secao">{{ secao.titulo }}</p>
-      <ul>
+      @if (secao.titulo) {
+      <button type="button" class="secao" [attr.aria-expanded]="aberta(secao)" [attr.aria-controls]="'menu-' + $index"
+              (click)="alternarSecao(secao)">
+        {{ secao.titulo }}
+        <span class="material-symbols-rounded" aria-hidden="true">{{ aberta(secao) ? 'expand_less' : 'expand_more' }}</span>
+      </button>
+      }
+      <ul [id]="'menu-' + $index" [hidden]="!aberta(secao)">
         @for (item of secao.telas; track item.rota) {
           <li>
             <a [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+              <span class="material-symbols-rounded icone" aria-hidden="true">{{ item.icone }}</span>
               {{ item.rotulo }}
+              @if (item.rota === '/operacao' && avisosDaOperacao.abertas()) {
+                <span class="contador" [attr.aria-label]="avisosDaOperacao.abertas() + ' sugestões de reotimização abertas'">{{ avisosDaOperacao.abertas() }}</span>
+              }
               @if (item.rota === '/alertas' && alertas.pendentes()) {
                 <span class="contador" [class.critico]="alertas.criticos()" [attr.aria-label]="alertas.pendentes() + ' alertas pendentes'">{{ alertas.pendentes() }}</span>
               }
@@ -55,21 +66,33 @@
     }
     <p class="demo">
       <span class="ponto" aria-hidden="true"></span>
-      Dados fictícios de demonstração
+      Dados fictícios
     </p>
   </div>
 </aside>
 
+@if (menuAberto()) {
+  <div class="fundo-menu" aria-hidden="true" (click)="menuAberto.set(false)"></div>
+}
+
 <header class="topo">
-  <button class="busca" type="button" aria-keyshortcuts="Control+K">
+  <!-- Telas estreitas (≤ 860px): a lateral vira gaveta aberta por este botão. -->
+  <button matIconButton type="button" class="abrir-menu" aria-controls="menu-lateral"
+          [attr.aria-expanded]="menuAberto()" [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
+          (click)="menuAberto.set(!menuAberto())">
+    <span class="material-symbols-rounded" aria-hidden="true">{{ menuAberto() ? 'close' : 'menu' }}</span>
+  </button>
+  <button class="busca" type="button" aria-keyshortcuts="Control+K" (click)="abrirBusca()">
     <span class="material-symbols-rounded" aria-hidden="true">search</span>
-    <span class="texto">Buscar unidade, matrícula ou contrato</span>
+    <span class="texto">Buscar tela, unidade, OS…</span>
     <kbd>Ctrl K</kbd>
   </button>
   <div class="acoes">
+    @if (sessao.pode('assistente:usar')) {
     <button matButton="outlined" type="button" aria-keyshortcuts="Control+J" (click)="abrirAssistente()">
-      <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span> Assistente <kbd>Ctrl J</kbd>
+      <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span> <span class="assistente-texto">Assistente</span> <kbd>Ctrl J</kbd>
     </button>
+    }
     @if (sessao.pode('indicador:ler')) {
       <a matIconButton routerLink="/alertas" class="sino" [class.com-alertas]="alertas.pendentes()"
          [matTooltip]="alertas.pendentes() ? alertas.pendentes() + ' alertas pedem atenção' : 'Nenhum alerta pendente'"
@@ -80,7 +103,7 @@
         }
       </a>
     }
-    <button matIconButton type="button" (click)="tema.alternar()"
+    <button matIconButton type="button" class="so-largo" (click)="tema.alternar()"
             [matTooltip]="tema.tema() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
             [attr.aria-label]="tema.tema() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'">
       <span class="material-symbols-rounded" aria-hidden="true">{{ tema.tema() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
@@ -97,18 +120,25 @@
         <span class="material-symbols-rounded seta" aria-hidden="true">expand_more</span>
       </button>
       <mat-menu #menuUsuario="matMenu" xPosition="before">
+        <button mat-menu-item type="button" class="so-estreito" (click)="tema.alternar()">
+          <span class="material-symbols-rounded" aria-hidden="true">{{ tema.tema() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
+          {{ tema.tema() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro' }}
+        </button>
+        <button mat-menu-item type="button" class="so-estreito" (click)="sessao.sair()">
+          <span class="material-symbols-rounded" aria-hidden="true">logout</span> Sair
+        </button>
         <button mat-menu-item type="button" (click)="sairDeTodosOsDispositivos()">
           <span class="material-symbols-rounded" aria-hidden="true">devices_off</span> Sair de todos os dispositivos
         </button>
       </mat-menu>
     }
-    <button matIconButton type="button" (click)="sessao.sair()" matTooltip="Sair" aria-label="Sair">
+    <button matIconButton type="button" class="so-largo" (click)="sessao.sair()" matTooltip="Sair" aria-label="Sair">
       <span class="material-symbols-rounded" aria-hidden="true">logout</span>
     </button>
   </div>
 </header>
 
-<main class="conteudo">
+<main class="conteudo" #conteudo tabindex="-1">
   @if (sessao.segundoFatorNecessario()) {
     <section class="cartao aviso segundo-fator" role="alert" aria-labelledby="titulo-segundo-fator">
       <span class="material-symbols-rounded icone" aria-hidden="true">phonelink_lock</span>

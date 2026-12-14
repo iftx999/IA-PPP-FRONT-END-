@@ -7,7 +7,11 @@ test.describe('Metas', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Metas');
     await expect(page.getByText(/metas cadastradas/)).toBeVisible();
-    await expect(page.getByText('Contrato 001/2025, cláusula 7.2, p. 2').first()).toBeVisible();
+    const origem = page.locator('.origem.contrato').first();
+    await expect(origem).toContainText('Contrato 001/2025');
+    await origem.hover();
+    await expect(page.locator('.mat-mdc-tooltip')).toHaveText('Contrato 001/2025, cláusula 7.2, p. 2');
+    await page.mouse.move(0, 0);
     await expect(page.getByText('segue Cidade A').first()).toBeVisible();
 
     // Recolher e expandir a árvore.

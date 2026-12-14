@@ -20,16 +20,16 @@ h1 { font: 700 var(--fs-h1) var(--font-display); }
 .tabela { padding: 0; overflow: auto; max-height: calc(100vh - 300px); }
 .tabela table { width: 100%; table-layout: fixed; }
 // Larguras proporcionais: a tabela cabe na tela e textos longos ganham reticências (o completo fica na dica).
-.mat-column-unidade { width: 22%; }
-.mat-column-meta { width: 15%; }
-.mat-column-vigencia { width: 16%; }
-.mat-column-origem { width: 15%; }
-.mat-column-adesao { width: 15%; }
-.mat-column-situacao { width: 14%; }
+.mat-column-unidade { width: 24%; }
+.mat-column-meta { width: 14%; }
+.mat-column-vigencia { width: 14%; }
+.mat-column-origem { width: 12%; }
+.mat-column-adesao { width: 14%; }
+.mat-column-situacao { width: 17%; text-overflow: clip; }
 .mat-column-acoes { width: 56px; }
 .mat-mdc-cell { overflow: hidden; }
 .unidade { display: flex; align-items: center; gap: 2px; min-width: 0; }
-.nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nome { line-height: 1.25; }
 .texto-curto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .alternar { --mat-icon-button-state-layer-size: 32px; width: 32px; height: 32px; padding: 4px; color: var(--text-2); }
 .sem-alternar { width: 32px; flex: none; }
@@ -39,12 +39,12 @@ h1 { font: 700 var(--fs-h1) var(--font-display); }
 .num { text-align: right; }
 .vigencia { color: var(--text-2); }
 .etiqueta {
-  margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+  margin-left: 6px; padding: 1px 8px; white-space: nowrap; border-radius: 999px;
   background: var(--bg-3); color: var(--text-3); font-size: var(--fs-label);
 }
 .origem {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-  .texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .texto { line-height: 1.25; }
   font-size: var(--fs-small); color: var(--text-2);
   .material-symbols-rounded { font-size: 16px; }
 }
@@ -74,3 +74,5 @@ h1 { font: 700 var(--fs-h1) var(--font-display); }
   .nota { color: var(--text-3); font-size: var(--fs-small); } .origem { flex-basis: 100%; } }
 
 .aviso { display: grid; gap: var(--space-2); max-width: 560px; p { margin: 0; } }
+
+@media (max-width: 860px) { .tabela table { min-width: 860px; } }

@@ -28,7 +28,7 @@ import { SessaoService } from '../../nucleo/sessao';
 import { arvoreDeUnidades, filtrarUnidades, type OpcaoUnidade } from '../../nucleo/unidades-arvore';
 import { Selo } from '../../ui/selo';
 import { descreverPrazo } from '../usuarios/retencao-auditoria';
-import { gruposDeEventos, infoEvento, paresDeDetalhes } from './eventos';
+import { gruposDeEventos, infoEvento, paresDeDetalhes, nomeDoRecurso } from './eventos';
 
 const LIMITE = '50';
 
@@ -75,6 +75,7 @@ export function parametros(f: Filtros): Record<string, string | string[]> {
   styleUrl: './auditoria.scss',
 })
 export class Auditoria {
+  protected readonly nomeDoRecurso = nomeDoRecurso;
   private readonly http = inject(HttpClient);
   private readonly downloads = inject(DownloadService);
   protected readonly sessao = inject(SessaoService);

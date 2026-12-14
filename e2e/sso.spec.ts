@@ -10,7 +10,7 @@ const NOME = 'Empresa Exemplo (E2E)';
 const DESCOBERTA = 'http://localhost:8180/realms/corporativo-exemplo/.well-known/openid-configuration';
 
 async function abrirSso(page: Page) {
-  await entrar(page, 'admin@exemplo.dev', '/admin/usuarios');
+  await entrar(page, 'admin@exemplo.dev', '/admin/usuarios?aba=seguranca');
   const cartao = page.getByRole('region', { name: /Login corporativo \(SSO\)/ });
   await cartao.getByRole('button', { name: /Configurar|Editar/ }).click();
   const dialogo = page.getByRole('dialog', { name: 'Login corporativo (SSO)' });
