@@ -2,8 +2,8 @@ import { httpResource } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import type { ExecucaoDaOrdem, OrdemServico } from '../../api/tipos';
-import { dataEHora, numero } from '../../nucleo/formato';
+import type { ExecucaoDaOrdem, ImpressaoDeDebito, OrdemServico } from '../../api/tipos';
+import { dataEHora, numero, reais } from '../../nucleo/formato';
 import { Selo } from '../../ui/selo';
 import { AlvoDaOrdem } from '../campanhas/alvo-da-ordem';
 import { ROTULO_STATUS } from '../campanhas/textos';
@@ -39,7 +39,13 @@ export class ExecucaoOrdemDialogo {
   protected readonly execucao = httpResource<ExecucaoDaOrdem>(
     () => `/api/v1/ordens/${this.dados.ordem.id}/execucao`,
   );
-  protected readonly fmt = { dataEHora, numero, distancia };
+  /** Débito impresso pelo agente (ADR 0054); só OS de imóvel. */
+  protected readonly impressoes = httpResource<ImpressaoDeDebito[]>(() =>
+    this.dados.ordem.alvo === 'IMOVEL'
+      ? `/api/v1/ordens/${this.dados.ordem.id}/impressoes-de-debito`
+      : undefined,
+  );
+  protected readonly fmt = { dataEHora, numero, distancia, reais };
   protected readonly rotulos = {
     acao: ROTULO_ACAO,
     situacao: ROTULO_SITUACAO_EVENTO,

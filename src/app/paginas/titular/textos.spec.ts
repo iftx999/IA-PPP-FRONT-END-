@@ -18,6 +18,7 @@ const vazio: RelatorioDoTitular = {
   contato: null,
   ordens: [],
   avisosDeChegada: [],
+  debito: null,
 };
 
 describe('textos do atendimento ao titular', () => {
@@ -86,6 +87,22 @@ describe('textos do atendimento ao titular', () => {
     expect(resumo['Fotos do imóvel']).toBe('2 fotos');
     expect(resumo['Situação mensal']).toBe('0 competências');
     expect(resumo['Endereço']).toBe('Não');
+    expect(resumo['Débito']).toBe('Não');
+  });
+
+  it('resume o débito com o total', () => {
+    const r: RelatorioDoTitular = {
+      ...vazio,
+      debito: {
+        nomeTitular: 'Maria da Silva',
+        total: 274.2,
+        posicaoEm: '2026-12-14T10:00:00Z',
+        faturas: [],
+        impressoes: 1,
+      },
+    };
+    const resumo = Object.fromEntries(resumoDoRelatorio(r).map((l) => [l.rotulo, l.valor]));
+    expect(resumo['Débito']).toBe('R$ 274,20');
   });
 
   it('rotula status desconhecido sem quebrar e mostra tamanhos legíveis', () => {

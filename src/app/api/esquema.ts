@@ -132,6 +132,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/recebedores-pix/{unidade}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['gravar'];
+    post?: never;
+    delete: operations['remover'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/plataforma/clientes/{id}': {
     parameters: {
       query?: never;
@@ -174,7 +190,7 @@ export interface paths {
     get?: never;
     put: operations['alterar_2'];
     post?: never;
-    delete: operations['remover'];
+    delete: operations['remover_1'];
     options?: never;
     head?: never;
     patch?: never;
@@ -302,7 +318,7 @@ export interface paths {
     get?: never;
     put: operations['definir_1'];
     post?: never;
-    delete: operations['remover_1'];
+    delete: operations['remover_2'];
     options?: never;
     head?: never;
     patch?: never;
@@ -1076,6 +1092,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/debitos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['resumo'];
+    put?: never;
+    post: operations['importar'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/contratos': {
     parameters: {
       query?: never;
@@ -1195,9 +1227,9 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo'];
+    get: operations['resumo_1'];
     put?: never;
-    post: operations['importar'];
+    post: operations['importar_1'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1326,6 +1358,22 @@ export interface paths {
     get?: never;
     put?: never;
     post: operations['posicoes'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/campo/ordens/{os}/impressoes-de-debito': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['registrarImpressao'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1700,6 +1748,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/recebedores-pix': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listar_10'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/publico/clientes/{codigo}': {
     parameters: {
       query?: never;
@@ -1787,7 +1851,23 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_10'];
+    get: operations['listar_11'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ordens/{os}/impressoes-de-debito': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['impressoes'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1851,7 +1931,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo_1'];
+    get: operations['resumo_2'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1947,7 +2027,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo_2'];
+    get: operations['resumo_3'];
     put?: never;
     post?: never;
     delete?: never;
@@ -1995,7 +2075,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_11'];
+    get: operations['listar_12'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2171,7 +2251,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_12'];
+    get: operations['listar_13'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2251,7 +2331,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_13'];
+    get: operations['listar_14'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2283,7 +2363,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_14'];
+    get: operations['listar_15'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2603,7 +2683,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['listar_15'];
+    get: operations['listar_16'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2619,7 +2699,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['resumo_3'];
+    get: operations['resumo_4'];
     put?: never;
     post?: never;
     delete?: never;
@@ -2670,7 +2750,7 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    delete: operations['remover_2'];
+    delete: operations['remover_3'];
     options?: never;
     head?: never;
     patch?: never;
@@ -2702,7 +2782,7 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    delete: operations['remover_3'];
+    delete: operations['remover_4'];
     options?: never;
     head?: never;
     patch?: never;
@@ -2789,6 +2869,27 @@ export interface components {
       ultimoExpurgoLimite?: string;
       /** Format: int64 */
       totalExpurgado?: number;
+    };
+    RecebedorPixRequest: {
+      /** @enum {string} */
+      tipoChave: 'CPF' | 'CNPJ' | 'EMAIL' | 'TELEFONE' | 'ALEATORIA';
+      chave: string;
+      nome: string;
+      cidade: string;
+      dominioPsp: string | null;
+    };
+    RecebedorPixResponse: {
+      /** Format: uuid */
+      unidadeId: string;
+      unidadeNome: string;
+      /** @enum {string} */
+      tipoChave: 'CPF' | 'CNPJ' | 'EMAIL' | 'TELEFONE' | 'ALEATORIA';
+      chave: string;
+      nome: string;
+      cidade: string;
+      dominioPsp: string | null;
+      /** Format: date-time */
+      atualizadoEm: string;
     };
     AlteracaoClienteRequest: {
       nome: string;
@@ -3342,6 +3443,7 @@ export interface components {
       contato: components['schemas']['TitularContatoResponse'] | null;
       ordens: components['schemas']['TitularOrdemResponse'][];
       avisosDeChegada: components['schemas']['TitularAvisoResponse'][];
+      debito: components['schemas']['TitularDebitoResponse'] | null;
     };
     TitularAvisoResponse: {
       /** Format: int64 */
@@ -3358,6 +3460,15 @@ export interface components {
       /** Format: date-time */
       atualizadoEm: string;
     };
+    TitularDebitoResponse: {
+      nomeTitular: string;
+      total: number;
+      /** Format: date-time */
+      posicaoEm: string;
+      faturas: components['schemas']['TitularFaturaResponse'][];
+      /** Format: int32 */
+      impressoes: number;
+    };
     TitularEnderecoResponse: {
       tipo: string | null;
       logradouro: string;
@@ -3367,6 +3478,12 @@ export interface components {
       unidadeNome: string;
       /** Format: date-time */
       atualizadoEm: string;
+    };
+    TitularFaturaResponse: {
+      referencia: string;
+      /** Format: date */
+      vencimento: string;
+      valor: number;
     };
     TitularFotoResponse: {
       /** Format: uuid */
@@ -3840,6 +3957,25 @@ export interface components {
       /** Format: date-time */
       apagadoEm: string | null;
     };
+    ImportacaoDeDebitosResponse: {
+      /** Format: int32 */
+      linhas: number;
+      /** Format: int32 */
+      imoveis: number;
+      /** Format: int32 */
+      faturas: number;
+      total: number;
+      /** Format: int32 */
+      substituidos: number;
+      /** Format: int32 */
+      rejeitadas: number;
+      rejeicoes: components['schemas']['RejeicaoDeDebitoResponse'][];
+    };
+    RejeicaoDeDebitoResponse: {
+      /** Format: int32 */
+      linha: number;
+      motivo: string;
+    };
     ContratoRequest: {
       numero: string;
       /** Format: uuid */
@@ -3927,6 +4063,26 @@ export interface components {
       /** Format: int32 */
       gravadas: number;
     };
+    ImpressaoDeDebitoRequest: {
+      /** Format: uuid */
+      id: string;
+      total: number;
+      /** Format: int32 */
+      faturas: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
+    ImpressaoDeDebitoResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      osId: string;
+      total: number;
+      /** Format: int32 */
+      faturas: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
     AvisoDeChegadaRequest: {
       /** Format: uuid */
       id: string;
@@ -3963,6 +4119,26 @@ export interface components {
       /** Format: double */
       precisaoM: number | null;
     };
+    DebitoResponse: {
+      matricula: string;
+      nomeTitular: string;
+      total: number;
+      /** Format: date-time */
+      posicaoEm: string;
+      recebedor: string | null;
+      faturas: components['schemas']['FaturaResponse'][];
+      /** Format: date-time */
+      impressoEm: string | null;
+    };
+    FaturaResponse: {
+      referencia: string;
+      /** Format: date */
+      vencimento: string;
+      valor: number;
+      codigoBarras: string;
+      linhaDigitavel: string;
+      pix: string | null;
+    };
     JornadaResponse: {
       /** Format: uuid */
       id: string;
@@ -3995,6 +4171,7 @@ export interface components {
       avisadoEm: string | null;
       fasesComFoto: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
       fasesComObservacao: ('INICIAR' | 'PARALISAR' | 'RETOMAR' | 'DEVOLVER')[];
+      debito: components['schemas']['DebitoResponse'] | null;
     };
     PacoteResponse: {
       /** Format: int64 */
@@ -4621,6 +4798,16 @@ export interface components {
       /** Format: int32 */
       tamanho: number;
     };
+    ImpressaoDeDebitoWebResponse: {
+      /** Format: uuid */
+      id: string;
+      usuarioNome: string;
+      total: number;
+      /** Format: int32 */
+      faturas: number;
+      /** Format: date-time */
+      ocorridoEm: string;
+    };
     AnexoDaOrdemResponse: {
       /** Format: uuid */
       id: string;
@@ -5200,6 +5387,15 @@ export interface components {
     OpcoesDaEquipeResponse: {
       veiculos: components['schemas']['ItemDoCatalogoResponse'][];
       habilidades: components['schemas']['ItemDoCatalogoResponse'][];
+    };
+    ResumoDeDebitosResponse: {
+      /** Format: int64 */
+      imoveis: number;
+      /** Format: int64 */
+      faturas: number;
+      total: number;
+      /** Format: date-time */
+      posicaoEm: string | null;
     };
     ContratoResponse: {
       /** Format: uuid */
@@ -5842,6 +6038,52 @@ export interface operations {
       };
     };
   };
+  gravar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        unidade: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RecebedorPixRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RecebedorPixResponse'];
+        };
+      };
+    };
+  };
+  remover: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        unidade: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description No Content */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   buscar: {
     parameters: {
       query?: never;
@@ -5965,7 +6207,7 @@ export interface operations {
       };
     };
   };
-  remover: {
+  remover_1: {
     parameters: {
       query?: never;
       header?: never;
@@ -6211,7 +6453,7 @@ export interface operations {
       };
     };
   };
-  remover_1: {
+  remover_2: {
     parameters: {
       query?: never;
       header?: never;
@@ -7660,6 +7902,53 @@ export interface operations {
       };
     };
   };
+  resumo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ResumoDeDebitosResponse'];
+        };
+      };
+    };
+  };
+  importar: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          arquivo: string;
+        };
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImportacaoDeDebitosResponse'];
+        };
+      };
+    };
+  };
   listar_8: {
     parameters: {
       query?: never;
@@ -7894,7 +8183,7 @@ export interface operations {
       };
     };
   };
-  resumo: {
+  resumo_1: {
     parameters: {
       query?: never;
       header?: never;
@@ -7914,7 +8203,7 @@ export interface operations {
       };
     };
   };
-  importar: {
+  importar_1: {
     parameters: {
       query?: never;
       header?: never;
@@ -8155,6 +8444,34 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['PosicoesResponse'];
+        };
+      };
+    };
+  };
+  registrarImpressao: {
+    parameters: {
+      query?: never;
+      header?: {
+        'X-Aurora-Dispositivo'?: string;
+      };
+      path: {
+        os: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImpressaoDeDebitoRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImpressaoDeDebitoResponse'];
         };
       };
     };
@@ -8738,6 +9055,26 @@ export interface operations {
       };
     };
   };
+  listar_10: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RecebedorPixResponse'][];
+        };
+      };
+    };
+  };
   porCodigo: {
     parameters: {
       query?: never;
@@ -8850,7 +9187,7 @@ export interface operations {
       };
     };
   };
-  listar_10: {
+  listar_11: {
     parameters: {
       query?: {
         status?:
@@ -8891,6 +9228,28 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['PaginaResponse'];
+        };
+      };
+    };
+  };
+  impressoes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        os: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ImpressaoDeDebitoWebResponse'][];
         };
       };
     };
@@ -8962,7 +9321,7 @@ export interface operations {
       };
     };
   };
-  resumo_1: {
+  resumo_2: {
     parameters: {
       query?: never;
       header?: never;
@@ -9109,7 +9468,7 @@ export interface operations {
       };
     };
   };
-  resumo_2: {
+  resumo_3: {
     parameters: {
       query?: never;
       header?: never;
@@ -9176,7 +9535,7 @@ export interface operations {
       };
     };
   };
-  listar_11: {
+  listar_12: {
     parameters: {
       query?: never;
       header?: never;
@@ -9428,7 +9787,7 @@ export interface operations {
       };
     };
   };
-  listar_12: {
+  listar_13: {
     parameters: {
       query?: {
         unidade?: string;
@@ -9541,7 +9900,7 @@ export interface operations {
       };
     };
   };
-  listar_13: {
+  listar_14: {
     parameters: {
       query?: never;
       header?: never;
@@ -9583,7 +9942,7 @@ export interface operations {
       };
     };
   };
-  listar_14: {
+  listar_15: {
     parameters: {
       query?: never;
       header?: never;
@@ -10038,7 +10397,7 @@ export interface operations {
       };
     };
   };
-  listar_15: {
+  listar_16: {
     parameters: {
       query?: {
         estado?: 'ABERTOS' | 'RECONHECIDOS' | 'RESOLVIDOS';
@@ -10071,7 +10430,7 @@ export interface operations {
       };
     };
   };
-  resumo_3: {
+  resumo_4: {
     parameters: {
       query?: never;
       header?: never;
@@ -10131,7 +10490,7 @@ export interface operations {
       };
     };
   };
-  remover_2: {
+  remover_3: {
     parameters: {
       query?: never;
       header?: never;
@@ -10169,7 +10528,7 @@ export interface operations {
       };
     };
   };
-  remover_3: {
+  remover_4: {
     parameters: {
       query?: never;
       header?: never;

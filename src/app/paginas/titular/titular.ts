@@ -9,7 +9,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { firstValueFrom } from 'rxjs';
 import type { RelatorioDoTitular } from '../../api/tipos';
 import { mensagemDeErro } from '../../nucleo/erro-api';
-import { competenciaLonga, data, dataEHora, numero } from '../../nucleo/formato';
+import { competenciaLonga, data, dataEHora, numero, reais } from '../../nucleo/formato';
 import { SessaoService } from '../../nucleo/sessao';
 import { Selo } from '../../ui/selo';
 import {
@@ -46,7 +46,7 @@ export class Titular {
   protected readonly sessao = inject(SessaoService);
 
   protected readonly podeAtender = computed(() => this.sessao.pode('titular:atender'));
-  protected readonly fmt = { competenciaLonga, data, dataEHora, numero, tamanhoDoArquivo };
+  protected readonly fmt = { competenciaLonga, data, dataEHora, numero, reais, tamanhoDoArquivo };
   protected readonly enderecoPorExtenso = enderecoPorExtenso;
   protected readonly rotuloDaOrdem = rotuloDaOrdem;
   protected readonly rotuloDoAviso = rotuloDoAviso;

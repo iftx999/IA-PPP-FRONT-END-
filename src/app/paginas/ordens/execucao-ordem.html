@@ -55,6 +55,21 @@
         </section>
       }
 
+      @if (impressoes.value()?.length) {
+        <section aria-labelledby="titulo-debito">
+          <h3 id="titulo-debito">Débito impresso</h3>
+          <ul class="impressoes">
+            @for (i of impressoes.value(); track i.id) {
+              <li>
+                {{ fmt.dataEHora(i.ocorridoEm) }} · {{ i.usuarioNome }} ·
+                {{ fmt.numero(i.faturas) }} {{ i.faturas === 1 ? 'fatura' : 'faturas' }},
+                {{ fmt.reais(i.total) }}
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
       @if (fotos().length || fotosPendentes() || fotosRecusadas().length) {
         <section aria-labelledby="titulo-fotos">
           <h3 id="titulo-fotos">Fotos</h3>

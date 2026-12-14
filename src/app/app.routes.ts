@@ -24,6 +24,7 @@ const telas: Routes = [
   { path: 'servicos/:id', title: 'Serviço · Aurora', canDeactivate: [avisarAlteracoes], loadComponent: () => import('./paginas/servicos/servico').then((m) => m.ServicoPagina) },
   { path: 'logradouros', title: 'Logradouros · Aurora', loadComponent: () => import('./paginas/logradouros/logradouros').then((m) => m.Logradouros) },
   { path: 'logradouros/:id', title: 'Logradouro · Aurora', loadComponent: () => import('./paginas/logradouros/logradouro').then((m) => m.LogradouroPagina) },
+  { path: 'debitos', title: 'Débitos dos imóveis · Aurora', loadComponent: () => import('./paginas/debitos/debitos').then((m) => m.Debitos) },
   { path: 'ordens', title: 'Programação de OS · Aurora', loadComponent: () => import('./paginas/ordens/ordens').then((m) => m.Ordens) },
   { path: 'operacao', title: 'Operação do dia · Aurora', loadComponent: () => import('./paginas/operacao/operacao').then((m) => m.Operacao) },
   { path: 'roteirizacao', title: 'Roteirização · Aurora', loadComponent: () => import('./paginas/roteirizacao/roteirizacao').then((m) => m.Roteirizacao) },
@@ -35,6 +36,7 @@ const telas: Routes = [
   { path: 'admin/perfis', title: 'Perfis · Aurora', loadComponent: () => import('./paginas/perfis/perfis').then((m) => m.Perfis) },
   { path: 'admin/auditoria', title: 'Auditoria · Aurora', loadComponent: () => import('./paginas/auditoria/auditoria').then((m) => m.Auditoria) },
   { path: 'admin/titular', title: 'Atendimento ao titular · Aurora', loadComponent: () => import('./paginas/titular/titular').then((m) => m.Titular) },
+  { path: 'admin/recebedor-pix', title: 'Recebedor Pix · Aurora', loadComponent: () => import('./paginas/recebedor-pix/recebedor-pix').then((m) => m.RecebedorPixPagina) },
   { path: 'admin/integracoes', title: 'Integrações · Aurora', loadComponent: () => import('./paginas/integracoes/integracoes').then((m) => m.Integracoes) },
 ];
 

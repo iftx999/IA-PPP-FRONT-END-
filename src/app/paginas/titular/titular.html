@@ -267,6 +267,35 @@
         </section>
       }
 
+      @if (r.debito; as d) {
+        <section class="cartao tabela" aria-labelledby="titulo-debito">
+          <h2 id="titulo-debito">Débito do imóvel</h2>
+          <p class="nota">
+            Titular: <strong>{{ d.nomeTitular }}</strong> · posição recebida da concessionária em
+            {{ fmt.dataEHora(d.posicaoEm) }} · impresso no campo
+            {{ d.impressoes === 1 ? '1 vez' : d.impressoes + ' vezes' }}
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Referência</th>
+                <th scope="col">Vencimento</th>
+                <th scope="col" class="numero">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of d.faturas; track $index) {
+                <tr>
+                  <td>{{ fmt.competenciaLonga(f.referencia) }}</td>
+                  <td>{{ fmt.data(f.vencimento) }}</td>
+                  <td class="numero">{{ fmt.reais(f.valor) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
       <p class="nota rodape-relatorio">
         Correção ou exclusão dos dados é feita no sistema comercial da concessionária, de onde a
         Aurora recebe as informações; a mudança aparece aqui na próxima carga.

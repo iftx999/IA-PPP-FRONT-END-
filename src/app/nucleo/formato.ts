@@ -8,6 +8,13 @@ const umaCasa = new Intl.NumberFormat('pt-BR', {
 const mesCurto = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
 const mesLongo = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
 
+const reaisFormato = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+/** 1234.5 → "R$ 1.234,50" */
+export function reais(valor: number | null | undefined): string {
+  return valor == null ? '—' : reaisFormato.format(valor);
+}
+
 export function numero(valor: number | null | undefined): string {
   return valor == null ? '—' : inteiro.format(valor);
 }

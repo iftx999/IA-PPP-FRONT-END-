@@ -1,4 +1,5 @@
 import type { RelatorioDoTitular } from '../../api/tipos';
+import { reais } from '../../nucleo/formato';
 import type { Tom } from '../../ui/selo';
 
 type Endereco = NonNullable<RelatorioDoTitular['endereco']>;
@@ -68,5 +69,6 @@ export function resumoDoRelatorio(r: RelatorioDoTitular): { rotulo: string; valo
     { rotulo: 'Ordens de serviço', valor: plural(r.ordens.length, 'ordem', 'ordens') },
     { rotulo: 'Fotos do imóvel', valor: plural(fotos, 'foto', 'fotos') },
     { rotulo: 'Avisos por SMS', valor: plural(r.avisosDeChegada.length, 'aviso', 'avisos') },
+    { rotulo: 'Débito', valor: r.debito ? reais(r.debito.total) : 'Não' },
   ];
 }

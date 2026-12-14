@@ -96,6 +96,12 @@ export const SECOES: { titulo: string; telas: Tela[] }[] = [
         icone: 'signpost',
         permissao: 'logradouro:gerenciar',
       },
+      {
+        rota: '/debitos',
+        rotulo: 'Débitos dos imóveis',
+        icone: 'receipt_long',
+        permissao: 'debito:importar',
+      },
       { rota: '/equipes', rotulo: 'Equipes', icone: 'groups', permissao: 'campanha:gerenciar' },
       {
         rota: '/celulares',
@@ -144,6 +150,12 @@ export const SECOES: { titulo: string; telas: Tela[] }[] = [
         rotulo: 'Atendimento ao titular',
         icone: 'privacy_tip',
         permissao: 'titular:atender',
+      },
+      {
+        rota: '/admin/recebedor-pix',
+        rotulo: 'Recebedor Pix',
+        icone: 'qr_code_2',
+        permissao: 'recebedor:gerenciar',
       },
       {
         rota: '/admin/integracoes',

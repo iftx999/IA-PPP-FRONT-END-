@@ -200,6 +200,12 @@ export type ResumoDasSugestoes = Esquemas['ResumoDasSugestoesResponse'];
 // Aviso de chegada (ADR 0052).
 export type ResumoDeContatos = Esquemas['ResumoDeContatosResponse'];
 export type ImportacaoDeContatos = Esquemas['ImportacaoDeContatosResponse'];
+export type ResumoDeDebitos = Esquemas['ResumoDeDebitosResponse'];
+export type ImportacaoDeDebitos = Esquemas['ImportacaoDeDebitosResponse'];
+export type ImpressaoDeDebito = Esquemas['ImpressaoDeDebitoWebResponse'];
+export type RecebedorPix = Esquemas['RecebedorPixResponse'];
+export type RecebedorPixPedido = Esquemas['RecebedorPixRequest'];
+export type TipoChavePix = RecebedorPix['tipoChave'];
 export type ResumoOrdens = Esquemas['ResumoOrdensResponse'];
 export type PedidoCancelamento = Esquemas['CancelamentoRequest'];
 export type ResultadoCancelamento = Esquemas['CancelamentoResponse'];
